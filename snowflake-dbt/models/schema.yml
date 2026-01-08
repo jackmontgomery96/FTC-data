@@ -1,0 +1,4 @@
+models:
+  - name: web_hit
+    config:
+      materialized: table

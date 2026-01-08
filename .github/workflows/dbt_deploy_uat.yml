@@ -8,9 +8,10 @@ on:
 jobs:
   deploy-uat:
     runs-on: ubuntu-latest
-
+    environment: uat
+    
     env:
-      ENV: UAT
+      ENV: uat
 
     steps:
       - name: Checkout repo
@@ -28,11 +29,13 @@ jobs:
 
       - name: Create private key file
         run: |
-          echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > private_key.p8
+          echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > snowflake-dbt/private_key.p8
         shell: bash
 
       - name: Run dbt on UAT
-        run: dbt run --profiles-dir . --target $ENV
+        run: |
+          cd snowflake-dbt
+          dbt run --profiles-dir . --target $ENV
         env:
           SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
           SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}

@@ -18,3 +18,4 @@ clean-targets:
 models:
   snowflake_dbt:
     +materialized: view
+    +on_schema_change: ignore

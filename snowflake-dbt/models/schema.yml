@@ -1,4 +1,32 @@
 models:
-  - name: web_hit
+  - name: airship_events_data_table
+    description: "Airship campaign delivery and open metrics"
+    config:
+      materialized: table
+    columns:
+      - name: message_type
+        description: "Type of Airship message"
+      - name: message
+        description: "Message or campaign name"
+      - name: os
+        description: "Operating system of the device"
+      - name: total_delivery
+        description: "Total number of message deliveries"
+      - name: direct_open
+        description: "Count of direct opens"
+      - name: direct_open_rate
+        description: "Rate of direct opens"
+      - name: indirect_open
+        description: "Count of indirect opens"
+      - name: indirect_open_rate
+        description: "Rate of indirect opens"
+      - name: opt_out_user_count
+        description: "Number of users who opted out"
+      - name: opt_out_rate
+        description: "Opt-out rate"
+      - name: delivery_date
+        description: "Date of message delivery"
+
+  - name: airship_rtds_events_data
     config:
       materialized: table

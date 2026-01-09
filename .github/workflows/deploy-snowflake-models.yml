@@ -32,8 +32,14 @@ jobs:
         run: |
           echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > snowflake-dbt/private_key.p8
         shell: bash
+      
+      - name: Validate dbt project in UAT
+        run: |
+          cd snowflake-dbt
+          dbt debug --profiles-dir . --target $ENV
+          dbt compile --profiles-dir . --target $ENV
 
-      - name: Run dbt on UAT
+      - name: Deploy dbt on UAT
         run: |
           cd snowflake-dbt
           dbt run --profiles-dir . --target $ENV

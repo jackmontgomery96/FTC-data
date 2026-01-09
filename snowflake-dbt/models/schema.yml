@@ -30,3 +30,6 @@ models:
   - name: airship_rtds_events_data
     config:
       materialized: table
+    
+  - name: ab_mpr_monthly_insightsreads_ltc_vw
+    description: "Monthly web and app reader insights by marketing channel"

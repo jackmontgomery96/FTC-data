@@ -13,6 +13,12 @@ jobs:
     
     env:
       ENV: uat
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
+      SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
+      SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
+      SNOWFLAKE_SCHEMA: ${{ secrets.SNOWFLAKE_SCHEMA }}
 
     steps:
       - name: Checkout repo
@@ -30,24 +36,21 @@ jobs:
 
       - name: Create private key file
         run: |
-          echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > snowflake-dbt/private_key.p8
-        shell: bash
+          cd snowflake-dbt
+          echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > private_key.p8
+          chmod 600 private_key.p8
       
       - name: Validate dbt project in UAT
         run: |
           cd snowflake-dbt
           dbt debug --profiles-dir . --target $ENV
           dbt compile --profiles-dir . --target $ENV
+        env:
+          SNOWFLAKE_PRIVATE_KEY_PATH: private_key.p8
 
       - name: Deploy dbt on UAT
         run: |
           cd snowflake-dbt
           dbt run --profiles-dir . --target $ENV
         env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-          SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
-          SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
-          SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
-          SNOWFLAKE_SCHEMA: ${{ secrets.SNOWFLAKE_SCHEMA }}
           SNOWFLAKE_PRIVATE_KEY_PATH: private_key.p8

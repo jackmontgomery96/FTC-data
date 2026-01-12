@@ -1,0 +1,37 @@
+{{ config(materialized='view') }}
+
+SELECT
+    'mckinseydotcom' AS source,
+    sitecore_evar_id,
+    visitor_id,
+    visits,
+    country_name,
+    last_touch_marketing_channel_name,
+    post_page_event,
+    campaign_id,
+    campaign_name,
+    channel_name,
+    report_suite_time,
+    social_media_share_type_evar_name,
+    demandbase_slot_1_evar_name,
+    demandbase_slot_2_evar_name,
+    user_company_size_evar_count,
+    user_job_title_evar_name,
+    url_non_parameters_evar_text,
+    social_media_share_evar_count,
+    mcvid_evar_id,
+    login_status_evar_name,
+    psid_evar_id,
+    on_site_audio_play_event_indicator,
+    registration_start_event_indicator,
+    event71_event_indicator,
+    event74_event_indicator,
+    device_type,
+    marketing_alias_name,
+    demandbase_identifier,
+    demandbase_country_name,
+    post_evar88,
+    evar139,
+    dt
+FROM WEB_HIT_DATA
+WHERE dt >= '2024-01-01';

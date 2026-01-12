@@ -1,0 +1,9 @@
+{{ config(materialized='view') }}
+
+total_visitors,
+    COUNT(DISTINCT f.visitor_id) AS first_time_visitors,
+    (COUNT(DISTINCT o.visitor_id) - COUNT(DISTINCT f.visitor_id)) AS returning_visitors
+FROM app_overall_metrics_vw_dl o
+LEFT JOIN app_first_visitor_vw_dl f
+    ON o.visitor_id = f.visitor_id
+GROUP BY o.dt;

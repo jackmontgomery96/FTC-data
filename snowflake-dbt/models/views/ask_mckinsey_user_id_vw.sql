@@ -1,0 +1,4 @@
+{{ config(materialized='view') }}
+
+SELECT *
+FROM ASKMCKINSEY_17856_DB.PROD.CONVERSATIONS;

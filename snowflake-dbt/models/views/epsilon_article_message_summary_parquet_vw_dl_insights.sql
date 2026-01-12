@@ -1,0 +1,5 @@
+{{ config(materialized='view') }}
+
+SELECT *
+FROM EPSILON_CONTENT_MESSAGE_SUMMARY_DATA
+WHERE NOT (SUBJECT_LINE_TEXT LIKE '%[#assign%');

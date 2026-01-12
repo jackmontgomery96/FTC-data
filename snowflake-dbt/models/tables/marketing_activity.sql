@@ -1,0 +1,30 @@
+{{ config(materialized='table') }}
+
+select
+  cast(null as number) as marketing_activity_dl_key,
+  cast(null as number) as activity_log_identifier,
+  cast(null as number) as vuture_contact_identifier,
+  cast(null as varchar) as clientlink_contact_identifier,
+  cast(null as varchar) as sitecore_id,
+  cast(null as varchar) as contact_email_address_text,
+  cast(null as varchar) as email_subject_text,
+  cast(null as varchar) as url_text,
+  cast(null as number) as vuture_site_page_identifier,
+  cast(null as varchar) as vuture_site_page_name,
+  cast(null as number) as vuture_campaign_identifier,
+  cast(null as varchar) as vuture_campaign_name,
+  cast(null as number) as vuture_container_identifier,
+  cast(null as varchar) as vuture_container_name,
+  cast(null as varchar) as campaign_tag_text,
+  cast(null as number) as event_type_identifier,
+  cast(null as varchar) as activity_timestamp,
+  cast(null as varchar) as activity_timestamp_format,
+  cast(null as varchar) as activity_type_identifier,
+  cast(null as varchar) as activity_type_name,
+  cast(null as varchar) as additional_activity_detail_text,
+  cast(null as number) as email_send_batch_identifier,
+  cast(null as number) as etl_batch_identifier,
+  cast(null as varchar) as etl_load_timestamp,
+  cast(null as number) as organization_contact_dl_key,
+  cast(null as varchar) as activity_date
+where 1 = 0

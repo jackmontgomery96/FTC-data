@@ -10,7 +10,7 @@ from snowflake_connection import get_snowflake_connection
 logging.basicConfig(level=logging.INFO)
 
 # ✅ Hardcode the view name for now
-VIEW_FILE = "views/ab_mpr_monthly_insightsreads_ltc_vw.sql"
+VIEW_FILE = "snowflake-dbt/models/views/ab_mpr_monthly_insightsreads_ltc_vw.sql"
 
 def read_view_sql(file_path: str) -> str:
     if not os.path.exists(file_path):

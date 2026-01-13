@@ -19,7 +19,7 @@ jobs:
       SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
       SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
       SNOWFLAKE_SCHEMA: ${{ secrets.SNOWFLAKE_SCHEMA }}
-      SNOWFLAKE_PRIVATE_KEY_PATH: snowflake-dbt/private_key.p8
+      SNOWFLAKE_PRIVATE_KEY_PATH: private_key.p8
 
     steps:
       - name: Checkout repo
@@ -38,8 +38,8 @@ jobs:
       - name: Create private key file
         run: |
           cd snowflake-dbt
-          echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > snowflake-dbt/private_key.p8
-          chmod 600 snowflake-dbt/private_key.p8
+          echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > private_key.p8
+          chmod 600 private_key.p8
       
       - name: Validate Table Models
         run: |

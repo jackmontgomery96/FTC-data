@@ -42,10 +42,6 @@ jobs:
           echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > private_key.p8
           chmod 600 private_key.p8
       
-      - name: Validate View Syntax
-        run: |
-          python scripts/pre_validate_view.py
-
       - name: Validate Table Models
         run: |
           cd snowflake-dbt
@@ -66,6 +62,15 @@ jobs:
         run: |
           cd snowflake-dbt
           dbt debug --profiles-dir . --target $ENV
+          
+      - name: Compile single view
+        run: |
+          cd snowflake-dbt
+          dbt compile --select ab_mpr_monthly_insightsreads_ltc_vw --profiles-dir . --target uat
+
+      - name: Validate compiled view SQL
+        run: |
+          python scripts/validate_compiled_view.py
 
       - name: Deploy dbt on UAT
         run: |

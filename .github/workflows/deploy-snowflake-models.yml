@@ -33,7 +33,7 @@ jobs:
       - name: Install dbt Snowflake
         run: |
           python -m pip install --upgrade pip
-          pip install dbt-snowflake
+          pip install dbt-snowflake, dotenv
 
       - name: Create private key file
         run: |

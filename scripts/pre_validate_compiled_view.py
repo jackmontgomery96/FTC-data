@@ -40,7 +40,10 @@ def validate_view():
             cur.execute(f"""
                 BEGIN;
                 CREATE OR REPLACE VIEW TEMP_VALIDATE_VIEW AS
-                {select_sql};
+                SELECT * 
+                FROM (
+                {select_sql}
+                );
                 ROLLBACK;
             """)
             logging.info("✅ View syntax is valid")

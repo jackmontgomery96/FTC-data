@@ -19,6 +19,7 @@ jobs:
       SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
       SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
       SNOWFLAKE_SCHEMA: ${{ secrets.SNOWFLAKE_SCHEMA }}
+      SNOWFLAKE_PRIVATE_KEY_PATH: snowflake-dbt/private_key.p8
 
     steps:
       - name: Checkout repo
@@ -40,17 +41,30 @@ jobs:
           echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > private_key.p8
           chmod 600 private_key.p8
       
-      - name: Validate dbt project in UAT
+      - name: Validate Table Models
+        run: |
+          cd snowflake-dbt
+          echo "=========="
+          echo "Validating all Table models..."
+          echo "=========="
+          dbt parse --select tag:table --profiles-dir . --target $ENV
+          dbt compile --select tag:table --profiles-dir . --target $ENV
+      
+      - name: Validate View Models
+        run: |
+          cd snowflake-dbt
+          echo "=========="
+          echo "Validating all View models..."
+          echo "=========="
+          dbt parse --select tag:view --profiles-dir . --target $ENV
+          dbt compile --select tag:view --profiles-dir . --target $ENV
+
+      - name: Validate dbt project connection
         run: |
           cd snowflake-dbt
           dbt debug --profiles-dir . --target $ENV
-          dbt compile --profiles-dir . --target $ENV
-        env:
-          SNOWFLAKE_PRIVATE_KEY_PATH: private_key.p8
 
       - name: Deploy dbt on UAT
         run: |
           cd snowflake-dbt
           dbt run --profiles-dir . --target $ENV
-        env:
-          SNOWFLAKE_PRIVATE_KEY_PATH: private_key.p8

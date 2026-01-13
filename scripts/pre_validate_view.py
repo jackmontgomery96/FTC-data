@@ -39,4 +39,4 @@ def validate_view(view_name: str, sql: str):
 if __name__ == "__main__":
     view_name = os.path.splitext(os.path.basename(VIEW_FILE))[0]
     view_sql = read_view_sql(VIEW_FILE)
-    validate_view(VIEW_NAME, VIEW_SQL)
+    validate_view(view_name, view_sql)

@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH web_data AS (
     SELECT
       LEFT(report_suite_time, 7) AS Month_date,
       last_touch_marketing_channel_name,

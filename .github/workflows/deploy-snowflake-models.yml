@@ -47,8 +47,7 @@ jobs:
           echo "=========="
           echo "Validating all Table models..."
           echo "=========="
-          dbt parse --profiles-dir . --target $ENV
-          dbt compile --select tag:table --profiles-dir . --target $ENV
+          dbt compile --select path:models/tables --profiles-dir . --target $ENV
       
       - name: Validate View Models
         run: |
@@ -56,8 +55,7 @@ jobs:
           echo "=========="
           echo "Validating all View models..."
           echo "=========="
-          dbt parse --profiles-dir . --target $ENV
-          dbt compile --select tag:view --profiles-dir . --target $ENV
+          dbt compile --select path:models/views --profiles-dir . --target $ENV
 
       - name: Validate dbt project connection
         run: |

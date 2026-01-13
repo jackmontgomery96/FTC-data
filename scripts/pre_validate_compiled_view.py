@@ -20,17 +20,8 @@ def read_compiled_sql(path: str) -> str:
 
     return sql.strip().rstrip(";")
 
-def extract_select_sql(compiled_sql: str) -> str:
-    lower_sql = compiled_sql.lower()
-    idx = lower_sql.find(" as ")
-    if idx == -1:
-        raise ValueError("Unable to locate AS clause in compiled SQL")
-
-    return compiled_sql[idx + 4 :].strip().lstrip("(").rstrip(")")
-
 def validate_view():
     compiled_sql = read_compiled_sql(COMPILED_VIEW_PATH)
-    select_sql = extract_select_sql(compiled_sql)
 
     conn = get_snowflake_connection()
     try:
@@ -40,10 +31,7 @@ def validate_view():
             cur.execute(f"""
                 BEGIN;
                 CREATE OR REPLACE VIEW TEMP_VALIDATE_VIEW AS
-                SELECT * 
-                FROM (
-                {select_sql}
-                );
+                {compiled_sql};
                 ROLLBACK;
             """)
             logging.info("✅ View syntax is valid")

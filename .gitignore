@@ -1,0 +1,20 @@
+# Environment files
+.env
+*.env
+scripts/.env
+
+# Snowflake keys
+*.pem
+*.p8
+
+# Python
+__pycache__/
+*.pyc
+scripts/.venv/
+
+# OS
+.DS_Store
+
+#local settings
+test_snowflake.py
+snowflake_connection_local.py

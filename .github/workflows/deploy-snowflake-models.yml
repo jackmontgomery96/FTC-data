@@ -41,6 +41,10 @@ jobs:
           echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > private_key.p8
           chmod 600 private_key.p8
       
+      - name: Validate View Syntax
+        run: |
+          python scripts/pre_validate_view.py
+
       - name: Validate Table Models
         run: |
           cd snowflake-dbt

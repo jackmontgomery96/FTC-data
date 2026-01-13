@@ -28,12 +28,12 @@ def validate_view():
         cur = conn.cursor()
         try:
             logging.info("Validating compiled view SQL in Snowflake...")
+            cur.execute("BEGIN")
             cur.execute(f"""
-                BEGIN;
                 CREATE OR REPLACE VIEW TEMP_VALIDATE_VIEW AS
                 {compiled_sql};
-                ROLLBACK;
             """)
+            cur.execute("ROLLBACK")
             logging.info("✅ View syntax is valid")
         except Exception as e:
             logging.error("❌ View syntax validation failed")

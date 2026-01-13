@@ -62,7 +62,7 @@ jobs:
         run: |
           cd snowflake-dbt
           dbt debug --profiles-dir . --target $ENV
-          
+
       - name: Compile single view
         run: |
           cd snowflake-dbt
@@ -70,7 +70,7 @@ jobs:
 
       - name: Validate compiled view SQL
         run: |
-          python scripts/validate_compiled_view.py
+          python scripts/pre_validate_compiled_view.py
 
       - name: Deploy dbt on UAT
         run: |

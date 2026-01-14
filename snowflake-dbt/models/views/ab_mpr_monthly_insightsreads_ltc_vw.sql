@@ -102,4 +102,4 @@ FROM (
   )
   GROUP BY 1, 2
 )
-WHERE Month_date >= '2023-01';
+WHERE Month_date >= '2023-01'

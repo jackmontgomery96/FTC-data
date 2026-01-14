@@ -112,4 +112,4 @@ FROM (
     half_month_number,
     last_touch_marketing_channel_name
 )
-WHERE Month_date >= '2023-01';
+WHERE Month_date >= '2023-01'

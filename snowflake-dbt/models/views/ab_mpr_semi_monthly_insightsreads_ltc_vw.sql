@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH web_data AS (
     SELECT
       'WEB' AS source_name,
       LEFT(report_suite_time, 7) AS Month_date,

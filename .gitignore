@@ -10,6 +10,7 @@ scripts/.env
 # Python
 __pycache__/
 *.pyc
+.venv/
 scripts/.venv/
 
 # OS

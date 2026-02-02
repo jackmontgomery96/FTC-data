@@ -19,3 +19,6 @@ scripts/.venv/
 #local settings
 test_snowflake.py
 snowflake_connection_local.py
+snowflake-dbt/.user.yml
+snowflake-dbt/logs/
+snowflake-dbt/target/

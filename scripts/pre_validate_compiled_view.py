@@ -64,6 +64,7 @@ def validate_view(view_path: str, conn: SnowflakeConnection) -> None:
         logging.error(f"Error details: {str(e)}")
         global view_with_errors
         view_with_errors += 1
+        raise
 
 def main():
     conn = get_snowflake_connection()

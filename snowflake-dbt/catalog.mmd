@@ -1,0 +1,1969 @@
+flowchart TB
+  ACTIVE_LATEST_EMAIL_IDS[ACTIVE_LATEST_EMAIL_IDS]
+  APPLE_PODCAST_METADATA[APPLE_PODCAST_METADATA]
+  APP_HIT_DATA[APP_HIT_DATA]
+  APP_HIT_DATA_DAILY_SUMMARY[APP_HIT_DATA_DAILY_SUMMARY]
+  APP_OPERATING_SYSTEMS[APP_OPERATING_SYSTEMS]
+  APP_SCREEN_NAME_MAPPING[APP_SCREEN_NAME_MAPPING]
+  ARTICLE_INFO[ARTICLE_INFO]
+  ARTICLE_PRACTICE_SUMMARY[ARTICLE_PRACTICE_SUMMARY]
+  AdobeAppData[AdobeAppData]
+  AdobeWebData[AdobeWebData]
+  AlumniWebData[AlumniWebData]
+  BM_CLIENT_LINK_DATA_VW[BM_CLIENT_LINK_DATA_VW]
+  CAST[CAST]
+  CLIENTLINK_DATA_360_VW[CLIENTLINK_DATA_360_VW]
+  CL_overlap[CL_overlap]
+  COM_Traffic_CTE[COM_Traffic_CTE]
+  CONTENT_METADATA_VW[CONTENT_METADATA_VW]
+  CONTENT_PERFORMANCE_ENGAGEMENT_SUMMARY_VW_DL[CONTENT_PERFORMANCE_ENGAGEMENT_SUMMARY_VW_DL]
+  CONTENT_PERFORMANCE_SOCIAL_SHARE_SUMMARY_VW_DL[CONTENT_PERFORMANCE_SOCIAL_SHARE_SUMMARY_VW_DL]
+  CONTENT_PERFORMANCE_VISITOR_VW_DL[CONTENT_PERFORMANCE_VISITOR_VW_DL]
+  CONVERSATIONS[CONVERSATIONS]
+  CUSTOMER_PROFILE_DATA[CUSTOMER_PROFILE_DATA]
+  Completed_registeration_users[Completed_registeration_users]
+  DAILY_ARTICLE_BLOG_ENGAGEMENT[DAILY_ARTICLE_BLOG_ENGAGEMENT]
+  DAILY_ARTICLE_BLOG_VISITOR_DETAIL[DAILY_ARTICLE_BLOG_VISITOR_DETAIL]
+  DAILY_SOCIAL_SHARE[DAILY_SOCIAL_SHARE]
+  EMAIL_ACTIVITY_DATA[EMAIL_ACTIVITY_DATA]
+  EPSILON_CONTENT_MESSAGE_SUMMARY_DATA[EPSILON_CONTENT_MESSAGE_SUMMARY_DATA]
+  FIFTEEN_DAY_INSIGHT_TRAFFIC_READ_SUMMARY[FIFTEEN_DAY_INSIGHT_TRAFFIC_READ_SUMMARY]
+  Foryou[Foryou]
+  Home[Home]
+  LAST_MONTH_SUM_OF_DAILY_TOTAL_TIME_SPENT[LAST_MONTH_SUM_OF_DAILY_TOTAL_TIME_SPENT]
+  LAST_WEEK_SUM_OF_DAILY_TOTAL_TIME_SPENT[LAST_WEEK_SUM_OF_DAILY_TOTAL_TIME_SPENT]
+  MONTHLY_SOCIAL_SHARE_COUNT[MONTHLY_SOCIAL_SHARE_COUNT]
+  MONTHLY_VISITOR_COUNT[MONTHLY_VISITOR_COUNT]
+  OMNY_DAILY_SUMMARY_DATA[OMNY_DAILY_SUMMARY_DATA]
+  ORGANIZATION_ACCOUNT[ORGANIZATION_ACCOUNT]
+  ORGANIZATION_CONTACT[ORGANIZATION_CONTACT]
+  Onboarded_users[Onboarded_users]
+  PERIOD_NUMBER_SRC[PERIOD_NUMBER_SRC]
+  PODCAST_DEVICE[PODCAST_DEVICE]
+  PODCAST_DOWNLOAD_SOURCE[PODCAST_DOWNLOAD_SOURCE]
+  PODCAST_METADATA_VW[PODCAST_METADATA_VW]
+  QUARTERLY_PERFORMANCE_ENGAGEMENT_DATA[QUARTERLY_PERFORMANCE_ENGAGEMENT_DATA]
+  QUARTERLY_PERFORMANCE_SOCIAL_DATA[QUARTERLY_PERFORMANCE_SOCIAL_DATA]
+  QUARTERLY_PERFORMANCE_VISITOR_DATA[QUARTERLY_PERFORMANCE_VISITOR_DATA]
+  QUARTERLY_SOCIAL_SHARE_COUNT[QUARTERLY_SOCIAL_SHARE_COUNT]
+  QUARTERLY_SUM_OF_DAILY_TOTAL_TIME_SPENT[QUARTERLY_SUM_OF_DAILY_TOTAL_TIME_SPENT]
+  QUARTERLY_VISITOR_COUNT[QUARTERLY_VISITOR_COUNT]
+  RDL_DATE_TABLE[RDL_DATE_TABLE]
+  RPTNG_SEGMENTATION[RPTNG_SEGMENTATION]
+  R_Levels_CTE[R_Levels_CTE]
+  SITECORE_BLOG_INFO[SITECORE_BLOG_INFO]
+  SITECORE_UB_INFO[SITECORE_UB_INFO]
+  Sign_in_app_users[Sign_in_app_users]
+  Sign_in_users[Sign_in_users]
+  Skip_users[Skip_users]
+  Started_registeration_users[Started_registeration_users]
+  TIME_PERIOD_NUMBER_ALL_DATA[TIME_PERIOD_NUMBER_ALL_DATA]
+  TRANSIT_ADOBE_WEB_VISITOR_PSID_360[TRANSIT_ADOBE_WEB_VISITOR_PSID_360]
+  TRY_TO_DATE[TRY_TO_DATE]
+  USER_CL_MV_AC3[USER_CL_MV_AC3]
+  USER_DATA_MV_AC3[USER_DATA_MV_AC3]
+  USER_EVENT_AUDIT[USER_EVENT_AUDIT]
+  USER_SUBSCRIPTION[USER_SUBSCRIPTION]
+  USER_WORK_EXPERIENCE_MV_AC3[USER_WORK_EXPERIENCE_MV_AC3]
+  WEB_GEO_COUNTRY[WEB_GEO_COUNTRY]
+  WEB_HIT_DATA[WEB_HIT_DATA]
+  WEB_VISITOR_ALL_PSID_RSCORE_VW[WEB_VISITOR_ALL_PSID_RSCORE_VW]
+  WEEKLY_APP_SUMMARY_PARQUET[WEEKLY_APP_SUMMARY_PARQUET]
+  WEEKLY_DOTCOM_SUMMARY_PARQUET[WEEKLY_DOTCOM_SUMMARY_PARQUET]
+  WEEKLY_SOCIAL_SHARE_COUNT[WEEKLY_SOCIAL_SHARE_COUNT]
+  WEEKLY_VISITOR_COUNT[WEEKLY_VISITOR_COUNT]
+  WEEK_MONTH_DATE[WEEK_MONTH_DATE]
+  Web_overall[Web_overall]
+  With_Com[With_Com]
+  YEARLY_PERFORMANCE_ENGAGEMENT_DATA[YEARLY_PERFORMANCE_ENGAGEMENT_DATA]
+  YEARLY_PERFORMANCE_SOCIAL_DATA[YEARLY_PERFORMANCE_SOCIAL_DATA]
+  YEARLY_PERFORMANCE_VISITOR_DATA[YEARLY_PERFORMANCE_VISITOR_DATA]
+  YEARLY_SOCIAL_SHARE_COUNT[YEARLY_SOCIAL_SHARE_COUNT]
+  YEARLY_SUM_OF_DAILY_TOTAL_TIME_SPENT[YEARLY_SUM_OF_DAILY_TOTAL_TIME_SPENT]
+  YEARLY_VISITOR_COUNT[YEARLY_VISITOR_COUNT]
+  ab_mpr_monthly_insightsreads_ltc_vw[ab_mpr_monthly_insightsreads_ltc_vw]
+  ab_mpr_semi_monthly_insightsreads_ltc_vw[ab_mpr_semi_monthly_insightsreads_ltc_vw]
+  active[active]
+  active_email_ids_cte[active_email_ids_cte]
+  active_emails_360_vw[active_emails_360_vw]
+  active_emails_360_vw_new[active_emails_360_vw_new]
+  active_latest_email_ids[active_latest_email_ids]
+  active_new[active_new]
+  active_subscriber_totals[active_subscriber_totals]
+  active_total[active_total]
+  adobe_app_360_vw_dl[adobe_app_360_vw_dl]
+  adobe_app_cortex_360_vw_dl[adobe_app_cortex_360_vw_dl]
+  adobe_data[adobe_data]
+  adobe_data_final_cte[adobe_data_final_cte]
+  adobe_data_global[adobe_data_global]
+  adobe_web_360_vw_dl[adobe_web_360_vw_dl]
+  adobe_web_cortex_360_vw_dl[adobe_web_cortex_360_vw_dl]
+  adobe_web_visitor_psid_360_vw[adobe_web_visitor_psid_360_vw]
+  after_home_screens[after_home_screens]
+  ag_insights_source_reads_parquet_vw[ag_insights_source_reads_parquet_vw]
+  agg_podcast_data[agg_podcast_data]
+  airship_events_data_table[airship_events_data_table]
+  airship_rtds_data_summary_vw[airship_rtds_data_summary_vw]
+  airship_rtds_data_vw[airship_rtds_data_vw]
+  airship_rtds_events_data[airship_rtds_events_data]
+  all_distinct_visitor_id[all_distinct_visitor_id]
+  all_send_messages[all_send_messages]
+  all_time_sum[all_time_sum]
+  all_users[all_users]
+  alumni[alumni]
+  alumni_adobe_data_cte[alumni_adobe_data_cte]
+  alumni_data_cte[alumni_data_cte]
+  alumni_demographics_360_vw[alumni_demographics_360_vw]
+  ap[ap]
+  app_article_blog_channel_detail[app_article_blog_channel_detail]
+  app_article_blog_device_summary_parquet_vw[app_article_blog_device_summary_parquet_vw]
+  app_avg_timespent_vw[app_avg_timespent_vw]
+  app_browser_type[app_browser_type]
+  app_campaign[app_campaign]
+  app_channel_visitor_detail[app_channel_visitor_detail]
+  app_color_depth[app_color_depth]
+  app_country[app_country]
+  app_country_insights_reads_vw[app_country_insights_reads_vw]
+  app_data[app_data]
+  app_data_all_users[app_data_all_users]
+  app_data_registered_users[app_data_registered_users]
+  app_detail[app_detail]
+  app_details_vw[app_details_vw]
+  app_device[app_device]
+  app_device_name_vw[app_device_name_vw]
+  app_device_reads_detail[app_device_reads_detail]
+  app_device_visitor_detail[app_device_visitor_detail]
+  app_devicetype_insights_reads_vw[app_devicetype_insights_reads_vw]
+  app_downloads_detailed[app_downloads_detailed]
+  app_email_dashboard_device_summary_parquet_vw[app_email_dashboard_device_summary_parquet_vw]
+  app_emd_device_cl_data_vw[app_emd_device_cl_data_vw]
+  app_event[app_event]
+  app_first_opens[app_first_opens]
+  app_first_opens_vw[app_first_opens_vw]
+  app_first_visitor_vw[app_first_visitor_vw]
+  app_first_visitor_vw_dl[app_first_visitor_vw_dl]
+  app_guest_pagetime[app_guest_pagetime]
+  app_hit[app_hit]
+  app_hit_data[app_hit_data]
+  app_hit_data_cte[app_hit_data_cte]
+  app_hit_data_daily_summary[app_hit_data_daily_summary]
+  app_hit_data_insights[app_hit_data_insights]
+  app_hit_data_lifetime_summary[app_hit_data_lifetime_summary]
+  app_hit_data_parquet_airship_vw[app_hit_data_parquet_airship_vw]
+  app_hit_device_final[app_hit_device_final]
+  app_immediate_screen_vw_dl[app_immediate_screen_vw_dl]
+  app_immediate_screen_vw_dl_ab[app_immediate_screen_vw_dl_ab]
+  app_incoming_channel_screen_type_vw_dl[app_incoming_channel_screen_type_vw_dl]
+  app_insights_immediate_screen_vw[app_insights_immediate_screen_vw]
+  app_insights_job_title_vw_dl[app_insights_job_title_vw_dl]
+  app_insights_most_read_vw_dl[app_insights_most_read_vw_dl]
+  app_insights_overview_vw_dl[app_insights_overview_vw_dl]
+  app_insights_reads[app_insights_reads]
+  app_insights_reads_last_touch_channel[app_insights_reads_last_touch_channel]
+  app_languages[app_languages]
+  app_log_in_user[app_log_in_user]
+  app_loggedin_vw_dl[app_loggedin_vw_dl]
+  app_most_visited_screen_vw_dl[app_most_visited_screen_vw_dl]
+  app_new_onboarded_vw_dl[app_new_onboarded_vw_dl]
+  app_new_registeration_complete_vw_dl[app_new_registeration_complete_vw_dl]
+  app_new_registeration_complete_vw_dl_newlogic[app_new_registeration_complete_vw_dl_newlogic]
+  app_new_registeration_start_vw_dl[app_new_registeration_start_vw_dl]
+  app_new_registeration_start_vw_dl_newlogic[app_new_registeration_start_vw_dl_newlogic]
+  app_new_registered_vw_dl[app_new_registered_vw_dl]
+  app_new_signin_vw_dl[app_new_signin_vw_dl]
+  app_new_signin_vw_dl_newlogic[app_new_signin_vw_dl_newlogic]
+  app_operating_systems[app_operating_systems]
+  app_os_users[app_os_users]
+  app_overall_metrics_vw_dl[app_overall_metrics_vw_dl]
+  app_overall_registered_vw_dl[app_overall_registered_vw_dl]
+  app_plugins[app_plugins]
+  app_push_top_pages_vw_dl[app_push_top_pages_vw_dl]
+  app_reads_vw_dl[app_reads_vw_dl]
+  app_referrer_type[app_referrer_type]
+  app_registeration_complete_vw_dl[app_registeration_complete_vw_dl]
+  app_registeration_start_vw_dl[app_registeration_start_vw_dl]
+  app_registered_pagetime[app_registered_pagetime]
+  app_registration_complete_rate_vw_dl_ag[app_registration_complete_rate_vw_dl_ag]
+  app_registration_new_users_complete_rate_vw_dl[app_registration_new_users_complete_rate_vw_dl]
+  app_registration_new_users_complete_rate_vw_dl_new[app_registration_new_users_complete_rate_vw_dl_new]
+  app_repeat_visitor_metrics_vw_dl[app_repeat_visitor_metrics_vw_dl]
+  app_resolution[app_resolution]
+  app_returing_metrics_vw_dl[app_returing_metrics_vw_dl]
+  app_returning_open_bysignin_vw_dl[app_returning_open_bysignin_vw_dl]
+  app_returning_open_ltc_vw_dl[app_returning_open_ltc_vw_dl]
+  app_returning_opens[app_returning_opens]
+  app_returning_opens_vw_dl[app_returning_opens_vw_dl]
+  app_returning_visitor[app_returning_visitor]
+  app_returning_visitor_vw_dl[app_returning_visitor_vw_dl]
+  app_screen_name_mapping[app_screen_name_mapping]
+  app_share_save[app_share_save]
+  app_site[app_site]
+  app_skip_users_vw[app_skip_users_vw]
+  app_skip_users_vw_dl[app_skip_users_vw_dl]
+  app_skip_users_vw_dl_newlogic[app_skip_users_vw_dl_newlogic]
+  app_timespent_guest_vw[app_timespent_guest_vw]
+  app_timespent_overall_vw[app_timespent_overall_vw]
+  app_timespent_registered_vw[app_timespent_registered_vw]
+  app_timespent_vw[app_timespent_vw]
+  app_timespent_vw_dl[app_timespent_vw_dl]
+  app_timespent_vw_dl_ab[app_timespent_vw_dl_ab]
+  app_total_pagetime[app_total_pagetime]
+  app_traffic[app_traffic]
+  app_user_audit_registrations[app_user_audit_registrations]
+  app_visitor_screen_vw_dl[app_visitor_screen_vw_dl]
+  apple_data[apple_data]
+  apple_followers[apple_followers]
+  apple_meta[apple_meta]
+  apple_meta_followers[apple_meta_followers]
+  apple_metadata_ranked[apple_metadata_ranked]
+  apple_podcast_daily_summary_data[apple_podcast_daily_summary_data]
+  apple_podcast_metadata[apple_podcast_metadata]
+  article_blog_activity_summary_history[article_blog_activity_summary_history]
+  article_blog_activity_summary_parquet_vw_dl_insights[article_blog_activity_summary_parquet_vw_dl_insights]
+  article_blog_channel_summary_parquet_vw_dl_insights[article_blog_channel_summary_parquet_vw_dl_insights]
+  article_blog_country_detail[article_blog_country_detail]
+  article_blog_country_summary_parquet_vw_dl_insights[article_blog_country_summary_parquet_vw_dl_insights]
+  article_blog_device_summary_parquet_vw_dl_insights[article_blog_device_summary_parquet_vw_dl_insights]
+  article_blog_engagement_summary_history[article_blog_engagement_summary_history]
+  article_blog_engagement_summary_vw_dl_insights[article_blog_engagement_summary_vw_dl_insights]
+  article_blog_history_summary[article_blog_history_summary]
+  article_blog_podcast_summary_vw_dl[article_blog_podcast_summary_vw_dl]
+  article_blog_reader_engagement_summary_parquet_vw_dl_insights[article_blog_reader_engagement_summary_parquet_vw_dl_insights]
+  article_blog_recirculation_summary_history[article_blog_recirculation_summary_history]
+  article_blog_summary[article_blog_summary]
+  article_blog_ub_metadata_vw_dl[article_blog_ub_metadata_vw_dl]
+  article_blog_ub_metadata_vw_dl_insights[article_blog_ub_metadata_vw_dl_insights]
+  article_blog_video_summary_history[article_blog_video_summary_history]
+  article_blog_video_summary_vw_dl_insights[article_blog_video_summary_vw_dl_insights]
+  article_data_cl[article_data_cl]
+  article_demandbase_com_industry_summary_vw_dl_insights[article_demandbase_com_industry_summary_vw_dl_insights]
+  article_demandbase_com_organization_summary_vw_dl[article_demandbase_com_organization_summary_vw_dl]
+  article_info[article_info]
+  article_practice[article_practice]
+  article_practice_KPI[article_practice_KPI]
+  article_practice_summary[article_practice_summary]
+  article_traffic_vw_dl[article_traffic_vw_dl]
+  article_video_detail[article_video_detail]
+  articles_user_rating_data[articles_user_rating_data]
+  as[as]
+  ask_mckc_cte[ask_mckc_cte]
+  ask_mckinsey_cl_data_vw[ask_mckinsey_cl_data_vw]
+  ask_mckinsey_user_count_data_vw[ask_mckinsey_user_count_data_vw]
+  ask_mckinsey_user_id_vw[ask_mckinsey_user_id_vw]
+  askinsights_chat_history[askinsights_chat_history]
+  base[base]
+  base_all[base_all]
+  base_data[base_data]
+  blog_demandbase_com_industry_summary_vw_dl_insights[blog_demandbase_com_industry_summary_vw_dl_insights]
+  blog_demandbase_com_organization_summary_vw_dl_insights[blog_demandbase_com_organization_summary_vw_dl_insights]
+  bm_cid_dashboard[bm_cid_dashboard]
+  bm_cid_dashboard_cid_url_mapping_vw[bm_cid_dashboard_cid_url_mapping_vw]
+  bm_cid_dashboard_link_text_vw_dl[bm_cid_dashboard_link_text_vw_dl]
+  bm_cid_dashboard_rscore_vw[bm_cid_dashboard_rscore_vw]
+  bm_client_link_data_vw[bm_client_link_data_vw]
+  bm_com_companies_vw[bm_com_companies_vw]
+  bounce_rate_calculation[bounce_rate_calculation]
+  c[c]
+  calculate_bounce_visit[calculate_bounce_visit]
+  cid_code_name_maping_table[cid_code_name_maping_table]
+  cid_mapped[cid_mapped]
+  cid_mapping_filtered[cid_mapping_filtered]
+  cid_parts_extracted[cid_parts_extracted]
+  cl4p_cl4c[cl4p_cl4c]
+  cl4p_cl4c_email_address[cl4p_cl4c_email_address]
+  click_calc[click_calc]
+  click_date[click_date]
+  client_link[client_link]
+  clientlink_data_360_vw[clientlink_data_360_vw]
+  clientlink_ranked[clientlink_ranked]
+  com_overlap_vw[com_overlap_vw]
+  combination_metadata[combination_metadata]
+  combined_email_address[combined_email_address]
+  completed_registration_new_users[completed_registration_new_users]
+  completed_registration_users[completed_registration_users]
+  completed_sign_in_users[completed_sign_in_users]
+  condition[condition]
+  consider_max2_finalidenitifier[consider_max2_finalidenitifier]
+  contact_us_click_submission_KPI[contact_us_click_submission_KPI]
+  content_activity_summary_union_vw_dl[content_activity_summary_union_vw_dl]
+  content_cl_r_score_cxo_interaction_email_vw_dl[content_cl_r_score_cxo_interaction_email_vw_dl]
+  content_cl_r_score_cxo_title_email_vw_dl[content_cl_r_score_cxo_title_email_vw_dl]
+  content_daily_activity_summary_parquet_custom_vw_dl[content_daily_activity_summary_parquet_custom_vw_dl]
+  content_daily_activity_summary_union_vw_dl[content_daily_activity_summary_union_vw_dl]
+  content_daily_summary_parquet_vw[content_daily_summary_parquet_vw]
+  content_metadata_vw[content_metadata_vw]
+  content_performance_engagement_summary_vw_dl[content_performance_engagement_summary_vw_dl]
+  content_performance_social_share_summary_vw_dl[content_performance_social_share_summary_vw_dl]
+  content_performance_visitor_vw_dl[content_performance_visitor_vw_dl]
+  content_user_subs_title_vw_dl[content_user_subs_title_vw_dl]
+  cpt_data_cte[cpt_data_cte]
+  crm_level_of_interaction_r_score[crm_level_of_interaction_r_score]
+  current_data[current_data]
+  current_month_stats[current_month_stats]
+  current_year_summary[current_year_summary]
+  customer_profile_data[customer_profile_data]
+  cxo_data[cxo_data]
+  d[d]
+  daily_article_blog_channel_summary_history[daily_article_blog_channel_summary_history]
+  daily_article_blog_channel_summary_parquet_vw_dl_insights[daily_article_blog_channel_summary_parquet_vw_dl_insights]
+  daily_article_blog_device_summary_history[daily_article_blog_device_summary_history]
+  daily_data[daily_data]
+  daily_podcast[daily_podcast]
+  daily_scorecard[daily_scorecard]
+  daily_subscription_summary[daily_subscription_summary]
+  date_table[date_table]
+  db_industry_segmentation[db_industry_segmentation]
+  demandbase_data[demandbase_data]
+  distinct_visit_sid[distinct_visit_sid]
+  distinct_visitor[distinct_visitor]
+  distinct_visitors[distinct_visitors]
+  distinct_visitors_screen_names[distinct_visitors_screen_names]
+  domain_reference_data[domain_reference_data]
+  dotcom[dotcom]
+  dotcom_traffic[dotcom_traffic]
+  dotcom_url_dashboard_parquet_vw_union[dotcom_url_dashboard_parquet_vw_union]
+  dotcom_url_dashboard_parquet_vw_union_backup[dotcom_url_dashboard_parquet_vw_union_backup]
+  email[email]
+  email_activity[email_activity]
+  email_activity_aggregated_data[email_activity_aggregated_data]
+  email_activity_cte[email_activity_cte]
+  email_activity_data[email_activity_data]
+  email_agg[email_agg]
+  email_dashboard_email_reads_section_parquet_vw[email_dashboard_email_reads_section_parquet_vw]
+  email_dashboard_reads_section_parquet_vw[email_dashboard_reads_section_parquet_vw]
+  email_dashboard_section_recirculation_parquet_vw[email_dashboard_section_recirculation_parquet_vw]
+  email_ids_from_us[email_ids_from_us]
+  email_info[email_info]
+  email_info_metrics[email_info_metrics]
+  emd_category_ncodes_mapping_table[emd_category_ncodes_mapping_table]
+  emd_device_cl_web_data_vw[emd_device_cl_web_data_vw]
+  emd_device_summary_parquet_vw[emd_device_summary_parquet_vw]
+  emd_list_email_performance_vw[emd_list_email_performance_vw]
+  emd_list_performance_cl_global_reads_vw[emd_list_performance_cl_global_reads_vw]
+  emd_list_performance_cl_web_data_vw[emd_list_performance_cl_web_data_vw]
+  emd_list_performance_com_data_vw[emd_list_performance_com_data_vw]
+  emd_list_performance_deployment_traffic_data_vw[emd_list_performance_deployment_traffic_data_vw]
+  emd_message_tab_deployment_vw[emd_message_tab_deployment_vw]
+  emd_message_to_campaign_mapping_vw[emd_message_to_campaign_mapping_vw]
+  emd_monthly_active_historical_data[emd_monthly_active_historical_data]
+  emd_monthly_churned_historical_data[emd_monthly_churned_historical_data]
+  emd_monthly_email_active_historical_data[emd_monthly_email_active_historical_data]
+  emd_monthly_email_inactive_historical_data[emd_monthly_email_inactive_historical_data]
+  emd_monthly_email_retention_vw[emd_monthly_email_retention_vw]
+  emd_monthly_engaged_historical_data[emd_monthly_engaged_historical_data]
+  emd_monthly_file_dates[emd_monthly_file_dates]
+  emd_monthly_file_dates_table[emd_monthly_file_dates_table]
+  emd_monthly_inactive_historical_data[emd_monthly_inactive_historical_data]
+  emd_monthly_insights_reads_job_title_vw[emd_monthly_insights_reads_job_title_vw]
+  emd_monthly_job_title_vw[emd_monthly_job_title_vw]
+  emd_monthly_list_active_business_function_historical_data[emd_monthly_list_active_business_function_historical_data]
+  emd_monthly_list_active_historical_data[emd_monthly_list_active_historical_data]
+  emd_monthly_list_active_job_title_historical_data[emd_monthly_list_active_job_title_historical_data]
+  emd_monthly_list_active_location_historical_data[emd_monthly_list_active_location_historical_data]
+  emd_monthly_list_active_organisation_historical_data[emd_monthly_list_active_organisation_historical_data]
+  emd_monthly_list_churned_historical_data[emd_monthly_list_churned_historical_data]
+  emd_monthly_list_click_open_rate_job_title_historical_data[emd_monthly_list_click_open_rate_job_title_historical_data]
+  emd_monthly_list_email_active_historical_data[emd_monthly_list_email_active_historical_data]
+  emd_monthly_list_email_inactive_historical_data[emd_monthly_list_email_inactive_historical_data]
+  emd_monthly_list_email_retention_historical_data[emd_monthly_list_email_retention_historical_data]
+  emd_monthly_list_engaged_historical_data[emd_monthly_list_engaged_historical_data]
+  emd_monthly_list_engaged_job_title_historical_data[emd_monthly_list_engaged_job_title_historical_data]
+  emd_monthly_list_inactive_historical_data[emd_monthly_list_inactive_historical_data]
+  emd_monthly_list_mailable_business_function_historical_data[emd_monthly_list_mailable_business_function_historical_data]
+  emd_monthly_list_mailable_historical_data[emd_monthly_list_mailable_historical_data]
+  emd_monthly_list_mailable_job_title_historical_data[emd_monthly_list_mailable_job_title_historical_data]
+  emd_monthly_list_mailable_location_historical_data[emd_monthly_list_mailable_location_historical_data]
+  emd_monthly_list_mailable_organisation_historical_data[emd_monthly_list_mailable_organisation_historical_data]
+  emd_monthly_list_subscr_reg_business_function_historical_data[emd_monthly_list_subscr_reg_business_function_historical_data]
+  emd_monthly_list_subscr_reg_job_title_historical_data[emd_monthly_list_subscr_reg_job_title_historical_data]
+  emd_monthly_list_subscr_reg_location_historical_data[emd_monthly_list_subscr_reg_location_historical_data]
+  emd_monthly_list_subscr_reg_organisation_historical_data[emd_monthly_list_subscr_reg_organisation_historical_data]
+  emd_monthly_list_subscriber_engagement_status_historical_data[emd_monthly_list_subscriber_engagement_status_historical_data]
+  emd_monthly_list_subscription_regitration_history_data[emd_monthly_list_subscription_regitration_history_data]
+  emd_monthly_mailable_historical_data[emd_monthly_mailable_historical_data]
+  emd_monthly_new_subscr_full_registration_historical_data[emd_monthly_new_subscr_full_registration_historical_data]
+  emd_monthly_overview_data_vw[emd_monthly_overview_data_vw]
+  emd_monthly_subscriber_business_function_vw[emd_monthly_subscriber_business_function_vw]
+  emd_monthly_subscriber_engagement_status_vw[emd_monthly_subscriber_engagement_status_vw]
+  emd_monthly_subscriber_location_vw[emd_monthly_subscriber_location_vw]
+  emd_monthly_subscriber_organisation_vw[emd_monthly_subscriber_organisation_vw]
+  emd_monthy_subscriber_lifecycle_vw[emd_monthy_subscriber_lifecycle_vw]
+  emd_ncodes_mapping_table[emd_ncodes_mapping_table]
+  emd_read_by_site_section_vw[emd_read_by_site_section_vw]
+  engaged_data[engaged_data]
+  epsilon_article_message_summary_parquet_vw_dl_insights[epsilon_article_message_summary_parquet_vw_dl_insights]
+  epsilon_content_message_summary_data[epsilon_content_message_summary_data]
+  epsilon_customer_monthly_summary[epsilon_customer_monthly_summary]
+  epsilon_monthly_subscription_summary[epsilon_monthly_subscription_summary]
+  event_attendee_unified[event_attendee_unified]
+  event_unified[event_unified]
+  excluded_visitors[excluded_visitors]
+  facebook_connections[facebook_connections]
+  facebook_content[facebook_content]
+  facebook_link_entities[facebook_link_entities]
+  facebook_marketing_ad[facebook_marketing_ad]
+  facebook_marketing_ad_link_entities[facebook_marketing_ad_link_entities]
+  facebook_marketing_ad_metrics_daily[facebook_marketing_ad_metrics_daily]
+  facebook_marketing_ad_set[facebook_marketing_ad_set]
+  facebook_marketing_ad_set_metrics_daily[facebook_marketing_ad_set_metrics_daily]
+  facebook_marketing_ad_tags[facebook_marketing_ad_tags]
+  facebook_marketing_campaign[facebook_marketing_campaign]
+  facebook_marketing_campaign_metrics_daily[facebook_marketing_campaign_metrics_daily]
+  facebook_marketing_connections[facebook_marketing_connections]
+  facebook_metrics_daily[facebook_metrics_daily]
+  facebook_tags[facebook_tags]
+  fifteen_day_insight_traffic_read_summary[fifteen_day_insight_traffic_read_summary]
+  fifteen_day_insight_traffic_read_summary_vw_dl[fifteen_day_insight_traffic_read_summary_vw_dl]
+  filtered_events[filtered_events]
+  filtered_params[filtered_params]
+  final[final]
+  final_data[final_data]
+  final_data_cte[final_data_cte]
+  final_data_load[final_data_load]
+  final_email_data[final_email_data]
+  final_list_perf_data[final_list_perf_data]
+  final_output_2[final_output_2]
+  final_platform_results[final_platform_results]
+  final_scorecard[final_scorecard]
+  first_pop_time_per_visit[first_pop_time_per_visit]
+  first_visit[first_visit]
+  flattened_domains[flattened_domains]
+  fmno_email_address[fmno_email_address]
+  for_campaign_count[for_campaign_count]
+  forecast_fifteen_day_monthly_ytd_actual_insight_traffic_summary[forecast_fifteen_day_monthly_ytd_actual_insight_traffic_summary]
+  forecast_monthly_ytd_actual_insight_traffic_summary[forecast_monthly_ytd_actual_insight_traffic_summary]
+  fortnightly_article_info[fortnightly_article_info]
+  global_reads[global_reads]
+  hctky[hctky]
+  historicaldata[historicaldata]
+  inactive_subscribers_monthly[inactive_subscribers_monthly]
+  indirect_open_events[indirect_open_events]
+  indirect_open_send_matches[indirect_open_send_matches]
+  insights_info_vw_dl[insights_info_vw_dl]
+  insights_reads[insights_reads]
+  insights_total_reads_web[insights_total_reads_web]
+  instagram_business_connections[instagram_business_connections]
+  instagram_business_content[instagram_business_content]
+  instagram_business_metrics_daily[instagram_business_metrics_daily]
+  instagram_business_tags[instagram_business_tags]
+  joining_data_cte[joining_data_cte]
+  last_fifteen_day_actual_insight_summary_2022[last_fifteen_day_actual_insight_summary_2022]
+  last_fifteen_day_actual_insight_summary_2024[last_fifteen_day_actual_insight_summary_2024]
+  last_fifteen_day_forecast_summary_vw[last_fifteen_day_forecast_summary_vw]
+  last_month_same_day[last_month_same_day]
+  le[le]
+  lifetime_data[lifetime_data]
+  link_clicks[link_clicks]
+  linkedin_connections[linkedin_connections]
+  linkedin_content[linkedin_content]
+  linkedin_link_entities[linkedin_link_entities]
+  linkedin_metrics_daily[linkedin_metrics_daily]
+  linkedin_tags[linkedin_tags]
+  mag_article_activity_summary_parquet_vw_dl[mag_article_activity_summary_parquet_vw_dl]
+  mag_article_channel_visit_summary_parquet_vw[mag_article_channel_visit_summary_parquet_vw]
+  mag_article_demandbase_com_industry_summary_vw_dl[mag_article_demandbase_com_industry_summary_vw_dl]
+  mag_article_demandbase_com_org_summary_vw[mag_article_demandbase_com_org_summary_vw]
+  mag_article_publish_vw[mag_article_publish_vw]
+  mag_article_read_summary_vw[mag_article_read_summary_vw]
+  mag_article_recirculation_summary_parquet_vw[mag_article_recirculation_summary_parquet_vw]
+  mag_article_source_reads_parquet_vw[mag_article_source_reads_parquet_vw]
+  mag_article_source_reads_parquet_vw_checking[mag_article_source_reads_parquet_vw_checking]
+  mag_article_source_recirculation_parquet_vw[mag_article_source_recirculation_parquet_vw]
+  mag_com_article_summary_vw[mag_com_article_summary_vw]
+  mag_country_visit_summary_parquet_vw[mag_country_visit_summary_parquet_vw]
+  mag_demandbase_com_article_summary_vw[mag_demandbase_com_article_summary_vw]
+  mag_email_activity_summary_vw[mag_email_activity_summary_vw]
+  mag_epsilon_customer_monthly_summary[mag_epsilon_customer_monthly_summary]
+  mag_login_user_parquet_vw[mag_login_user_parquet_vw]
+  mag_monthly_r_score_vw[mag_monthly_r_score_vw]
+  mag_most_read_article_summary_parquet_vw[mag_most_read_article_summary_parquet_vw]
+  mag_podcast_performance_vw[mag_podcast_performance_vw]
+  mag_podcast_vw[mag_podcast_vw]
+  mag_popular_article_summary_parquet_vw[mag_popular_article_summary_parquet_vw]
+  mag_powerhouse_demandbase_com_industry_summary_vw[mag_powerhouse_demandbase_com_industry_summary_vw]
+  mag_powerhouse_engagement_summary_vw[mag_powerhouse_engagement_summary_vw]
+  mag_powerhouse_reads_summary_vw[mag_powerhouse_reads_summary_vw]
+  mag_summary_traffic_parquet_vw[mag_summary_traffic_parquet_vw]
+  mag_time_spent_onsite_vw[mag_time_spent_onsite_vw]
+  mag_top_com_list_companies_vw[mag_top_com_list_companies_vw]
+  mag_web_app_article_52_week_prior_summary_parquet_vw[mag_web_app_article_52_week_prior_summary_parquet_vw]
+  mag_web_app_article_summary_parquet_vw[mag_web_app_article_summary_parquet_vw]
+  marketing_activity[marketing_activity]
+  marketing_channel_lkp[marketing_channel_lkp]
+  meta_data[meta_data]
+  metadata_360_dt_vw[metadata_360_dt_vw]
+  metadata_360_vw[metadata_360_vw]
+  metadata_final[metadata_final]
+  metadata_info[metadata_info]
+  mobile_device_type[mobile_device_type]
+  monthly_app_summary_parquet[monthly_app_summary_parquet]
+  monthly_article_info[monthly_article_info]
+  monthly_crm_level_of_interaction_r_score[monthly_crm_level_of_interaction_r_score]
+  monthly_dotcom_summary_parquet[monthly_dotcom_summary_parquet]
+  monthly_forecast_2023_data[monthly_forecast_2023_data]
+  monthly_forecast_2024_data[monthly_forecast_2024_data]
+  monthly_forecast_2025_data[monthly_forecast_2025_data]
+  monthly_forecast_summary_2025_vw[monthly_forecast_summary_2025_vw]
+  monthly_forecast_summary_vw[monthly_forecast_summary_vw]
+  monthly_insight_traffic_read_summary[monthly_insight_traffic_read_summary]
+  monthly_insight_traffic_read_summary_vw[monthly_insight_traffic_read_summary_vw]
+  monthly_insight_traffic_read_summary_vw_dl[monthly_insight_traffic_read_summary_vw_dl]
+  monthly_mgi_abandon_visit_summary[monthly_mgi_abandon_visit_summary]
+  monthly_mgi_abandon_visit_summary_vw[monthly_mgi_abandon_visit_summary_vw]
+  monthly_mgi_article_12_month_prior_summary[monthly_mgi_article_12_month_prior_summary]
+  monthly_mgi_article_12_month_prior_summary_vw[monthly_mgi_article_12_month_prior_summary_vw]
+  monthly_mgi_com_article_summary[monthly_mgi_com_article_summary]
+  monthly_mgi_com_article_summary_vw[monthly_mgi_com_article_summary_vw]
+  monthly_mgi_com_country_summary[monthly_mgi_com_country_summary]
+  monthly_mgi_com_country_summary_vw[monthly_mgi_com_country_summary_vw]
+  monthly_mgi_com_industry_summary[monthly_mgi_com_industry_summary]
+  monthly_mgi_com_industry_summary_vw[monthly_mgi_com_industry_summary_vw]
+  monthly_mgi_com_organization_summary[monthly_mgi_com_organization_summary]
+  monthly_mgi_com_organization_summary_vw[monthly_mgi_com_organization_summary_vw]
+  monthly_mgi_most_read_summary[monthly_mgi_most_read_summary]
+  monthly_mgi_most_read_summary_vw[monthly_mgi_most_read_summary_vw]
+  monthly_mgi_podcast_summary[monthly_mgi_podcast_summary]
+  monthly_mgi_podcast_summary_vw[monthly_mgi_podcast_summary_vw]
+  monthly_mgi_publication_performance_summary[monthly_mgi_publication_performance_summary]
+  monthly_mgi_publication_performance_vw[monthly_mgi_publication_performance_vw]
+  monthly_mgi_referral_summary[monthly_mgi_referral_summary]
+  monthly_mgi_referral_summary_vw[monthly_mgi_referral_summary_vw]
+  monthly_mgi_share_download_summary[monthly_mgi_share_download_summary]
+  monthly_mgi_share_download_summary_vw[monthly_mgi_share_download_summary_vw]
+  monthly_mgi_site_summary[monthly_mgi_site_summary]
+  monthly_mgi_site_summary_vw[monthly_mgi_site_summary_vw]
+  monthly_mgi_video_summary[monthly_mgi_video_summary]
+  monthly_mgi_video_summary_vw[monthly_mgi_video_summary_vw]
+  monthly_organization_account[monthly_organization_account]
+  monthly_organization_contact[monthly_organization_contact]
+  monthly_podcast[monthly_podcast]
+  monthly_ytd_forecast_2023_data[monthly_ytd_forecast_2023_data]
+  monthly_ytd_forecast_2024_data[monthly_ytd_forecast_2024_data]
+  monthly_ytd_forecast_2025_data[monthly_ytd_forecast_2025_data]
+  monthly_ytd_forecast_summary_2025_onwards_vw[monthly_ytd_forecast_summary_2025_onwards_vw]
+  monthly_ytd_forecast_summary_vw[monthly_ytd_forecast_summary_vw]
+  mpr_web_app_half_monthly_reads_vw[mpr_web_app_half_monthly_reads_vw]
+  mpr_web_app_monthly_reads_vw[mpr_web_app_monthly_reads_vw]
+  mpr_web_app_monthly_reads_vw_dl_newsamemonth[mpr_web_app_monthly_reads_vw_dl_newsamemonth]
+  n_code_mapping[n_code_mapping]
+  ncodes_mapping[ncodes_mapping]
+  new_registered_visitors[new_registered_visitors]
+  next_page_calc[next_page_calc]
+  next_page_name_wise_count[next_page_name_wise_count]
+  next_page_sitecore_mapped[next_page_sitecore_mapped]
+  next_screen[next_screen]
+  next_screen_cleaned[next_screen_cleaned]
+  non_insights_pages_integration_vw[non_insights_pages_integration_vw]
+  nullpsid[nullpsid]
+  office_detail_vw[office_detail_vw]
+  office_detail_vw_union[office_detail_vw_union]
+  office_summary[office_summary]
+  office_top_pages_vw[office_top_pages_vw]
+  office_top_pages_vw_union[office_top_pages_vw_union]
+  office_traffic_vw[office_traffic_vw]
+  office_traffic_vw_union[office_traffic_vw_union]
+  omny_daily_summary_data[omny_daily_summary_data]
+  omny_data[omny_data]
+  omny_meta[omny_meta]
+  omny_podcast_country[omny_podcast_country]
+  on[on]
+  open_date[open_date]
+  open_with_updated_title[open_with_updated_title]
+  operating_system[operating_system]
+  operating_systems_map[operating_systems_map]
+  ordered_events[ordered_events]
+  org_from_vuture[org_from_vuture]
+  organization_account[organization_account]
+  organization_account_data[organization_account_data]
+  organization_contact[organization_contact]
+  organization_data[organization_data]
+  organization_domain[organization_domain]
+  organization_domain_reference[organization_domain_reference]
+  organization_domain_reference_cleaned[organization_domain_reference_cleaned]
+  organization_domain_reference_history[organization_domain_reference_history]
+  organization_industry_reference[organization_industry_reference]
+  other_rows[other_rows]
+  our_people_data[our_people_data]
+  overall_CL_COM_overlap[overall_CL_COM_overlap]
+  overall_CL_overlap[overall_CL_overlap]
+  overall_data[overall_data]
+  overall_read_email[overall_read_email]
+  pages_per_visit_KPI[pages_per_visit_KPI]
+  pagetime_calculation[pagetime_calculation]
+  period_number_podcast[period_number_podcast]
+  persistence_cid_summary_cte[persistence_cid_summary_cte]
+  pkj_practice_top_pages_vw_dl[pkj_practice_top_pages_vw_dl]
+  play_store_installs_country[play_store_installs_country]
+  play_store_installs_device[play_store_installs_device]
+  play_store_installs_language[play_store_installs_language]
+  play_store_installs_overview[play_store_installs_overview]
+  play_store_store_performance_country[play_store_store_performance_country]
+  play_store_store_performance_traffic_source[play_store_store_performance_traffic_source]
+  play_store_total_store_performance_country[play_store_total_store_performance_country]
+  play_store_total_store_performance_traffic_source[play_store_total_store_performance_traffic_source]
+  podcast_aggregated_summary_vw[podcast_aggregated_summary_vw]
+  podcast_country_summary_vw[podcast_country_summary_vw]
+  podcast_daily_summary_all_time_vw[podcast_daily_summary_all_time_vw]
+  podcast_daily_summary_vw[podcast_daily_summary_vw]
+  podcast_device_summary_vw[podcast_device_summary_vw]
+  podcast_download_source_summary_vw[podcast_download_source_summary_vw]
+  podcast_followers_vw[podcast_followers_vw]
+  podcast_hit_data[podcast_hit_data]
+  podcast_metadata_vw[podcast_metadata_vw]
+  podcast_weekly_data[podcast_weekly_data]
+  powerhouse_data[powerhouse_data]
+  practice_detail_vw_dl[practice_detail_vw_dl]
+  practice_detail_vw_dl_union[practice_detail_vw_dl_union]
+  practice_reference[practice_reference]
+  practice_top_pages_vw_dl[practice_top_pages_vw_dl]
+  practice_top_pages_vw_dl_union[practice_top_pages_vw_dl_union]
+  practice_traffic_vw_dl[practice_traffic_vw_dl]
+  practice_traffic_vw_dl_union[practice_traffic_vw_dl_union]
+  previous_year_summary[previous_year_summary]
+  productinsights_office_detail[productinsights_office_detail]
+  productinsights_office_top_pages[productinsights_office_top_pages]
+  productinsights_office_traffic[productinsights_office_traffic]
+  productinsights_practice_detail[productinsights_practice_detail]
+  productinsights_practice_top_pages[productinsights_practice_top_pages]
+  productinsights_practice_traffic[productinsights_practice_traffic]
+  profile_practice[profile_practice]
+  psid_data[psid_data]
+  psid_evar_id[psid_evar_id]
+  psid_hctky_fmno_evar86_vw[psid_hctky_fmno_evar86_vw]
+  publication_source_previous_month_ytd_summary_vw[publication_source_previous_month_ytd_summary_vw]
+  push_body_titles[push_body_titles]
+  quarterly_performance_engagement_data[quarterly_performance_engagement_data]
+  quarterly_performance_social_data[quarterly_performance_social_data]
+  quarterly_performance_visitor_data[quarterly_performance_visitor_data]
+  quaterly_podcast[quaterly_podcast]
+  r_score_adobe_web_visitor_psid_360_vw[r_score_adobe_web_visitor_psid_360_vw]
+  r_score_integration_data_vw[r_score_integration_data_vw]
+  ranked[ranked]
+  ranked_data[ranked_data]
+  rdl_date_table[rdl_date_table]
+  rdl_dates[rdl_dates]
+  registered_psid_exists[registered_psid_exists]
+  screen_sequences[screen_sequences]
+  scroll_30_percent[scroll_30_percent]
+  scroll_visitors[scroll_visitors]
+  searchresults[searchresults]
+  send_with_updated_title[send_with_updated_title]
+  site_core_meta[site_core_meta]
+  sitecore[sitecore]
+  sitecoreArticle[sitecoreArticle]
+  sitecoreBlog[sitecoreBlog]
+  sitecoreUb[sitecoreUb]
+  sitecore_blog_info[sitecore_blog_info]
+  sitecore_pages_unique_map[sitecore_pages_unique_map]
+  sitecore_ub_info[sitecore_ub_info]
+  source_identification[source_identification]
+  split_data[split_data]
+  spotify_data[spotify_data]
+  spotify_episode_daily_summary[spotify_episode_daily_summary]
+  spotify_followers_data[spotify_followers_data]
+  spotify_metadata_ranked[spotify_metadata_ranked]
+  spotify_podcast_followers_lifetime[spotify_podcast_followers_lifetime]
+  spotify_podcast_metadata[spotify_podcast_metadata]
+  started_registration_users[started_registration_users]
+  subscription_business_function_country_mapping[subscription_business_function_country_mapping]
+  sum_scroll_indicator[sum_scroll_indicator]
+  three_monthly_podcast[three_monthly_podcast]
+  time_period_podcast[time_period_podcast]
+  time_spent_per_session_calc[time_spent_per_session_calc]
+  total_email_circulation_reads_data[total_email_circulation_reads_data]
+  total_email_reads_data[total_email_reads_data]
+  total_read_app[total_read_app]
+  total_reads_data[total_reads_data]
+  total_reads_web[total_reads_web]
+  total_traffic[total_traffic]
+  traffic_analysis_view[traffic_analysis_view]
+  traffic_detection_view[traffic_detection_view]
+  traffic_training_view_cortex[traffic_training_view_cortex]
+  transit_adobe_web_visitor_psid_360[transit_adobe_web_visitor_psid_360]
+  transit_psid_hctky_fmno_evar86[transit_psid_hctky_fmno_evar86]
+  twitter_connections[twitter_connections]
+  twitter_content[twitter_content]
+  twitter_link_entities[twitter_link_entities]
+  twitter_metrics_daily[twitter_metrics_daily]
+  twitter_tags[twitter_tags]
+  union_app_web[union_app_web]
+  union_of_all[union_of_all]
+  union_web_app[union_web_app]
+  url_params[url_params]
+  user_data[user_data]
+  user_event_audit[user_event_audit]
+  user_identifier_and_hctky_email_address[user_identifier_and_hctky_email_address]
+  user_sub[user_sub]
+  user_subscription[user_subscription]
+  user_subscriptions[user_subscriptions]
+  user_subscriptions_360_dt_vw[user_subscriptions_360_dt_vw]
+  user_subscriptions_360_vw[user_subscriptions_360_vw]
+  v[v]
+  valid_pages[valid_pages]
+  visitor_condition[visitor_condition]
+  visitor_data[visitor_data]
+  visitor_level[visitor_level]
+  visits_sid_count[visits_sid_count]
+  vuture_data[vuture_data]
+  vuture_org_count[vuture_org_count]
+  web_app_pv[web_app_pv]
+  web_app_union[web_app_union]
+  web_app_visitors_lifetime_summary[web_app_visitors_lifetime_summary]
+  web_browser[web_browser]
+  web_browser_type[web_browser_type]
+  web_campaign[web_campaign]
+  web_channel_visitor_detail[web_channel_visitor_detail]
+  web_client_data[web_client_data]
+  web_color_depth[web_color_depth]
+  web_country[web_country]
+  web_daily_control_file[web_daily_control_file]
+  web_data[web_data]
+  web_detail[web_detail]
+  web_device_read_detail[web_device_read_detail]
+  web_device_visitor_detail[web_device_visitor_detail]
+  web_fmno_data_cte[web_fmno_data_cte]
+  web_geo_country[web_geo_country]
+  web_hit[web_hit]
+  web_hit_data[web_hit_data]
+  web_hit_data_cte[web_hit_data_cte]
+  web_hit_data_daily_summary[web_hit_data_daily_summary]
+  web_hit_data_filtered[web_hit_data_filtered]
+  web_hit_data_lifetime_summary[web_hit_data_lifetime_summary]
+  web_hit_metrics_final[web_hit_metrics_final]
+  web_languages[web_languages]
+  web_load_control_file[web_load_control_file]
+  web_log_in_user[web_log_in_user]
+  web_operating_systems[web_operating_systems]
+  web_practice[web_practice]
+  web_visitor_all_psid_rscore_vw[web_visitor_all_psid_rscore_vw]
+  web_visitor_all_psid_vw[web_visitor_all_psid_vw]
+  week_month_date[week_month_date]
+  weekly_52_week_prior_summary_new[weekly_52_week_prior_summary_new]
+  weekly_app_summary_parquet[weekly_app_summary_parquet]
+  weekly_article_channel_visit_summary_parquet_vw[weekly_article_channel_visit_summary_parquet_vw]
+  weekly_article_info[weekly_article_info]
+  weekly_article_read_summary_vw[weekly_article_read_summary_vw]
+  weekly_crm_level_of_interaction_r_score[weekly_crm_level_of_interaction_r_score]
+  weekly_dotcom[weekly_dotcom]
+  weekly_dotcom1[weekly_dotcom1]
+  weekly_dotcom_summary_parquet[weekly_dotcom_summary_parquet]
+  weekly_organization_account[weekly_organization_account]
+  weekly_organization_contact[weekly_organization_contact]
+  weekly_paid_global_site_summary[weekly_paid_global_site_summary]
+  weekly_paid_global_site_summary_parquet[weekly_paid_global_site_summary_parquet]
+  weekly_podcast[weekly_podcast]
+  weekly_popular_article_summary_parquet_vw[weekly_popular_article_summary_parquet_vw]
+  weekly_scorecard[weekly_scorecard]
+  weekly_user_email_summary[weekly_user_email_summary]
+  weekly_visit_ref_domain_global_summary[weekly_visit_ref_domain_global_summary]
+  year_month_country_subscription[year_month_country_subscription]
+  year_month_jobtitle_subscription[year_month_jobtitle_subscription]
+  year_month_subscription[year_month_subscription]
+  year_month_subscription_company[year_month_subscription_company]
+  yearly_article_visit_source_parquet_vw[yearly_article_visit_source_parquet_vw]
+  yearly_performance_engagement_data[yearly_performance_engagement_data]
+  yearly_performance_social_data[yearly_performance_social_data]
+  yearly_performance_visitor_data[yearly_performance_visitor_data]
+  yearly_podcast[yearly_podcast]
+  youtube_connections[youtube_connections]
+  youtube_content[youtube_content]
+  youtube_link_entities[youtube_link_entities]
+  youtube_metrics_daily[youtube_metrics_daily]
+  youtube_tags[youtube_tags]
+
+  ab_mpr_monthly_insightsreads_ltc_vw --> app_data
+  ab_mpr_monthly_insightsreads_ltc_vw --> app_hit_data
+  ab_mpr_monthly_insightsreads_ltc_vw --> article_info
+  ab_mpr_monthly_insightsreads_ltc_vw --> web_data
+  ab_mpr_monthly_insightsreads_ltc_vw --> web_hit_data
+  ab_mpr_semi_monthly_insightsreads_ltc_vw --> app_data
+  ab_mpr_semi_monthly_insightsreads_ltc_vw --> app_hit_data
+  ab_mpr_semi_monthly_insightsreads_ltc_vw --> article_info
+  ab_mpr_semi_monthly_insightsreads_ltc_vw --> web_data
+  ab_mpr_semi_monthly_insightsreads_ltc_vw --> web_hit_data
+  active_emails_360_vw --> ACTIVE_LATEST_EMAIL_IDS
+  active_emails_360_vw --> CUSTOMER_PROFILE_DATA
+  active_emails_360_vw --> EMAIL_ACTIVITY_DATA
+  active_emails_360_vw --> active_email_ids_cte
+  active_emails_360_vw --> cpt_data_cte
+  active_emails_360_vw --> email_activity_cte
+  active_emails_360_vw --> final_data
+  active_emails_360_vw_new --> ACTIVE_LATEST_EMAIL_IDS
+  active_emails_360_vw_new --> CUSTOMER_PROFILE_DATA
+  active_emails_360_vw_new --> EMAIL_ACTIVITY_DATA
+  active_emails_360_vw_new --> active_email_ids_cte
+  active_emails_360_vw_new --> cpt_data_cte
+  active_emails_360_vw_new --> email_activity_cte
+  active_emails_360_vw_new --> final_data
+  active_latest_email_ids --> CUSTOMER_PROFILE_DATA
+  active_latest_email_ids --> active
+  active_latest_email_ids --> active_new
+  active_latest_email_ids --> active_total
+  active_latest_email_ids --> click_date
+  active_latest_email_ids --> email_activity_data
+  active_latest_email_ids --> open_date
+  adobe_app_360_vw_dl --> APP_HIT_DATA
+  adobe_app_cortex_360_vw_dl --> APP_HIT_DATA
+  adobe_web_360_vw_dl --> WEB_HIT_DATA
+  adobe_web_cortex_360_vw_dl --> WEB_HIT_DATA
+  adobe_web_visitor_psid_360_vw --> distinct_visitor
+  adobe_web_visitor_psid_360_vw --> final_data
+  adobe_web_visitor_psid_360_vw --> web_hit_data
+  ag_insights_source_reads_parquet_vw --> article_info
+  ag_insights_source_reads_parquet_vw --> web_hit_data
+  ag_insights_source_reads_parquet_vw --> weekly_dotcom
+  ag_insights_source_reads_parquet_vw --> weekly_dotcom1
+  airship_rtds_data_summary_vw --> airship_rtds_data_vw
+  airship_rtds_data_summary_vw --> all_send_messages
+  airship_rtds_data_vw --> airship_rtds_events_data
+  airship_rtds_data_vw --> indirect_open_events
+  airship_rtds_data_vw --> indirect_open_send_matches
+  airship_rtds_data_vw --> open_with_updated_title
+  airship_rtds_data_vw --> other_rows
+  airship_rtds_data_vw --> push_body_titles
+  airship_rtds_data_vw --> send_with_updated_title
+  alumni_demographics_360_vw --> USER_CL_MV_AC3
+  alumni_demographics_360_vw --> USER_DATA_MV_AC3
+  alumni_demographics_360_vw --> USER_WORK_EXPERIENCE_MV_AC3
+  app_article_blog_device_summary_parquet_vw --> app_device_visitor_detail
+  app_article_blog_device_summary_parquet_vw --> app_hit_data
+  app_article_blog_device_summary_parquet_vw --> article_info
+  app_article_blog_device_summary_parquet_vw --> daily_article_blog_device_summary_history
+  app_article_blog_device_summary_parquet_vw --> metadata_info
+  app_article_blog_device_summary_parquet_vw --> sitecore_blog_info
+  app_article_blog_device_summary_parquet_vw --> sitecore_ub_info
+  app_avg_timespent_vw --> app_timespent_vw_dl
+  app_country_insights_reads_vw --> app_data
+  app_country_insights_reads_vw --> app_hit_data
+  app_country_insights_reads_vw --> app_operating_systems
+  app_country_insights_reads_vw --> article_info
+  app_country_insights_reads_vw --> operating_system
+  app_country_insights_reads_vw --> web_geo_country
+  app_details_vw --> app_data
+  app_details_vw --> app_hit_data_parquet_airship_vw
+  app_details_vw --> app_operating_systems
+  app_details_vw --> operating_system
+  app_device_name_vw --> app_data
+  app_device_name_vw --> app_hit_data
+  app_device_name_vw --> app_operating_systems
+  app_device_name_vw --> article_info
+  app_device_name_vw --> operating_system
+  app_devicetype_insights_reads_vw --> app_data
+  app_devicetype_insights_reads_vw --> app_hit_data
+  app_devicetype_insights_reads_vw --> app_operating_systems
+  app_devicetype_insights_reads_vw --> article_info
+  app_devicetype_insights_reads_vw --> operating_system
+  app_email_dashboard_device_summary_parquet_vw --> app_device_reads_detail
+  app_email_dashboard_device_summary_parquet_vw --> app_emd_device_cl_data_vw
+  app_email_dashboard_device_summary_parquet_vw --> app_hit_data
+  app_email_dashboard_device_summary_parquet_vw --> app_hit_device_final
+  app_email_dashboard_device_summary_parquet_vw --> app_insights_reads
+  app_email_dashboard_device_summary_parquet_vw --> article_info
+  app_email_dashboard_device_summary_parquet_vw --> metadata_info
+  app_email_dashboard_device_summary_parquet_vw --> sitecore_blog_info
+  app_email_dashboard_device_summary_parquet_vw --> sitecore_ub_info
+  app_email_dashboard_device_summary_parquet_vw --> total_read_app
+  app_emd_device_cl_data_vw --> app_hit_data
+  app_emd_device_cl_data_vw --> app_hit_data_insights
+  app_emd_device_cl_data_vw --> client_link
+  app_emd_device_cl_data_vw --> clientlink_data_360_vw
+  app_emd_device_cl_data_vw --> final_data_cte
+  app_emd_device_cl_data_vw --> joining_data_cte
+  app_emd_device_cl_data_vw --> user_subscriptions
+  app_emd_device_cl_data_vw --> user_subscriptions_360_vw
+  app_first_opens_vw --> app_first_opens
+  app_first_opens_vw --> app_hit_data
+  app_first_opens_vw --> app_operating_systems
+  app_first_opens_vw --> operating_system
+  app_first_visitor_vw --> app_first_opens
+  app_first_visitor_vw --> app_hit_data
+  app_first_visitor_vw --> app_operating_systems
+  app_first_visitor_vw --> operating_system
+  app_hit_data_parquet_airship_vw --> app_hit_data
+  app_hit_data_parquet_airship_vw --> filtered_events
+  app_hit_data_parquet_airship_vw --> first_pop_time_per_visit
+  app_immediate_screen_vw_dl --> app_data
+  app_immediate_screen_vw_dl --> app_data_all_users
+  app_immediate_screen_vw_dl --> app_data_registered_users
+  app_immediate_screen_vw_dl --> app_hit_data
+  app_immediate_screen_vw_dl --> app_operating_systems
+  app_immediate_screen_vw_dl --> first_visit
+  app_immediate_screen_vw_dl --> operating_system
+  app_immediate_screen_vw_dl_ab --> after_home_screens
+  app_immediate_screen_vw_dl_ab --> app_first_visitor_vw
+  app_immediate_screen_vw_dl_ab --> app_hit_data
+  app_immediate_screen_vw_dl_ab --> next_screen_cleaned
+  app_immediate_screen_vw_dl_ab --> ordered_events
+  app_immediate_screen_vw_dl_ab --> screen_sequences
+  app_incoming_channel_screen_type_vw_dl --> Foryou
+  app_incoming_channel_screen_type_vw_dl --> Home
+  app_incoming_channel_screen_type_vw_dl --> app_operating_systems
+  app_incoming_channel_screen_type_vw_dl --> article_info
+  app_incoming_channel_screen_type_vw_dl --> operating_system
+  app_incoming_channel_screen_type_vw_dl --> searchresults
+  app_insights_immediate_screen_vw --> app_hit_data
+  app_insights_immediate_screen_vw --> distinct_visitors_screen_names
+  app_insights_immediate_screen_vw --> first_visit
+  app_insights_immediate_screen_vw --> next_screen
+  app_insights_job_title_vw_dl --> app_data
+  app_insights_job_title_vw_dl --> app_hit_data
+  app_insights_job_title_vw_dl --> app_operating_systems
+  app_insights_job_title_vw_dl --> article_info
+  app_insights_job_title_vw_dl --> operating_system
+  app_insights_job_title_vw_dl --> user_data
+  app_insights_job_title_vw_dl --> user_subscription
+  app_insights_most_read_vw_dl --> all_users
+  app_insights_most_read_vw_dl --> app_data
+  app_insights_most_read_vw_dl --> app_hit_data
+  app_insights_most_read_vw_dl --> app_operating_systems
+  app_insights_most_read_vw_dl --> article_info
+  app_insights_most_read_vw_dl --> operating_system
+  app_insights_most_read_vw_dl --> registered_psid_exists
+  app_insights_overview_vw_dl --> app_data
+  app_insights_overview_vw_dl --> app_hit_data
+  app_insights_overview_vw_dl --> app_operating_systems
+  app_insights_overview_vw_dl --> article_info
+  app_insights_overview_vw_dl --> operating_system
+  app_insights_reads_last_touch_channel --> all_users
+  app_insights_reads_last_touch_channel --> app_data
+  app_insights_reads_last_touch_channel --> app_hit_data_parquet_airship_vw
+  app_insights_reads_last_touch_channel --> app_operating_systems
+  app_insights_reads_last_touch_channel --> article_info
+  app_insights_reads_last_touch_channel --> operating_system
+  app_insights_reads_last_touch_channel --> registered_psid_exists
+  app_loggedin_vw_dl --> app_data
+  app_loggedin_vw_dl --> app_hit_data
+  app_loggedin_vw_dl --> app_operating_systems
+  app_loggedin_vw_dl --> operating_system
+  app_most_visited_screen_vw_dl --> app_hit_data
+  app_most_visited_screen_vw_dl --> distinct_visitors
+  app_most_visited_screen_vw_dl --> first_visit
+  app_new_onboarded_vw_dl --> app_hit_data
+  app_new_registeration_complete_vw_dl --> Started_registeration_users
+  app_new_registeration_complete_vw_dl --> app_hit_data
+  app_new_registeration_complete_vw_dl --> app_operating_systems
+  app_new_registeration_complete_vw_dl --> operating_system
+  app_new_registeration_complete_vw_dl_newlogic --> Completed_registeration_users
+  app_new_registeration_complete_vw_dl_newlogic --> Onboarded_users
+  app_new_registeration_complete_vw_dl_newlogic --> app_hit_data
+  app_new_registeration_complete_vw_dl_newlogic --> app_operating_systems
+  app_new_registeration_complete_vw_dl_newlogic --> operating_system
+  app_new_registeration_start_vw_dl --> Started_registeration_users
+  app_new_registeration_start_vw_dl --> app_hit_data
+  app_new_registeration_start_vw_dl --> app_operating_systems
+  app_new_registeration_start_vw_dl --> operating_system
+  app_new_registeration_start_vw_dl_newlogic --> Onboarded_users
+  app_new_registeration_start_vw_dl_newlogic --> Started_registeration_users
+  app_new_registeration_start_vw_dl_newlogic --> app_hit_data
+  app_new_registeration_start_vw_dl_newlogic --> app_operating_systems
+  app_new_registeration_start_vw_dl_newlogic --> operating_system
+  app_new_registered_vw_dl --> APP_HIT_DATA
+  app_new_registered_vw_dl --> APP_OPERATING_SYSTEMS
+  app_new_registered_vw_dl --> USER_EVENT_AUDIT
+  app_new_registered_vw_dl --> new_registered_visitors
+  app_new_registered_vw_dl --> operating_system
+  app_new_signin_vw_dl --> Sign_in_users
+  app_new_signin_vw_dl --> app_data
+  app_new_signin_vw_dl --> app_hit_data
+  app_new_signin_vw_dl --> app_operating_systems
+  app_new_signin_vw_dl --> completed_sign_in_users
+  app_new_signin_vw_dl --> operating_system
+  app_new_signin_vw_dl_newlogic --> Onboarded_users
+  app_new_signin_vw_dl_newlogic --> Sign_in_app_users
+  app_new_signin_vw_dl_newlogic --> Sign_in_users
+  app_new_signin_vw_dl_newlogic --> app_data
+  app_new_signin_vw_dl_newlogic --> app_hit_data
+  app_new_signin_vw_dl_newlogic --> app_operating_systems
+  app_new_signin_vw_dl_newlogic --> completed_sign_in_users
+  app_new_signin_vw_dl_newlogic --> operating_system
+  app_overall_metrics_vw_dl --> app_data
+  app_overall_metrics_vw_dl --> app_hit_data
+  app_overall_metrics_vw_dl --> app_operating_systems
+  app_overall_metrics_vw_dl --> operating_system
+  app_overall_registered_vw_dl --> app_data
+  app_overall_registered_vw_dl --> app_hit_data
+  app_overall_registered_vw_dl --> app_operating_systems
+  app_overall_registered_vw_dl --> app_os_users
+  app_overall_registered_vw_dl --> new_registered_visitors
+  app_overall_registered_vw_dl --> operating_system
+  app_overall_registered_vw_dl --> user_event_audit
+  app_overall_registered_vw_dl --> user_subscription
+  app_push_top_pages_vw_dl --> all_users
+  app_push_top_pages_vw_dl --> app_data
+  app_push_top_pages_vw_dl --> app_hit_data_parquet_airship_vw
+  app_push_top_pages_vw_dl --> app_operating_systems
+  app_push_top_pages_vw_dl --> operating_system
+  app_push_top_pages_vw_dl --> registered_psid_exists
+  app_reads_vw_dl --> app_hit_data
+  app_registeration_complete_vw_dl --> Completed_registeration_users
+  app_registeration_complete_vw_dl --> app_hit_data
+  app_registeration_complete_vw_dl --> app_operating_systems
+  app_registeration_complete_vw_dl --> operating_system
+  app_registeration_start_vw_dl --> Started_registeration_users
+  app_registeration_start_vw_dl --> app_hit_data
+  app_registeration_start_vw_dl --> app_operating_systems
+  app_registeration_start_vw_dl --> operating_system
+  app_registration_complete_rate_vw_dl_ag --> app_hit_data
+  app_registration_complete_rate_vw_dl_ag --> app_operating_systems
+  app_registration_complete_rate_vw_dl_ag --> completed_registration_users
+  app_registration_complete_rate_vw_dl_ag --> operating_systems_map
+  app_registration_complete_rate_vw_dl_ag --> started_registration_users
+  app_registration_new_users_complete_rate_vw_dl --> app_hit_data
+  app_registration_new_users_complete_rate_vw_dl --> app_new_registeration_complete_vw_dl
+  app_registration_new_users_complete_rate_vw_dl --> app_operating_systems
+  app_registration_new_users_complete_rate_vw_dl --> completed_registration_new_users
+  app_registration_new_users_complete_rate_vw_dl --> operating_systems_map
+  app_registration_new_users_complete_rate_vw_dl --> started_registration_users
+  app_registration_new_users_complete_rate_vw_dl_new --> app_hit_data
+  app_registration_new_users_complete_rate_vw_dl_new --> app_new_registered_vw_dl
+  app_registration_new_users_complete_rate_vw_dl_new --> app_operating_systems
+  app_registration_new_users_complete_rate_vw_dl_new --> completed_registration_new_users
+  app_registration_new_users_complete_rate_vw_dl_new --> operating_systems_map
+  app_registration_new_users_complete_rate_vw_dl_new --> started_registration_users
+  app_repeat_visitor_metrics_vw_dl --> app_first_visitor_vw_dl
+  app_repeat_visitor_metrics_vw_dl --> app_overall_metrics_vw_dl
+  app_returing_metrics_vw_dl --> app_first_opens
+  app_returing_metrics_vw_dl --> app_hit_data
+  app_returing_metrics_vw_dl --> app_operating_systems
+  app_returing_metrics_vw_dl --> operating_system
+  app_returing_metrics_vw_dl --> overall_data
+  app_returning_open_bysignin_vw_dl --> app_hit_data
+  app_returning_open_bysignin_vw_dl --> distinct_visitors
+  app_returning_open_bysignin_vw_dl --> first_visit
+  app_returning_open_ltc_vw_dl --> app_hit_data
+  app_returning_open_ltc_vw_dl --> distinct_visitors
+  app_returning_open_ltc_vw_dl --> first_visit
+  app_returning_opens_vw_dl --> app_hit_data
+  app_returning_opens_vw_dl --> app_operating_systems
+  app_returning_opens_vw_dl --> app_returning_opens
+  app_returning_opens_vw_dl --> app_returning_visitor
+  app_returning_opens_vw_dl --> operating_system
+  app_returning_visitor_vw_dl --> app_hit_data
+  app_returning_visitor_vw_dl --> app_operating_systems
+  app_returning_visitor_vw_dl --> app_returning_visitor
+  app_returning_visitor_vw_dl --> excluded_visitors
+  app_returning_visitor_vw_dl --> operating_system
+  app_skip_users_vw --> app_data
+  app_skip_users_vw --> app_hit_data
+  app_skip_users_vw --> app_operating_systems
+  app_skip_users_vw --> operating_system
+  app_skip_users_vw_dl --> app_data
+  app_skip_users_vw_dl --> app_hit_data
+  app_skip_users_vw_dl --> app_operating_systems
+  app_skip_users_vw_dl --> operating_system
+  app_skip_users_vw_dl_newlogic --> APP_HIT_DATA
+  app_skip_users_vw_dl_newlogic --> APP_OPERATING_SYSTEMS
+  app_skip_users_vw_dl_newlogic --> Onboarded_users
+  app_skip_users_vw_dl_newlogic --> Skip_users
+  app_skip_users_vw_dl_newlogic --> operating_system
+  app_timespent_guest_vw --> app_guest_pagetime
+  app_timespent_guest_vw --> app_hit_data
+  app_timespent_guest_vw --> app_operating_systems
+  app_timespent_guest_vw --> article_info
+  app_timespent_guest_vw --> operating_system
+  app_timespent_overall_vw --> app_hit_data
+  app_timespent_overall_vw --> app_operating_systems
+  app_timespent_overall_vw --> app_total_pagetime
+  app_timespent_overall_vw --> article_info
+  app_timespent_overall_vw --> operating_system
+  app_timespent_registered_vw --> app_hit_data
+  app_timespent_registered_vw --> app_operating_systems
+  app_timespent_registered_vw --> app_registered_pagetime
+  app_timespent_registered_vw --> article_info
+  app_timespent_registered_vw --> operating_system
+  app_timespent_vw --> app_data
+  app_timespent_vw --> app_hit_data
+  app_timespent_vw --> app_operating_systems
+  app_timespent_vw --> app_registered_pagetime
+  app_timespent_vw --> app_total_pagetime
+  app_timespent_vw --> operating_system
+  app_timespent_vw_dl --> app_data
+  app_timespent_vw_dl --> app_hit_data
+  app_timespent_vw_dl --> app_operating_systems
+  app_timespent_vw_dl --> app_registered_pagetime
+  app_timespent_vw_dl --> app_total_pagetime
+  app_timespent_vw_dl --> operating_system
+  app_timespent_vw_dl_ab --> app_data
+  app_timespent_vw_dl_ab --> app_guest_pagetime
+  app_timespent_vw_dl_ab --> app_hit_data
+  app_timespent_vw_dl_ab --> app_operating_systems
+  app_timespent_vw_dl_ab --> app_registered_pagetime
+  app_timespent_vw_dl_ab --> app_total_pagetime
+  app_timespent_vw_dl_ab --> base_all
+  app_timespent_vw_dl_ab --> operating_system
+  app_user_audit_registrations --> user_event_audit
+  app_visitor_screen_vw_dl --> app_hit_data
+  app_visitor_screen_vw_dl --> app_operating_systems
+  app_visitor_screen_vw_dl --> operating_system
+  app_visitor_screen_vw_dl --> visitor_data
+  article_blog_activity_summary_parquet_vw_dl_insights --> app_hit_data_lifetime_summary
+  article_blog_activity_summary_parquet_vw_dl_insights --> article_blog_activity_summary_history
+  article_blog_activity_summary_parquet_vw_dl_insights --> article_blog_recirculation_summary_history
+  article_blog_activity_summary_parquet_vw_dl_insights --> article_info
+  article_blog_activity_summary_parquet_vw_dl_insights --> metadata_info
+  article_blog_activity_summary_parquet_vw_dl_insights --> sitecore_blog_info
+  article_blog_activity_summary_parquet_vw_dl_insights --> sitecore_ub_info
+  article_blog_activity_summary_parquet_vw_dl_insights --> web_hit_data_lifetime_summary
+  article_blog_channel_summary_parquet_vw_dl_insights --> app_channel_visitor_detail
+  article_blog_channel_summary_parquet_vw_dl_insights --> app_hit_data
+  article_blog_channel_summary_parquet_vw_dl_insights --> article_info
+  article_blog_channel_summary_parquet_vw_dl_insights --> article_practice_summary
+  article_blog_channel_summary_parquet_vw_dl_insights --> daily_article_blog_channel_summary_history
+  article_blog_channel_summary_parquet_vw_dl_insights --> marketing_channel_lkp
+  article_blog_channel_summary_parquet_vw_dl_insights --> metadata_info
+  article_blog_channel_summary_parquet_vw_dl_insights --> sitecore_blog_info
+  article_blog_channel_summary_parquet_vw_dl_insights --> sitecore_ub_info
+  article_blog_channel_summary_parquet_vw_dl_insights --> web_channel_visitor_detail
+  article_blog_country_summary_parquet_vw_dl_insights --> app_hit_data
+  article_blog_country_summary_parquet_vw_dl_insights --> article_blog_country_detail
+  article_blog_country_summary_parquet_vw_dl_insights --> article_info
+  article_blog_country_summary_parquet_vw_dl_insights --> article_practice_summary
+  article_blog_country_summary_parquet_vw_dl_insights --> metadata_info
+  article_blog_country_summary_parquet_vw_dl_insights --> sitecore_blog_info
+  article_blog_country_summary_parquet_vw_dl_insights --> sitecore_ub_info
+  article_blog_country_summary_parquet_vw_dl_insights --> web_geo_country
+  article_blog_device_summary_parquet_vw_dl_insights --> app_article_blog_device_summary_parquet_vw
+  article_blog_device_summary_parquet_vw_dl_insights --> article_info
+  article_blog_device_summary_parquet_vw_dl_insights --> article_practice_summary
+  article_blog_device_summary_parquet_vw_dl_insights --> daily_article_blog_device_summary_history
+  article_blog_device_summary_parquet_vw_dl_insights --> metadata_info
+  article_blog_device_summary_parquet_vw_dl_insights --> sitecore_blog_info
+  article_blog_device_summary_parquet_vw_dl_insights --> sitecore_ub_info
+  article_blog_device_summary_parquet_vw_dl_insights --> web_device_visitor_detail
+  article_blog_engagement_summary_vw_dl_insights --> article_blog_engagement_summary_history
+  article_blog_engagement_summary_vw_dl_insights --> article_info
+  article_blog_engagement_summary_vw_dl_insights --> metadata_info
+  article_blog_engagement_summary_vw_dl_insights --> sitecore_blog_info
+  article_blog_engagement_summary_vw_dl_insights --> sitecore_ub_info
+  article_blog_podcast_summary_vw_dl --> article_info
+  article_blog_podcast_summary_vw_dl --> podcast_hit_data
+  article_blog_podcast_summary_vw_dl --> web_hit_data
+  article_blog_reader_engagement_summary_parquet_vw_dl_insights --> article_blog_engagement_summary_history
+  article_blog_reader_engagement_summary_parquet_vw_dl_insights --> article_blog_history_summary
+  article_blog_reader_engagement_summary_parquet_vw_dl_insights --> article_info
+  article_blog_reader_engagement_summary_parquet_vw_dl_insights --> lifetime_data
+  article_blog_reader_engagement_summary_parquet_vw_dl_insights --> metadata_info
+  article_blog_reader_engagement_summary_parquet_vw_dl_insights --> sitecore_blog_info
+  article_blog_reader_engagement_summary_parquet_vw_dl_insights --> sitecore_ub_info
+  article_blog_reader_engagement_summary_parquet_vw_dl_insights --> web_app_visitors_lifetime_summary
+  article_blog_ub_metadata_vw_dl --> article_info
+  article_blog_ub_metadata_vw_dl --> sitecore_blog_info
+  article_blog_ub_metadata_vw_dl --> sitecore_ub_info
+  article_blog_ub_metadata_vw_dl_insights --> article_info
+  article_blog_ub_metadata_vw_dl_insights --> sitecore_blog_info
+  article_blog_ub_metadata_vw_dl_insights --> sitecore_ub_info
+  article_blog_video_summary_vw_dl_insights --> article_blog_video_summary_history
+  article_blog_video_summary_vw_dl_insights --> article_info
+  article_blog_video_summary_vw_dl_insights --> article_practice_summary
+  article_blog_video_summary_vw_dl_insights --> article_video_detail
+  article_blog_video_summary_vw_dl_insights --> metadata_info
+  article_blog_video_summary_vw_dl_insights --> sitecore_blog_info
+  article_blog_video_summary_vw_dl_insights --> sitecore_ub_info
+  article_demandbase_com_industry_summary_vw_dl_insights --> article_blog_ub_metadata_vw_dl_insights
+  article_demandbase_com_industry_summary_vw_dl_insights --> organization_account
+  article_demandbase_com_industry_summary_vw_dl_insights --> organization_domain_reference
+  article_demandbase_com_organization_summary_vw_dl --> article_info
+  article_demandbase_com_organization_summary_vw_dl --> marketing_activity
+  article_demandbase_com_organization_summary_vw_dl --> org_from_vuture
+  article_demandbase_com_organization_summary_vw_dl --> organization_account
+  article_demandbase_com_organization_summary_vw_dl --> organization_contact
+  article_demandbase_com_organization_summary_vw_dl --> organization_data
+  article_demandbase_com_organization_summary_vw_dl --> organization_domain
+  article_demandbase_com_organization_summary_vw_dl --> organization_domain_reference
+  article_demandbase_com_organization_summary_vw_dl --> vuture_org_count
+  article_demandbase_com_organization_summary_vw_dl --> web_hit_data
+  article_traffic_vw_dl --> app_hit_data
+  article_traffic_vw_dl --> article_practice_summary
+  article_traffic_vw_dl --> web_load_control_file
+  ask_mckinsey_cl_data_vw --> ask_mckc_cte
+  ask_mckinsey_cl_data_vw --> ask_mckinsey_user_id_vw
+  ask_mckinsey_cl_data_vw --> clientlink_data_360_vw
+  ask_mckinsey_cl_data_vw --> clientlink_ranked
+  ask_mckinsey_cl_data_vw --> cxo_data
+  ask_mckinsey_cl_data_vw --> email_ids_from_us
+  ask_mckinsey_cl_data_vw --> overall_CL_COM_overlap
+  ask_mckinsey_cl_data_vw --> overall_CL_overlap
+  ask_mckinsey_cl_data_vw --> user_subscription
+  ask_mckinsey_user_count_data_vw --> user_event_audit
+  ask_mckinsey_user_id_vw --> CONVERSATIONS
+  blog_demandbase_com_industry_summary_vw_dl_insights --> organization_account
+  blog_demandbase_com_industry_summary_vw_dl_insights --> organization_domain_reference
+  blog_demandbase_com_industry_summary_vw_dl_insights --> sitecore_blog_info
+  blog_demandbase_com_industry_summary_vw_dl_insights --> sitecore_ub_info
+  blog_demandbase_com_industry_summary_vw_dl_insights --> web_hit_data
+  blog_demandbase_com_organization_summary_vw_dl_insights --> marketing_activity
+  blog_demandbase_com_organization_summary_vw_dl_insights --> org_from_vuture
+  blog_demandbase_com_organization_summary_vw_dl_insights --> organization_account
+  blog_demandbase_com_organization_summary_vw_dl_insights --> organization_contact
+  blog_demandbase_com_organization_summary_vw_dl_insights --> organization_data
+  blog_demandbase_com_organization_summary_vw_dl_insights --> organization_domain
+  blog_demandbase_com_organization_summary_vw_dl_insights --> organization_domain_reference
+  blog_demandbase_com_organization_summary_vw_dl_insights --> sitecore_blog_info
+  blog_demandbase_com_organization_summary_vw_dl_insights --> sitecore_ub_info
+  blog_demandbase_com_organization_summary_vw_dl_insights --> vuture_org_count
+  blog_demandbase_com_organization_summary_vw_dl_insights --> web_hit_data
+  bm_cid_dashboard_cid_url_mapping_vw --> article_practice_summary
+  bm_cid_dashboard_cid_url_mapping_vw --> cid_code_name_maping_table
+  bm_cid_dashboard_cid_url_mapping_vw --> cid_mapped
+  bm_cid_dashboard_cid_url_mapping_vw --> cid_mapping_filtered
+  bm_cid_dashboard_cid_url_mapping_vw --> cid_parts_extracted
+  bm_cid_dashboard_cid_url_mapping_vw --> filtered_params
+  bm_cid_dashboard_cid_url_mapping_vw --> url_params
+  bm_cid_dashboard_cid_url_mapping_vw --> web_hit_data
+  bm_cid_dashboard_cid_url_mapping_vw --> web_hit_data_filtered
+  bm_cid_dashboard_link_text_vw_dl --> article_practice_KPI
+  bm_cid_dashboard_link_text_vw_dl --> article_practice_summary
+  bm_cid_dashboard_link_text_vw_dl --> distinct_visit_sid
+  bm_cid_dashboard_link_text_vw_dl --> link_clicks
+  bm_cid_dashboard_link_text_vw_dl --> pages_per_visit_KPI
+  bm_cid_dashboard_link_text_vw_dl --> visits_sid_count
+  bm_cid_dashboard_link_text_vw_dl --> web_hit_data
+  bm_cid_dashboard_rscore_vw --> BM_CLIENT_LINK_DATA_VW
+  bm_cid_dashboard_rscore_vw --> bm_cid_dashboard
+  bm_cid_dashboard_rscore_vw --> bm_com_companies_vw
+  bm_cid_dashboard_rscore_vw --> web_visitor_all_psid_rscore_vw
+  bm_client_link_data_vw --> CLIENTLINK_DATA_360_VW
+  bm_client_link_data_vw --> adobe_data
+  bm_client_link_data_vw --> client_link
+  bm_client_link_data_vw --> final_data_cte
+  bm_client_link_data_vw --> joining_data_cte
+  bm_client_link_data_vw --> psid_data
+  bm_client_link_data_vw --> transit_adobe_web_visitor_psid_360
+  bm_client_link_data_vw --> user_subscription
+  bm_client_link_data_vw --> user_subscriptions
+  bm_client_link_data_vw --> web_hit_data
+  bm_com_companies_vw --> metadata_360_vw
+  bm_com_companies_vw --> organization_account
+  bm_com_companies_vw --> organization_domain_reference
+  bm_com_companies_vw --> ranked_data
+  bm_com_companies_vw --> web_hit_data
+  clientlink_data_360_vw --> crm_level_of_interaction_r_score
+  clientlink_data_360_vw --> organization_account
+  clientlink_data_360_vw --> organization_contact
+  clientlink_data_360_vw --> organization_data
+  com_overlap_vw --> CL_overlap
+  com_overlap_vw --> ORGANIZATION_ACCOUNT
+  com_overlap_vw --> ORGANIZATION_CONTACT
+  com_overlap_vw --> USER_CL_MV_AC3
+  com_overlap_vw --> WEB_HIT_DATA
+  com_overlap_vw --> WEB_VISITOR_ALL_PSID_RSCORE_VW
+  com_overlap_vw --> Web_overall
+  com_overlap_vw --> With_Com
+  com_overlap_vw --> cl4p_cl4c_email_address
+  com_overlap_vw --> combined_email_address
+  com_overlap_vw --> fmno_email_address
+  com_overlap_vw --> source_identification
+  com_overlap_vw --> transit_psid_hctky_fmno_evar86
+  com_overlap_vw --> user_identifier_and_hctky_email_address
+  com_overlap_vw --> user_subscription
+  com_overlap_vw --> user_subscriptions
+  com_overlap_vw --> web_data
+  content_activity_summary_union_vw_dl --> APP_HIT_DATA_DAILY_SUMMARY
+  content_activity_summary_union_vw_dl --> CONTENT_METADATA_VW
+  content_activity_summary_union_vw_dl --> CONTENT_PERFORMANCE_ENGAGEMENT_SUMMARY_VW_DL
+  content_activity_summary_union_vw_dl --> CONTENT_PERFORMANCE_SOCIAL_SHARE_SUMMARY_VW_DL
+  content_activity_summary_union_vw_dl --> CONTENT_PERFORMANCE_VISITOR_VW_DL
+  content_activity_summary_union_vw_dl --> DAILY_ARTICLE_BLOG_ENGAGEMENT
+  content_activity_summary_union_vw_dl --> DAILY_ARTICLE_BLOG_VISITOR_DETAIL
+  content_activity_summary_union_vw_dl --> DAILY_SOCIAL_SHARE
+  content_activity_summary_union_vw_dl --> LAST_MONTH_SUM_OF_DAILY_TOTAL_TIME_SPENT
+  content_activity_summary_union_vw_dl --> LAST_WEEK_SUM_OF_DAILY_TOTAL_TIME_SPENT
+  content_activity_summary_union_vw_dl --> MONTHLY_SOCIAL_SHARE_COUNT
+  content_activity_summary_union_vw_dl --> MONTHLY_VISITOR_COUNT
+  content_activity_summary_union_vw_dl --> QUARTERLY_PERFORMANCE_ENGAGEMENT_DATA
+  content_activity_summary_union_vw_dl --> QUARTERLY_PERFORMANCE_SOCIAL_DATA
+  content_activity_summary_union_vw_dl --> QUARTERLY_PERFORMANCE_VISITOR_DATA
+  content_activity_summary_union_vw_dl --> QUARTERLY_SOCIAL_SHARE_COUNT
+  content_activity_summary_union_vw_dl --> QUARTERLY_SUM_OF_DAILY_TOTAL_TIME_SPENT
+  content_activity_summary_union_vw_dl --> QUARTERLY_VISITOR_COUNT
+  content_activity_summary_union_vw_dl --> RDL_DATE_TABLE
+  content_activity_summary_union_vw_dl --> TIME_PERIOD_NUMBER_ALL_DATA
+  content_activity_summary_union_vw_dl --> WEEKLY_SOCIAL_SHARE_COUNT
+  content_activity_summary_union_vw_dl --> WEEKLY_VISITOR_COUNT
+  content_activity_summary_union_vw_dl --> WEEK_MONTH_DATE
+  content_activity_summary_union_vw_dl --> YEARLY_PERFORMANCE_ENGAGEMENT_DATA
+  content_activity_summary_union_vw_dl --> YEARLY_PERFORMANCE_SOCIAL_DATA
+  content_activity_summary_union_vw_dl --> YEARLY_PERFORMANCE_VISITOR_DATA
+  content_activity_summary_union_vw_dl --> YEARLY_SOCIAL_SHARE_COUNT
+  content_activity_summary_union_vw_dl --> YEARLY_SUM_OF_DAILY_TOTAL_TIME_SPENT
+  content_activity_summary_union_vw_dl --> YEARLY_VISITOR_COUNT
+  content_cl_r_score_cxo_interaction_email_vw_dl --> R_Levels_CTE
+  content_cl_r_score_cxo_interaction_email_vw_dl --> article_data_cl
+  content_cl_r_score_cxo_interaction_email_vw_dl --> article_info
+  content_cl_r_score_cxo_interaction_email_vw_dl --> crm_level_of_interaction_r_score
+  content_cl_r_score_cxo_interaction_email_vw_dl --> meta_data
+  content_cl_r_score_cxo_interaction_email_vw_dl --> sitecore_blog_info
+  content_cl_r_score_cxo_interaction_email_vw_dl --> sitecore_ub_info
+  content_cl_r_score_cxo_interaction_email_vw_dl --> user_subscription
+  content_cl_r_score_cxo_interaction_email_vw_dl --> web_client_data
+  content_cl_r_score_cxo_interaction_email_vw_dl --> web_hit_data
+  content_cl_r_score_cxo_title_email_vw_dl --> article_data_cl
+  content_cl_r_score_cxo_title_email_vw_dl --> article_info
+  content_cl_r_score_cxo_title_email_vw_dl --> crm_level_of_interaction_r_score
+  content_cl_r_score_cxo_title_email_vw_dl --> meta_data
+  content_cl_r_score_cxo_title_email_vw_dl --> sitecore_blog_info
+  content_cl_r_score_cxo_title_email_vw_dl --> sitecore_ub_info
+  content_cl_r_score_cxo_title_email_vw_dl --> user_subscription
+  content_cl_r_score_cxo_title_email_vw_dl --> web_client_data
+  content_cl_r_score_cxo_title_email_vw_dl --> web_hit_data
+  content_daily_activity_summary_parquet_custom_vw_dl --> app_hit
+  content_daily_activity_summary_parquet_custom_vw_dl --> app_hit_data_daily_summary
+  content_daily_activity_summary_parquet_custom_vw_dl --> article_blog_activity_summary_history
+  content_daily_activity_summary_parquet_custom_vw_dl --> article_blog_summary
+  content_daily_activity_summary_parquet_custom_vw_dl --> article_info
+  content_daily_activity_summary_parquet_custom_vw_dl --> article_practice_summary
+  content_daily_activity_summary_parquet_custom_vw_dl --> content_daily_summary_parquet_vw
+  content_daily_activity_summary_parquet_custom_vw_dl --> metadata_info
+  content_daily_activity_summary_parquet_custom_vw_dl --> sitecore_blog_info
+  content_daily_activity_summary_parquet_custom_vw_dl --> sitecore_ub_info
+  content_daily_activity_summary_parquet_custom_vw_dl --> web_app_pv
+  content_daily_activity_summary_union_vw_dl --> APP_HIT_DATA_DAILY_SUMMARY
+  content_daily_activity_summary_union_vw_dl --> app_detail
+  content_daily_activity_summary_union_vw_dl --> article_blog_activity_summary_history
+  content_daily_activity_summary_union_vw_dl --> article_info
+  content_daily_activity_summary_union_vw_dl --> article_practice_summary
+  content_daily_activity_summary_union_vw_dl --> content_activity_summary_union_vw_dl
+  content_daily_activity_summary_union_vw_dl --> metadata_info
+  content_daily_activity_summary_union_vw_dl --> sitecore_blog_info
+  content_daily_activity_summary_union_vw_dl --> sitecore_ub_info
+  content_daily_activity_summary_union_vw_dl --> web_detail
+  content_daily_summary_parquet_vw --> app_hit_data
+  content_daily_summary_parquet_vw --> app_hit_data_daily_summary
+  content_daily_summary_parquet_vw --> app_share_save
+  content_daily_summary_parquet_vw --> app_traffic
+  content_daily_summary_parquet_vw --> article_info
+  content_daily_summary_parquet_vw --> article_practice_summary
+  content_daily_summary_parquet_vw --> dotcom_traffic
+  content_daily_summary_parquet_vw --> metadata_info
+  content_daily_summary_parquet_vw --> sitecore_blog_info
+  content_daily_summary_parquet_vw --> sitecore_ub_info
+  content_daily_summary_parquet_vw --> total_traffic
+  content_daily_summary_parquet_vw --> web_load_control_file
+  content_metadata_vw --> article_info
+  content_metadata_vw --> metadata_info
+  content_metadata_vw --> sitecore_blog_info
+  content_metadata_vw --> sitecore_ub_info
+  content_performance_engagement_summary_vw_dl --> article_info
+  content_performance_engagement_summary_vw_dl --> article_practice_summary
+  content_performance_engagement_summary_vw_dl --> metadata_info
+  content_performance_engagement_summary_vw_dl --> sitecore_blog_info
+  content_performance_engagement_summary_vw_dl --> sitecore_ub_info
+  content_performance_social_share_summary_vw_dl --> app_hit_data
+  content_performance_social_share_summary_vw_dl --> article_info
+  content_performance_social_share_summary_vw_dl --> article_practice_summary
+  content_performance_social_share_summary_vw_dl --> metadata_info
+  content_performance_social_share_summary_vw_dl --> sitecore_blog_info
+  content_performance_social_share_summary_vw_dl --> sitecore_ub_info
+  content_performance_social_share_summary_vw_dl --> union_of_all
+  content_performance_social_share_summary_vw_dl --> web_load_control_file
+  content_performance_visitor_vw_dl --> app_detail
+  content_performance_visitor_vw_dl --> app_hit_data_daily_summary
+  content_performance_visitor_vw_dl --> article_info
+  content_performance_visitor_vw_dl --> article_practice_summary
+  content_performance_visitor_vw_dl --> metadata_info
+  content_performance_visitor_vw_dl --> sitecore_blog_info
+  content_performance_visitor_vw_dl --> sitecore_ub_info
+  content_performance_visitor_vw_dl --> web_app_union
+  content_performance_visitor_vw_dl --> web_detail
+  content_performance_visitor_vw_dl --> web_load_control_file
+  content_user_subs_title_vw_dl --> article_info
+  content_user_subs_title_vw_dl --> dotcom
+  content_user_subs_title_vw_dl --> meta_data
+  content_user_subs_title_vw_dl --> sitecore_blog_info
+  content_user_subs_title_vw_dl --> sitecore_ub_info
+  content_user_subs_title_vw_dl --> user_sub
+  content_user_subs_title_vw_dl --> user_subscription
+  content_user_subs_title_vw_dl --> visitor_condition
+  content_user_subs_title_vw_dl --> web_hit_data
+  crm_level_of_interaction_r_score --> RPTNG_SEGMENTATION
+  daily_article_blog_channel_summary_parquet_vw_dl_insights --> app_article_blog_channel_detail
+  daily_article_blog_channel_summary_parquet_vw_dl_insights --> app_hit_data
+  daily_article_blog_channel_summary_parquet_vw_dl_insights --> article_info
+  daily_article_blog_channel_summary_parquet_vw_dl_insights --> article_practice_summary
+  daily_article_blog_channel_summary_parquet_vw_dl_insights --> daily_article_blog_channel_summary_history
+  daily_article_blog_channel_summary_parquet_vw_dl_insights --> marketing_channel_lkp
+  daily_article_blog_channel_summary_parquet_vw_dl_insights --> metadata_info
+  daily_article_blog_channel_summary_parquet_vw_dl_insights --> sitecore_blog_info
+  daily_article_blog_channel_summary_parquet_vw_dl_insights --> sitecore_ub_info
+  daily_article_blog_channel_summary_parquet_vw_dl_insights --> web_load_control_file
+  dotcom_url_dashboard_parquet_vw_union --> web_hit
+  dotcom_url_dashboard_parquet_vw_union --> web_hit_data
+  dotcom_url_dashboard_parquet_vw_union --> web_load_control_file
+  dotcom_url_dashboard_parquet_vw_union_backup --> web_hit
+  dotcom_url_dashboard_parquet_vw_union_backup --> web_hit_data
+  dotcom_url_dashboard_parquet_vw_union_backup --> web_load_control_file
+  email_dashboard_email_reads_section_parquet_vw --> web_hit_data
+  email_dashboard_reads_section_parquet_vw --> article_info
+  email_dashboard_reads_section_parquet_vw --> insights_total_reads_web
+  email_dashboard_reads_section_parquet_vw --> metadata_info
+  email_dashboard_reads_section_parquet_vw --> sitecore_blog_info
+  email_dashboard_reads_section_parquet_vw --> sitecore_ub_info
+  email_dashboard_reads_section_parquet_vw --> web_hit_data
+  email_dashboard_section_recirculation_parquet_vw --> article_info
+  email_dashboard_section_recirculation_parquet_vw --> email_dashboard_email_reads_section_parquet_vw
+  email_dashboard_section_recirculation_parquet_vw --> valid_pages
+  email_dashboard_section_recirculation_parquet_vw --> web_hit_data
+  emd_device_cl_web_data_vw --> adobe_data
+  emd_device_cl_web_data_vw --> adobe_web_visitor_psid_360_vw
+  emd_device_cl_web_data_vw --> client_link
+  emd_device_cl_web_data_vw --> clientlink_data_360_vw
+  emd_device_cl_web_data_vw --> final_data_cte
+  emd_device_cl_web_data_vw --> joining_data_cte
+  emd_device_cl_web_data_vw --> psid_data
+  emd_device_cl_web_data_vw --> user_subscriptions
+  emd_device_cl_web_data_vw --> user_subscriptions_360_vw
+  emd_device_cl_web_data_vw --> web_hit_data
+  emd_device_summary_parquet_vw --> app_email_dashboard_device_summary_parquet_vw
+  emd_device_summary_parquet_vw --> article_practice_summary
+  emd_device_summary_parquet_vw --> emd_device_cl_web_data_vw
+  emd_device_summary_parquet_vw --> emd_ncodes_mapping_table
+  emd_device_summary_parquet_vw --> final_platform_results
+  emd_device_summary_parquet_vw --> insights_total_reads_web
+  emd_device_summary_parquet_vw --> n_code_mapping
+  emd_device_summary_parquet_vw --> total_reads_web
+  emd_device_summary_parquet_vw --> web_device_read_detail
+  emd_device_summary_parquet_vw --> web_hit_metrics_final
+  emd_list_email_performance_vw --> daily_scorecard
+  emd_list_email_performance_vw --> email
+  emd_list_email_performance_vw --> email_activity_data
+  emd_list_email_performance_vw --> email_agg
+  emd_list_email_performance_vw --> email_info
+  emd_list_email_performance_vw --> emd_list_performance_deployment_traffic_data_vw
+  emd_list_email_performance_vw --> emd_ncodes_mapping_table
+  emd_list_email_performance_vw --> final_email_data
+  emd_list_email_performance_vw --> final_scorecard
+  emd_list_email_performance_vw --> for_campaign_count
+  emd_list_email_performance_vw --> n_code_mapping
+  emd_list_performance_cl_global_reads_vw --> adobe_data_global
+  emd_list_performance_cl_global_reads_vw --> adobe_web_visitor_psid_360_vw
+  emd_list_performance_cl_global_reads_vw --> client_link
+  emd_list_performance_cl_global_reads_vw --> clientlink_data_360_vw
+  emd_list_performance_cl_global_reads_vw --> final_data_cte
+  emd_list_performance_cl_global_reads_vw --> joining_data_cte
+  emd_list_performance_cl_global_reads_vw --> psid_data
+  emd_list_performance_cl_global_reads_vw --> user_subscriptions
+  emd_list_performance_cl_global_reads_vw --> user_subscriptions_360_vw
+  emd_list_performance_cl_global_reads_vw --> web_hit_data
+  emd_list_performance_cl_web_data_vw --> adobe_data
+  emd_list_performance_cl_web_data_vw --> adobe_web_visitor_psid_360_vw
+  emd_list_performance_cl_web_data_vw --> client_link
+  emd_list_performance_cl_web_data_vw --> clientlink_data_360_vw
+  emd_list_performance_cl_web_data_vw --> final_data_cte
+  emd_list_performance_cl_web_data_vw --> joining_data_cte
+  emd_list_performance_cl_web_data_vw --> psid_data
+  emd_list_performance_cl_web_data_vw --> user_subscriptions
+  emd_list_performance_cl_web_data_vw --> user_subscriptions_360_vw
+  emd_list_performance_cl_web_data_vw --> web_hit_data
+  emd_list_performance_com_data_vw --> COM_Traffic_CTE
+  emd_list_performance_com_data_vw --> organization_account
+  emd_list_performance_com_data_vw --> organization_domain_reference
+  emd_list_performance_com_data_vw --> web_hit_data
+  emd_list_performance_deployment_traffic_data_vw --> article_info
+  emd_list_performance_deployment_traffic_data_vw --> article_practice_summary
+  emd_list_performance_deployment_traffic_data_vw --> emd_list_performance_cl_global_reads_vw
+  emd_list_performance_deployment_traffic_data_vw --> emd_list_performance_cl_web_data_vw
+  emd_list_performance_deployment_traffic_data_vw --> emd_list_performance_com_data_vw
+  emd_list_performance_deployment_traffic_data_vw --> emd_ncodes_mapping_table
+  emd_list_performance_deployment_traffic_data_vw --> final_list_perf_data
+  emd_list_performance_deployment_traffic_data_vw --> insights_total_reads_web
+  emd_list_performance_deployment_traffic_data_vw --> metadata_info
+  emd_list_performance_deployment_traffic_data_vw --> n_code_mapping
+  emd_list_performance_deployment_traffic_data_vw --> overall_read_email
+  emd_list_performance_deployment_traffic_data_vw --> sitecore_blog_info
+  emd_list_performance_deployment_traffic_data_vw --> sitecore_ub_info
+  emd_message_tab_deployment_vw --> email_activity
+  emd_message_tab_deployment_vw --> email_activity_data
+  emd_message_tab_deployment_vw --> email_agg
+  emd_message_tab_deployment_vw --> email_info
+  emd_message_tab_deployment_vw --> email_info_metrics
+  emd_message_tab_deployment_vw --> emd_message_to_campaign_mapping_vw
+  emd_monthly_email_retention_vw --> emd_monthly_list_email_retention_historical_data
+  emd_monthly_email_retention_vw --> emd_ncodes_mapping_table
+  emd_monthly_insights_reads_job_title_vw --> CAST
+  emd_monthly_insights_reads_job_title_vw --> global_reads
+  emd_monthly_insights_reads_job_title_vw --> insights_reads
+  emd_monthly_insights_reads_job_title_vw --> user_subscription
+  emd_monthly_insights_reads_job_title_vw --> web_hit_data
+  emd_monthly_job_title_vw --> emd_category_ncodes_mapping_table
+  emd_monthly_job_title_vw --> emd_monthly_insights_reads_job_title_vw
+  emd_monthly_job_title_vw --> emd_monthly_list_active_historical_data
+  emd_monthly_job_title_vw --> emd_monthly_list_active_job_title_historical_data
+  emd_monthly_job_title_vw --> emd_monthly_list_click_open_rate_job_title_historical_data
+  emd_monthly_job_title_vw --> emd_monthly_list_engaged_job_title_historical_data
+  emd_monthly_job_title_vw --> emd_monthly_list_mailable_job_title_historical_data
+  emd_monthly_job_title_vw --> emd_monthly_list_subscr_reg_job_title_historical_data
+  emd_monthly_job_title_vw --> emd_ncodes_mapping_table
+  emd_monthly_job_title_vw --> final
+  emd_monthly_job_title_vw --> le
+  emd_monthly_job_title_vw --> year_month_jobtitle_subscription
+  emd_monthly_overview_data_vw --> emd_monthly_active_historical_data
+  emd_monthly_overview_data_vw --> emd_monthly_churned_historical_data
+  emd_monthly_overview_data_vw --> emd_monthly_email_active_historical_data
+  emd_monthly_overview_data_vw --> emd_monthly_email_inactive_historical_data
+  emd_monthly_overview_data_vw --> emd_monthly_engaged_historical_data
+  emd_monthly_overview_data_vw --> emd_monthly_file_dates
+  emd_monthly_overview_data_vw --> emd_monthly_inactive_historical_data
+  emd_monthly_overview_data_vw --> emd_monthly_mailable_historical_data
+  emd_monthly_overview_data_vw --> emd_monthly_new_subscr_full_registration_historical_data
+  emd_monthly_subscriber_business_function_vw --> active_subscriber_totals
+  emd_monthly_subscriber_business_function_vw --> emd_monthly_list_active_business_function_historical_data
+  emd_monthly_subscriber_business_function_vw --> emd_monthly_list_mailable_business_function_historical_data
+  emd_monthly_subscriber_business_function_vw --> emd_monthly_list_subscr_reg_business_function_historical_data
+  emd_monthly_subscriber_business_function_vw --> emd_ncodes_mapping_table
+  emd_monthly_subscriber_business_function_vw --> subscription_business_function_country_mapping
+  emd_monthly_subscriber_business_function_vw --> year_month_subscription_company
+  emd_monthly_subscriber_engagement_status_vw --> emd_monthly_list_subscriber_engagement_status_historical_data
+  emd_monthly_subscriber_engagement_status_vw --> emd_ncodes_mapping_table
+  emd_monthly_subscriber_location_vw --> emd_monthly_list_active_historical_data
+  emd_monthly_subscriber_location_vw --> emd_monthly_list_active_location_historical_data
+  emd_monthly_subscriber_location_vw --> emd_monthly_list_mailable_location_historical_data
+  emd_monthly_subscriber_location_vw --> emd_monthly_list_subscr_reg_location_historical_data
+  emd_monthly_subscriber_location_vw --> emd_ncodes_mapping_table
+  emd_monthly_subscriber_location_vw --> year_month_country_subscription
+  emd_monthly_subscriber_organisation_vw --> base_data
+  emd_monthly_subscriber_organisation_vw --> emd_monthly_list_active_historical_data
+  emd_monthly_subscriber_organisation_vw --> emd_monthly_list_active_organisation_historical_data
+  emd_monthly_subscriber_organisation_vw --> emd_monthly_list_mailable_organisation_historical_data
+  emd_monthly_subscriber_organisation_vw --> emd_monthly_list_subscr_reg_organisation_historical_data
+  emd_monthly_subscriber_organisation_vw --> emd_ncodes_mapping_table
+  emd_monthly_subscriber_organisation_vw --> ranked
+  emd_monthly_subscriber_organisation_vw --> year_month_subscription_company
+  emd_monthy_subscriber_lifecycle_vw --> emd_category_ncodes_mapping_table
+  emd_monthy_subscriber_lifecycle_vw --> emd_monthly_list_active_historical_data
+  emd_monthy_subscriber_lifecycle_vw --> emd_monthly_list_churned_historical_data
+  emd_monthy_subscriber_lifecycle_vw --> emd_monthly_list_email_active_historical_data
+  emd_monthy_subscriber_lifecycle_vw --> emd_monthly_list_email_inactive_historical_data
+  emd_monthy_subscriber_lifecycle_vw --> emd_monthly_list_engaged_historical_data
+  emd_monthy_subscriber_lifecycle_vw --> emd_monthly_list_inactive_historical_data
+  emd_monthy_subscriber_lifecycle_vw --> emd_monthly_list_mailable_historical_data
+  emd_monthy_subscriber_lifecycle_vw --> emd_monthly_list_subscription_regitration_history_data
+  emd_monthy_subscriber_lifecycle_vw --> emd_ncodes_mapping_table
+  emd_monthy_subscriber_lifecycle_vw --> engaged_data
+  emd_monthy_subscriber_lifecycle_vw --> ncodes_mapping
+  emd_monthy_subscriber_lifecycle_vw --> year_month_subscription
+  emd_read_by_site_section_vw --> email_dashboard_email_reads_section_parquet_vw
+  emd_read_by_site_section_vw --> email_dashboard_reads_section_parquet_vw
+  emd_read_by_site_section_vw --> email_dashboard_section_recirculation_parquet_vw
+  emd_read_by_site_section_vw --> emd_ncodes_mapping_table
+  emd_read_by_site_section_vw --> n_code_mapping
+  emd_read_by_site_section_vw --> total_email_circulation_reads_data
+  emd_read_by_site_section_vw --> total_email_reads_data
+  emd_read_by_site_section_vw --> total_reads_data
+  epsilon_article_message_summary_parquet_vw_dl_insights --> EPSILON_CONTENT_MESSAGE_SUMMARY_DATA
+  fifteen_day_insight_traffic_read_summary_vw_dl --> FIFTEEN_DAY_INSIGHT_TRAFFIC_READ_SUMMARY
+  insights_info_vw_dl --> article_info
+  insights_info_vw_dl --> metadata_info
+  insights_info_vw_dl --> sitecore_blog_info
+  insights_info_vw_dl --> sitecore_ub_info
+  last_fifteen_day_forecast_summary_vw --> last_fifteen_day_actual_insight_summary_2022
+  last_fifteen_day_forecast_summary_vw --> last_fifteen_day_actual_insight_summary_2024
+  last_fifteen_day_forecast_summary_vw --> monthly_forecast_2023_data
+  last_fifteen_day_forecast_summary_vw --> monthly_forecast_2024_data
+  last_fifteen_day_forecast_summary_vw --> monthly_forecast_2025_data
+  mag_article_activity_summary_parquet_vw_dl --> article_info
+  mag_article_activity_summary_parquet_vw_dl --> monthly_app_summary_parquet
+  mag_article_activity_summary_parquet_vw_dl --> monthly_dotcom_summary_parquet
+  mag_article_channel_visit_summary_parquet_vw --> monthly_app_summary_parquet
+  mag_article_channel_visit_summary_parquet_vw --> monthly_dotcom_summary_parquet
+  mag_article_demandbase_com_industry_summary_vw_dl --> article_info
+  mag_article_demandbase_com_industry_summary_vw_dl --> date_table
+  mag_article_demandbase_com_industry_summary_vw_dl --> db_industry_segmentation
+  mag_article_demandbase_com_industry_summary_vw_dl --> organization_account
+  mag_article_demandbase_com_industry_summary_vw_dl --> organization_domain_reference
+  mag_article_demandbase_com_industry_summary_vw_dl --> rdl_date_table
+  mag_article_demandbase_com_industry_summary_vw_dl --> web_hit_data
+  mag_article_demandbase_com_org_summary_vw --> article_info
+  mag_article_demandbase_com_org_summary_vw --> org_from_vuture
+  mag_article_demandbase_com_org_summary_vw --> organization_account
+  mag_article_demandbase_com_org_summary_vw --> organization_contact
+  mag_article_demandbase_com_org_summary_vw --> organization_data
+  mag_article_demandbase_com_org_summary_vw --> organization_domain
+  mag_article_demandbase_com_org_summary_vw --> organization_domain_reference
+  mag_article_demandbase_com_org_summary_vw --> rdl_date_table
+  mag_article_demandbase_com_org_summary_vw --> vuture_org_count
+  mag_article_demandbase_com_org_summary_vw --> web_hit_data
+  mag_article_publish_vw --> monthly_article_info
+  mag_article_publish_vw --> rdl_date_table
+  mag_article_read_summary_vw --> article_info
+  mag_article_read_summary_vw --> rdl_date_table
+  mag_article_recirculation_summary_parquet_vw --> monthly_dotcom_summary_parquet
+  mag_article_source_reads_parquet_vw --> monthly_dotcom_summary_parquet
+  mag_article_source_reads_parquet_vw --> weekly_dotcom
+  mag_article_source_reads_parquet_vw_checking --> monthly_dotcom_summary_parquet
+  mag_article_source_reads_parquet_vw_checking --> weekly_dotcom
+  mag_article_source_recirculation_parquet_vw --> mag_article_source_reads_parquet_vw
+  mag_article_source_recirculation_parquet_vw --> monthly_dotcom_summary_parquet
+  mag_article_source_recirculation_parquet_vw --> weekly_dotcom
+  mag_com_article_summary_vw --> article_info
+  mag_com_article_summary_vw --> date_table
+  mag_com_article_summary_vw --> demandbase_data
+  mag_com_article_summary_vw --> organization_account
+  mag_com_article_summary_vw --> organization_contact
+  mag_com_article_summary_vw --> organization_domain
+  mag_com_article_summary_vw --> organization_domain_reference
+  mag_com_article_summary_vw --> rdl_date_table
+  mag_com_article_summary_vw --> vuture_data
+  mag_com_article_summary_vw --> web_hit
+  mag_com_article_summary_vw --> web_hit_data
+  mag_country_visit_summary_parquet_vw --> TRY_TO_DATE
+  mag_country_visit_summary_parquet_vw --> monthly_app_summary_parquet
+  mag_country_visit_summary_parquet_vw --> monthly_dotcom_summary_parquet
+  mag_demandbase_com_article_summary_vw --> article_info
+  mag_demandbase_com_article_summary_vw --> date_table
+  mag_demandbase_com_article_summary_vw --> organization_account
+  mag_demandbase_com_article_summary_vw --> organization_domain
+  mag_demandbase_com_article_summary_vw --> organization_domain_reference
+  mag_demandbase_com_article_summary_vw --> rdl_date_table
+  mag_demandbase_com_article_summary_vw --> web_hit_data
+  mag_email_activity_summary_vw --> date_table
+  mag_email_activity_summary_vw --> email
+  mag_email_activity_summary_vw --> email_activity_data
+  mag_email_activity_summary_vw --> email_agg
+  mag_email_activity_summary_vw --> email_info
+  mag_email_activity_summary_vw --> final_scorecard
+  mag_email_activity_summary_vw --> rdl_date_table
+  mag_email_activity_summary_vw --> weekly_scorecard
+  mag_login_user_parquet_vw --> app_hit_data
+  mag_login_user_parquet_vw --> app_log_in_user
+  mag_login_user_parquet_vw --> rdl_date_table
+  mag_login_user_parquet_vw --> web_hit_data
+  mag_login_user_parquet_vw --> web_log_in_user
+  mag_monthly_r_score_vw --> ARTICLE_INFO
+  mag_monthly_r_score_vw --> R_Levels_CTE
+  mag_monthly_r_score_vw --> SITECORE_BLOG_INFO
+  mag_monthly_r_score_vw --> SITECORE_UB_INFO
+  mag_monthly_r_score_vw --> WEB_HIT_DATA
+  mag_monthly_r_score_vw --> article_data_cl
+  mag_monthly_r_score_vw --> meta_data
+  mag_monthly_r_score_vw --> user_subscription
+  mag_most_read_article_summary_parquet_vw --> article_info
+  mag_most_read_article_summary_parquet_vw --> mag_popular_article_summary_parquet_vw
+  mag_most_read_article_summary_parquet_vw --> monthly_app_summary_parquet
+  mag_podcast_performance_vw --> article_info
+  mag_podcast_performance_vw --> rdl_date_table
+  mag_podcast_vw --> podcast_daily_summary_vw
+  mag_podcast_vw --> podcast_metadata_vw
+  mag_popular_article_summary_parquet_vw --> monthly_dotcom_summary_parquet
+  mag_powerhouse_demandbase_com_industry_summary_vw --> monthly_article_info
+  mag_powerhouse_demandbase_com_industry_summary_vw --> organization_account
+  mag_powerhouse_demandbase_com_industry_summary_vw --> organization_domain_reference
+  mag_powerhouse_demandbase_com_industry_summary_vw --> powerhouse_data
+  mag_powerhouse_demandbase_com_industry_summary_vw --> rdl_date_table
+  mag_powerhouse_demandbase_com_industry_summary_vw --> web_hit_data
+  mag_powerhouse_engagement_summary_vw --> article_practice_summary
+  mag_powerhouse_engagement_summary_vw --> monthly_article_info
+  mag_powerhouse_engagement_summary_vw --> powerhouse_data
+  mag_powerhouse_engagement_summary_vw --> rdl_date_table
+  mag_powerhouse_reads_summary_vw --> app_data
+  mag_powerhouse_reads_summary_vw --> monthly_article_info
+  mag_powerhouse_reads_summary_vw --> rdl_date_table
+  mag_powerhouse_reads_summary_vw --> web_data
+  mag_powerhouse_reads_summary_vw --> web_load_control_file
+  mag_summary_traffic_parquet_vw --> monthly_app_summary_parquet
+  mag_summary_traffic_parquet_vw --> monthly_dotcom_summary_parquet
+  mag_time_spent_onsite_vw --> monthly_dotcom_summary_parquet
+  mag_top_com_list_companies_vw --> article_info
+  mag_top_com_list_companies_vw --> organization_account
+  mag_top_com_list_companies_vw --> organization_industry_reference
+  mag_top_com_list_companies_vw --> web_hit_data
+  mag_web_app_article_52_week_prior_summary_parquet_vw --> weekly_52_week_prior_summary_new
+  mag_web_app_article_summary_parquet_vw --> monthly_app_summary_parquet
+  mag_web_app_article_summary_parquet_vw --> monthly_dotcom_summary_parquet
+  metadata_360_dt_vw --> article_info
+  metadata_360_dt_vw --> combination_metadata
+  metadata_360_dt_vw --> sitecoreArticle
+  metadata_360_dt_vw --> sitecoreBlog
+  metadata_360_dt_vw --> sitecoreUb
+  metadata_360_dt_vw --> sitecore_blog_info
+  metadata_360_dt_vw --> sitecore_ub_info
+  metadata_360_vw --> article_info
+  metadata_360_vw --> combination_metadata
+  metadata_360_vw --> sitecoreArticle
+  metadata_360_vw --> sitecoreBlog
+  metadata_360_vw --> sitecoreUb
+  metadata_360_vw --> sitecore_blog_info
+  metadata_360_vw --> sitecore_ub_info
+  monthly_forecast_summary_2025_vw --> monthly_forecast_2023_data
+  monthly_forecast_summary_2025_vw --> monthly_forecast_2024_data
+  monthly_forecast_summary_2025_vw --> monthly_forecast_2025_data
+  monthly_forecast_summary_2025_vw --> monthly_insight_traffic_read_summary_vw
+  monthly_forecast_summary_vw --> monthly_forecast_2023_data
+  monthly_forecast_summary_vw --> monthly_forecast_2024_data
+  monthly_forecast_summary_vw --> monthly_forecast_2025_data
+  monthly_forecast_summary_vw --> monthly_insight_traffic_read_summary_vw_dl
+  monthly_insight_traffic_read_summary_vw --> monthly_insight_traffic_read_summary
+  monthly_mgi_abandon_visit_summary_vw --> monthly_mgi_abandon_visit_summary
+  monthly_mgi_article_12_month_prior_summary_vw --> monthly_mgi_article_12_month_prior_summary
+  monthly_mgi_com_article_summary_vw --> monthly_mgi_com_article_summary
+  monthly_mgi_com_country_summary_vw --> monthly_mgi_com_country_summary
+  monthly_mgi_com_industry_summary_vw --> monthly_mgi_com_industry_summary
+  monthly_mgi_com_organization_summary_vw --> monthly_mgi_com_organization_summary
+  monthly_mgi_most_read_summary_vw --> monthly_mgi_most_read_summary
+  monthly_mgi_podcast_summary_vw --> monthly_mgi_podcast_summary
+  monthly_mgi_publication_performance_vw --> monthly_mgi_publication_performance_summary
+  monthly_mgi_referral_summary_vw --> monthly_mgi_referral_summary
+  monthly_mgi_share_download_summary_vw --> monthly_mgi_share_download_summary
+  monthly_mgi_site_summary_vw --> monthly_mgi_site_summary
+  monthly_mgi_video_summary_vw --> monthly_mgi_video_summary
+  monthly_ytd_forecast_summary_2025_onwards_vw --> forecast_monthly_ytd_actual_insight_traffic_summary
+  monthly_ytd_forecast_summary_2025_onwards_vw --> monthly_ytd_forecast_2023_data
+  monthly_ytd_forecast_summary_2025_onwards_vw --> monthly_ytd_forecast_2024_data
+  monthly_ytd_forecast_summary_2025_onwards_vw --> monthly_ytd_forecast_2025_data
+  monthly_ytd_forecast_summary_vw --> forecast_fifteen_day_monthly_ytd_actual_insight_traffic_summary
+  monthly_ytd_forecast_summary_vw --> forecast_monthly_ytd_actual_insight_traffic_summary
+  monthly_ytd_forecast_summary_vw --> monthly_ytd_forecast_2023_data
+  monthly_ytd_forecast_summary_vw --> monthly_ytd_forecast_2024_data
+  mpr_web_app_half_monthly_reads_vw --> app_data
+  mpr_web_app_half_monthly_reads_vw --> app_hit_data
+  mpr_web_app_half_monthly_reads_vw --> article_practice_summary
+  mpr_web_app_half_monthly_reads_vw --> union_web_app
+  mpr_web_app_half_monthly_reads_vw --> web_data
+  mpr_web_app_half_monthly_reads_vw --> web_load_control_file
+  mpr_web_app_monthly_reads_vw --> app_data
+  mpr_web_app_monthly_reads_vw --> app_hit_data
+  mpr_web_app_monthly_reads_vw --> article_practice_summary
+  mpr_web_app_monthly_reads_vw --> union_app_web
+  mpr_web_app_monthly_reads_vw --> web_data
+  mpr_web_app_monthly_reads_vw --> web_load_control_file
+  mpr_web_app_monthly_reads_vw_dl_newsamemonth --> app_data
+  mpr_web_app_monthly_reads_vw_dl_newsamemonth --> app_hit_data
+  mpr_web_app_monthly_reads_vw_dl_newsamemonth --> article_info
+  mpr_web_app_monthly_reads_vw_dl_newsamemonth --> web_data
+  mpr_web_app_monthly_reads_vw_dl_newsamemonth --> web_hit_data
+  mpr_web_app_monthly_reads_vw_dl_newsamemonth --> web_load_control_file
+  non_insights_pages_integration_vw --> article_practice_KPI
+  non_insights_pages_integration_vw --> article_practice_summary
+  non_insights_pages_integration_vw --> bounce_rate_calculation
+  non_insights_pages_integration_vw --> calculate_bounce_visit
+  non_insights_pages_integration_vw --> click_calc
+  non_insights_pages_integration_vw --> contact_us_click_submission_KPI
+  non_insights_pages_integration_vw --> distinct_visit_sid
+  non_insights_pages_integration_vw --> next_page_calc
+  non_insights_pages_integration_vw --> next_page_name_wise_count
+  non_insights_pages_integration_vw --> next_page_sitecore_mapped
+  non_insights_pages_integration_vw --> pages_per_visit_KPI
+  non_insights_pages_integration_vw --> pagetime_calculation
+  non_insights_pages_integration_vw --> scroll_30_percent
+  non_insights_pages_integration_vw --> sitecore_pages_unique_map
+  non_insights_pages_integration_vw --> sum_scroll_indicator
+  non_insights_pages_integration_vw --> time_spent_per_session_calc
+  non_insights_pages_integration_vw --> visits_sid_count
+  non_insights_pages_integration_vw --> web_hit_data
+  office_detail_vw --> office_summary
+  office_detail_vw_union --> office_detail_vw
+  office_detail_vw_union --> productinsights_office_detail
+  office_detail_vw_union --> web_load_control_file
+  office_top_pages_vw --> office_summary
+  office_top_pages_vw_union --> productinsights_office_top_pages
+  office_top_pages_vw_union --> web_load_control_file
+  office_traffic_vw --> office_summary
+  office_traffic_vw_union --> productinsights_office_traffic
+  office_traffic_vw_union --> web_load_control_file
+  organization_domain_reference --> domain_reference_data
+  organization_domain_reference --> flattened_domains
+  organization_domain_reference --> on
+  organization_domain_reference --> organization_account
+  organization_domain_reference --> organization_account_data
+  organization_domain_reference --> organization_domain_reference_history
+  organization_domain_reference_cleaned --> domain_reference_data
+  organization_domain_reference_cleaned --> organization_account
+  organization_domain_reference_cleaned --> organization_account_data
+  organization_domain_reference_cleaned --> organization_domain_reference_history
+  organization_domain_reference_cleaned --> split_data
+  pkj_practice_top_pages_vw_dl --> ap
+  pkj_practice_top_pages_vw_dl --> article_practice
+  pkj_practice_top_pages_vw_dl --> article_practice_summary
+  pkj_practice_top_pages_vw_dl --> our_people_data
+  pkj_practice_top_pages_vw_dl --> practice_reference
+  pkj_practice_top_pages_vw_dl --> profile_practice
+  pkj_practice_top_pages_vw_dl --> web_practice
+  podcast_aggregated_summary_vw --> daily_podcast
+  podcast_aggregated_summary_vw --> monthly_podcast
+  podcast_aggregated_summary_vw --> podcast_daily_summary_vw
+  podcast_aggregated_summary_vw --> podcast_metadata_vw
+  podcast_aggregated_summary_vw --> quaterly_podcast
+  podcast_aggregated_summary_vw --> rdl_date_table
+  podcast_aggregated_summary_vw --> rdl_dates
+  podcast_aggregated_summary_vw --> three_monthly_podcast
+  podcast_aggregated_summary_vw --> time_period_podcast
+  podcast_aggregated_summary_vw --> week_month_date
+  podcast_aggregated_summary_vw --> weekly_podcast
+  podcast_aggregated_summary_vw --> yearly_podcast
+  podcast_country_summary_vw --> ARTICLE_INFO
+  podcast_country_summary_vw --> OMNY_DAILY_SUMMARY_DATA
+  podcast_country_summary_vw --> PODCAST_METADATA_VW
+  podcast_country_summary_vw --> RDL_DATE_TABLE
+  podcast_country_summary_vw --> WEB_GEO_COUNTRY
+  podcast_country_summary_vw --> WEB_HIT_DATA
+  podcast_country_summary_vw --> daily_podcast
+  podcast_country_summary_vw --> monthly_podcast
+  podcast_country_summary_vw --> omny_data
+  podcast_country_summary_vw --> omny_podcast_country
+  podcast_country_summary_vw --> period_number_podcast
+  podcast_country_summary_vw --> quaterly_podcast
+  podcast_country_summary_vw --> three_monthly_podcast
+  podcast_country_summary_vw --> web_data
+  podcast_country_summary_vw --> week_month_date
+  podcast_country_summary_vw --> weekly_podcast
+  podcast_country_summary_vw --> yearly_podcast
+  podcast_daily_summary_all_time_vw --> all_time_sum
+  podcast_daily_summary_all_time_vw --> podcast_daily_summary_vw
+  podcast_daily_summary_all_time_vw --> podcast_followers_vw
+  podcast_daily_summary_all_time_vw --> podcast_metadata_vw
+  podcast_daily_summary_vw --> agg_podcast_data
+  podcast_daily_summary_vw --> apple_data
+  podcast_daily_summary_vw --> apple_metadata_ranked
+  podcast_daily_summary_vw --> apple_podcast_daily_summary_data
+  podcast_daily_summary_vw --> apple_podcast_metadata
+  podcast_daily_summary_vw --> article_info
+  podcast_daily_summary_vw --> omny_daily_summary_data
+  podcast_daily_summary_vw --> omny_data
+  podcast_daily_summary_vw --> spotify_data
+  podcast_daily_summary_vw --> spotify_episode_daily_summary
+  podcast_daily_summary_vw --> spotify_metadata_ranked
+  podcast_daily_summary_vw --> spotify_podcast_metadata
+  podcast_daily_summary_vw --> web_data
+  podcast_daily_summary_vw --> web_hit_data
+  podcast_device_summary_vw --> ARTICLE_INFO
+  podcast_device_summary_vw --> OMNY_DAILY_SUMMARY_DATA
+  podcast_device_summary_vw --> PODCAST_DEVICE
+  podcast_device_summary_vw --> PODCAST_METADATA_VW
+  podcast_device_summary_vw --> RDL_DATE_TABLE
+  podcast_device_summary_vw --> WEB_HIT_DATA
+  podcast_device_summary_vw --> as
+  podcast_device_summary_vw --> condition
+  podcast_device_summary_vw --> daily_podcast
+  podcast_device_summary_vw --> monthly_podcast
+  podcast_device_summary_vw --> omny_data
+  podcast_device_summary_vw --> period_number_podcast
+  podcast_device_summary_vw --> quaterly_podcast
+  podcast_device_summary_vw --> three_monthly_podcast
+  podcast_device_summary_vw --> web_data
+  podcast_device_summary_vw --> week_month_date
+  podcast_device_summary_vw --> weekly_podcast
+  podcast_device_summary_vw --> yearly_podcast
+  podcast_download_source_summary_vw --> OMNY_DAILY_SUMMARY_DATA
+  podcast_download_source_summary_vw --> PERIOD_NUMBER_SRC
+  podcast_download_source_summary_vw --> PODCAST_DOWNLOAD_SOURCE
+  podcast_download_source_summary_vw --> PODCAST_METADATA_VW
+  podcast_download_source_summary_vw --> RDL_DATE_TABLE
+  podcast_download_source_summary_vw --> daily_podcast
+  podcast_download_source_summary_vw --> monthly_podcast
+  podcast_download_source_summary_vw --> quaterly_podcast
+  podcast_download_source_summary_vw --> three_monthly_podcast
+  podcast_download_source_summary_vw --> week_month_date
+  podcast_download_source_summary_vw --> weekly_podcast
+  podcast_download_source_summary_vw --> yearly_podcast
+  podcast_followers_vw --> apple_followers
+  podcast_followers_vw --> apple_meta_followers
+  podcast_followers_vw --> apple_podcast_metadata
+  podcast_followers_vw --> spotify_followers_data
+  podcast_followers_vw --> spotify_metadata_ranked
+  podcast_followers_vw --> spotify_podcast_followers_lifetime
+  podcast_followers_vw --> spotify_podcast_metadata
+  podcast_metadata_vw --> APPLE_PODCAST_METADATA
+  podcast_metadata_vw --> ARTICLE_INFO
+  podcast_metadata_vw --> OMNY_DAILY_SUMMARY_DATA
+  podcast_metadata_vw --> apple_meta
+  podcast_metadata_vw --> metadata_final
+  podcast_metadata_vw --> omny_meta
+  podcast_metadata_vw --> site_core_meta
+  practice_detail_vw_dl --> article_practice
+  practice_detail_vw_dl --> article_practice_summary
+  practice_detail_vw_dl --> our_people_data
+  practice_detail_vw_dl --> practice_reference
+  practice_detail_vw_dl --> profile_practice
+  practice_detail_vw_dl --> web_practice
+  practice_detail_vw_dl_union --> practice_detail_vw_dl
+  practice_detail_vw_dl_union --> productinsights_practice_detail
+  practice_detail_vw_dl_union --> web_load_control_file
+  practice_top_pages_vw_dl --> ap
+  practice_top_pages_vw_dl --> article_practice
+  practice_top_pages_vw_dl --> article_practice_summary
+  practice_top_pages_vw_dl --> our_people_data
+  practice_top_pages_vw_dl --> practice_reference
+  practice_top_pages_vw_dl --> profile_practice
+  practice_top_pages_vw_dl --> web_practice
+  practice_top_pages_vw_dl_union --> productinsights_practice_top_pages
+  practice_top_pages_vw_dl_union --> web_load_control_file
+  practice_traffic_vw_dl --> article_practice
+  practice_traffic_vw_dl --> article_practice_summary
+  practice_traffic_vw_dl --> our_people_data
+  practice_traffic_vw_dl --> practice_reference
+  practice_traffic_vw_dl --> profile_practice
+  practice_traffic_vw_dl --> web_practice
+  practice_traffic_vw_dl_union --> productinsights_practice_traffic
+  practice_traffic_vw_dl_union --> web_load_control_file
+  psid_hctky_fmno_evar86_vw --> USER_CL_MV_AC3
+  psid_hctky_fmno_evar86_vw --> all_distinct_visitor_id
+  psid_hctky_fmno_evar86_vw --> alumni
+  psid_hctky_fmno_evar86_vw --> cl4p_cl4c
+  psid_hctky_fmno_evar86_vw --> consider_max2_finalidenitifier
+  psid_hctky_fmno_evar86_vw --> final_output_2
+  psid_hctky_fmno_evar86_vw --> hctky
+  psid_hctky_fmno_evar86_vw --> organization_account
+  psid_hctky_fmno_evar86_vw --> organization_contact
+  psid_hctky_fmno_evar86_vw --> psid_evar_id
+  psid_hctky_fmno_evar86_vw --> web_hit_data
+  publication_source_previous_month_ytd_summary_vw --> ARTICLE_INFO
+  publication_source_previous_month_ytd_summary_vw --> article_practice_summary
+  publication_source_previous_month_ytd_summary_vw --> base_data
+  publication_source_previous_month_ytd_summary_vw --> current_year_summary
+  publication_source_previous_month_ytd_summary_vw --> previous_year_summary
+  r_score_adobe_web_visitor_psid_360_vw --> distinct_visitor
+  r_score_adobe_web_visitor_psid_360_vw --> final_data
+  r_score_adobe_web_visitor_psid_360_vw --> web_hit_data
+  r_score_integration_data_vw --> APP_SCREEN_NAME_MAPPING
+  r_score_integration_data_vw --> ARTICLE_PRACTICE_SUMMARY
+  r_score_integration_data_vw --> AdobeAppData
+  r_score_integration_data_vw --> AdobeWebData
+  r_score_integration_data_vw --> AlumniWebData
+  r_score_integration_data_vw --> TRANSIT_ADOBE_WEB_VISITOR_PSID_360
+  r_score_integration_data_vw --> USER_DATA_MV_AC3
+  r_score_integration_data_vw --> USER_SUBSCRIPTION
+  r_score_integration_data_vw --> adobe_data
+  r_score_integration_data_vw --> adobe_data_final_cte
+  r_score_integration_data_vw --> alumni_adobe_data_cte
+  r_score_integration_data_vw --> alumni_data_cte
+  r_score_integration_data_vw --> app_hit_data
+  r_score_integration_data_vw --> app_hit_data_cte
+  r_score_integration_data_vw --> client_link
+  r_score_integration_data_vw --> final_data_load
+  r_score_integration_data_vw --> organization_contact
+  r_score_integration_data_vw --> persistence_cid_summary_cte
+  r_score_integration_data_vw --> union_app_web
+  r_score_integration_data_vw --> user_subscriptions
+  r_score_integration_data_vw --> web_fmno_data_cte
+  r_score_integration_data_vw --> web_hit_data
+  r_score_integration_data_vw --> web_hit_data_cte
+  traffic_analysis_view --> current_data
+  traffic_analysis_view --> current_month_stats
+  traffic_analysis_view --> last_month_same_day
+  traffic_analysis_view --> web_hit_data
+  traffic_detection_view --> daily_data
+  traffic_detection_view --> web_hit_data
+  traffic_training_view_cortex --> daily_data
+  traffic_training_view_cortex --> web_hit_data
+  user_subscriptions_360_dt_vw --> user_subscriptions_360_vw
+  user_subscriptions_360_vw --> user_event_audit
+  web_visitor_all_psid_rscore_vw --> crm_level_of_interaction_r_score
+  web_visitor_all_psid_rscore_vw --> organization_contact
+  web_visitor_all_psid_rscore_vw --> transit_adobe_web_visitor_psid_360
+  web_visitor_all_psid_rscore_vw --> user_subscription
+  web_visitor_all_psid_vw --> historicaldata
+  web_visitor_all_psid_vw --> nullpsid
+  web_visitor_all_psid_vw --> web_hit_data
+  weekly_article_channel_visit_summary_parquet_vw --> WEEKLY_APP_SUMMARY_PARQUET
+  weekly_article_channel_visit_summary_parquet_vw --> WEEKLY_DOTCOM_SUMMARY_PARQUET
+  weekly_article_read_summary_vw --> ARTICLE_INFO
+  weekly_article_read_summary_vw --> RDL_DATE_TABLE
+  weekly_article_read_summary_vw --> WEB_HIT_DATA
+  weekly_popular_article_summary_parquet_vw --> base
+  weekly_popular_article_summary_parquet_vw --> c
+  weekly_popular_article_summary_parquet_vw --> d
+  weekly_popular_article_summary_parquet_vw --> scroll_visitors
+  weekly_popular_article_summary_parquet_vw --> v
+  weekly_popular_article_summary_parquet_vw --> visitor_level
+  weekly_popular_article_summary_parquet_vw --> weekly_dotcom_summary_parquet
+  yearly_article_visit_source_parquet_vw --> article_info
+  yearly_article_visit_source_parquet_vw --> web_hit_data

@@ -130,4 +130,4 @@ FROM (
     )
 ) X
 WHERE newsletter_name <> 'Other'
-GROUP BY dt, newsletter_name, campaign_id_evar_text, sitecore_evar_id, type, title_text, publication_date, BusinessGroup;
+GROUP BY dt, newsletter_name, campaign_id_evar_text, sitecore_evar_id, type, title_text, publication_date, BusinessGroup

@@ -17,4 +17,4 @@ WHERE
   AND NOT url_text LIKE '%in-the-news%'
   AND LOWER(content_type) = 'article'
   AND site_section_5_evar_name <> 'dGhlLXNlbW'
-GROUP BY YEAR(CAST(dt AS DATE)), MONTH(CAST(dt AS DATE));
+GROUP BY YEAR(CAST(dt AS DATE)), MONTH(CAST(dt AS DATE))

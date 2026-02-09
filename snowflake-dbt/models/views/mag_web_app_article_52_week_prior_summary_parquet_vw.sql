@@ -9,4 +9,4 @@ SELECT
   page_view,
   hitvisitors
 FROM
-  weekly_52_week_prior_summary_new;
+  weekly_52_week_prior_summary_new

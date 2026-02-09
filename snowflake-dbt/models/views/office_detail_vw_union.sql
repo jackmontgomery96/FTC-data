@@ -35,4 +35,4 @@ WHERE NOT (
         SELECT DISTINCT date
         FROM web_load_control_file
     )
-);
+)

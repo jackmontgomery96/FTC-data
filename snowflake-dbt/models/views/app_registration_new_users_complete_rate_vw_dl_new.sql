@@ -48,4 +48,4 @@ SELECT
     CASE WHEN c.visitor_id IS NOT NULL THEN 1 ELSE 0 END AS reg_complete_count
 FROM started_registration_users s
 FULL JOIN completed_registration_new_users c
-    ON s.dt = c.dt AND s.visitor_id = c.visitor_id;
+    ON s.dt = c.dt AND s.visitor_id = c.visitor_id

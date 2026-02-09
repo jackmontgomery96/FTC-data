@@ -110,4 +110,4 @@ FROM daily_article_blog_channel_summary_history h
 INNER JOIN metadata_info m ON m.sitecore_id = REPLACE(REPLACE(h.sitecore_id, '{', ''), '}', '')
 WHERE traffic_date < '2019-07-01' 
   AND source_name IN ('Dotcom Blog', 'App Blog', 'Dotcom Article', 'App Article')
-ORDER BY source ASC, traffic_date DESC, sitecore_id ASC, last_touch_marketing_channel_name ASC;
+ORDER BY source ASC, traffic_date DESC, sitecore_id ASC, last_touch_marketing_channel_name ASC

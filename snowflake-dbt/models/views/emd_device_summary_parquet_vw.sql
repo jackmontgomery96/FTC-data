@@ -237,4 +237,4 @@ SELECT
 FROM final_platform_results
 LEFT JOIN n_code_mapping 
     ON UPPER(SPLIT_PART(final_platform_results.newsletter_name, '_', 1)) = n_code_mapping.N_CODE
-WHERE n_code_mapping.business_function <> '';
+WHERE n_code_mapping.business_function <> ''

@@ -110,4 +110,4 @@ FROM (
   FROM db_industry_segmentation
 )
 GROUP BY year_y, month_m, segment_name
-ORDER BY segment_name ASC;
+ORDER BY segment_name ASC

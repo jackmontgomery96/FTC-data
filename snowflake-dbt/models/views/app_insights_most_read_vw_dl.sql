@@ -167,4 +167,4 @@ SELECT
 FROM app_data a
 LEFT JOIN operating_system b
     ON a.operating_system = b.operating_systems_id
-GROUP BY a.dt, a.sitecore_id, a.title, b.Operating_system_name;
+GROUP BY a.dt, a.sitecore_id, a.title, b.Operating_system_name

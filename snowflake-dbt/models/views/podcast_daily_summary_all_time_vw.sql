@@ -32,4 +32,4 @@ FROM all_time_sum ps
 LEFT JOIN podcast_metadata_vw pm
   ON LOWER(ps.episode_name) = LOWER(pm.episode_name)
 LEFT JOIN podcast_followers_vw pf
-  ON pm.podcast_name = pf.podcast_name;
+  ON pm.podcast_name = pf.podcast_name

@@ -18,4 +18,4 @@ FROM daily_data t1
 LEFT JOIN daily_data t2 
     ON t2.dt = ADD_MONTHS(t1.dt, -1)
 WHERE t1.dt >= DATEADD('month', -3, CURRENT_DATE)
-  AND t1.dt <= DATEADD('day', -4, CURRENT_DATE);
+  AND t1.dt <= DATEADD('day', -4, CURRENT_DATE)

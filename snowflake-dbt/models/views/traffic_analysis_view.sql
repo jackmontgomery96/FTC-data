@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH current_data AS (
     SELECT 
     dt, 
     sum(CASE WHEN (post_page_event = 0) THEN 1 ELSE 0 END) page_view_count
@@ -38,4 +38,4 @@ SELECT
     m.curr_month_avg
 FROM current_data c
 CROSS JOIN last_month_same_day l
-CROSS JOIN current_month_stats m;
+CROSS JOIN current_month_stats m

@@ -36,4 +36,4 @@ WHERE NOT (
     SELECT DISTINCT TO_DATE(date)
     FROM web_load_control_file
   )
-);
+)

@@ -16,4 +16,4 @@ SELECT
 FROM daily_data t1
 LEFT JOIN daily_data t2 
     ON t2.dt = ADD_MONTHS(t1.dt, -1)
-WHERE t1.dt >= DATEADD('day', -2, CURRENT_DATE);
+WHERE t1.dt >= DATEADD('day', -2, CURRENT_DATE)

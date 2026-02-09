@@ -197,4 +197,4 @@ LEFT JOIN
 -- The ORDER BY clause is moved to the final SELECT statement
 ORDER BY
     time_period_number DESC,
-    episode_name ASC;
+    episode_name ASC

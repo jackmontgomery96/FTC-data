@@ -81,4 +81,4 @@ GROUP BY a.dt,
     WHEN a.mobile_device_name LIKE 'iPhone%' THEN CONCAT('iPhone ', REGEXP_SUBSTR(REPLACE(a.mobile_device_name, ',', '.'), 'iPhone([0-9]+)', 1, 1, 'e', 1))
     ELSE REPLACE(a.mobile_device_name, ',', '.')
   END,
-  b.Operating_system_name;
+  b.Operating_system_name

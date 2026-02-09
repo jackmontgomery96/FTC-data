@@ -60,4 +60,4 @@ GROUP BY ma.title_text, ma.sitecore_id,
     WHEN (rs.job_title LIKE '%Chief Technology%' OR rs.job_title LIKE '%Chief Technical%' OR rs.job_title LIKE '%CTO%' OR lower(rs.job_title) = 'cto') THEN 'Chief Technology Officer'
     ELSE 'C-Level Executives (uncategorised)'
   END
-ORDER BY contacts DESC;
+ORDER BY contacts DESC

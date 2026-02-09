@@ -37,4 +37,4 @@ FROM monthly_ytd_forecast_2024_data
 UNION ALL
 SELECT *
 FROM monthly_ytd_forecast_2025_data
-ORDER BY date ASC;
+ORDER BY date ASC

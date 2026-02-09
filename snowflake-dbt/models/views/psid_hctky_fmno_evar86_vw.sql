@@ -157,4 +157,4 @@ SELECT DISTINCT
   f2.final_identifier,
   f2.identifier_source
 FROM consider_max2_finalidenitifier fid
-INNER JOIN final_output_2 f2 ON f2.visitor_id = fid.visitor_id;
+INNER JOIN final_output_2 f2 ON f2.visitor_id = fid.visitor_id

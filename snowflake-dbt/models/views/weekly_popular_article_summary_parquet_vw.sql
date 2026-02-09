@@ -112,4 +112,4 @@ LEFT JOIN c
  AND c.week_start_date = v.week_start_date
 LEFT JOIN d
   ON d.sitecore_id = v.sitecore_id
- AND d.week_start_date = v.week_start_date;
+ AND d.week_start_date = v.week_start_date

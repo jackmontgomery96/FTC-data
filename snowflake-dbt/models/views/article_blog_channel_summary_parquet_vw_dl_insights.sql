@@ -152,4 +152,4 @@ SELECT
   SUM(article_page_view) AS page_view
 FROM
   app_channel_visitor_detail
-GROUP BY source_name, sitecore_id, last_touch_marketing_channel_name;
+GROUP BY source_name, sitecore_id, last_touch_marketing_channel_name

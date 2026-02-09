@@ -84,4 +84,4 @@ SELECT
   publication_date,
   must_win_client_themes,
   non_partner_authors
-FROM metadata_info;
+FROM metadata_info

@@ -58,4 +58,4 @@ WHERE rs.job_level LIKE '%C-Suite%'
   AND rs.organization_name <> 'organization unknown'
   AND rs.com_tagged = 'COM Tagged'
 GROUP BY rs.highest_interaction_l6m, ma.title_text, rl.R_Level_Description, ma.sitecore_id
-ORDER BY contacts DESC;
+ORDER BY contacts DESC

@@ -144,4 +144,4 @@ SELECT
   ai.abbreviate_standard_practice_name,
   wau.page_view_count
 FROM web_app_union wau
-INNER JOIN metadata_info ai ON wau.sitecore_id = ai.sitecore_id;
+INNER JOIN metadata_info ai ON wau.sitecore_id = ai.sitecore_id

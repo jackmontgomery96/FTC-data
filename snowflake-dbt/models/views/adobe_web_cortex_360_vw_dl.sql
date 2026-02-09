@@ -97,4 +97,4 @@ and
        AND (
     LOWER(TRIM(campaign_id_evar_text)) <> 'app'
     OR LOWER(TRIM(campaign_id_evar_text)) IS NULL
-);
+)

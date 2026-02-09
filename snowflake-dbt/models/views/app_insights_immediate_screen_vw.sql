@@ -41,4 +41,4 @@ FROM next_screen
 WHERE next_screen IS NOT NULL
   AND next_screen <> ''
   AND next_screen <> 'home0'
-QUALIFY ROW_NUMBER() OVER (PARTITION BY visitor_id ORDER BY report_suite_time ASC) = 1;
+QUALIFY ROW_NUMBER() OVER (PARTITION BY visitor_id ORDER BY report_suite_time ASC) = 1

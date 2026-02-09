@@ -46,4 +46,4 @@ WHERE LOWER(content_type) IN ('article', 'article - about us')
 )) AND TO_DATE(traffic_date) >= DATEADD(month, -2, DATE_TRUNC('month', CURRENT_DATE())) AND TO_DATE(traffic_date) < DATEADD(month, 0, DATE_TRUNC('month', CURRENT_DATE())))
    ) a
    GROUP BY 'app', a.year_y, a.month_m, a.sitecore_prop_id
-) ap;
+) ap

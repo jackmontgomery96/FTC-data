@@ -81,4 +81,4 @@ WITH
    GROUP BY web.sitecore_id, web.title_text, job_title_name
 ) 
 SELECT *
-FROM user_sub;
+FROM user_sub

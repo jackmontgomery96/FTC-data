@@ -34,4 +34,4 @@ SELECT
     evar139,
     dt
 FROM WEB_HIT_DATA
-WHERE dt >= '2024-01-01';
+WHERE dt >= '2024-01-01'

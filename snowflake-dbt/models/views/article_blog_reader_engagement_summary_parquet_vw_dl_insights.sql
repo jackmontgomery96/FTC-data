@@ -87,4 +87,4 @@ LEFT JOIN (
    SELECT *
    FROM lifetime_data
    WHERE source_name = 'App'
-) a ON m.sitecore_id = a.sitecore_id;
+) a ON m.sitecore_id = a.sitecore_id

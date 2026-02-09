@@ -93,4 +93,4 @@ SELECT
     percentage_of_list
 FROM ranked
 WHERE rn <= 5000
-ORDER BY year ASC, month_number ASC, subscription ASC, company_name ASC;
+ORDER BY year ASC, month_number ASC, subscription ASC, company_name ASC

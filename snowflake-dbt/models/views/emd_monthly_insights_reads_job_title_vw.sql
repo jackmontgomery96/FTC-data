@@ -128,4 +128,4 @@ GROUP BY
   EXTRACT(YEAR FROM CAST(g.dt AS DATE)),
   EXTRACT(MONTH FROM CAST(g.dt AS DATE)),
   us.job_title_name,
-  g.newsletter_name;
+  g.newsletter_name

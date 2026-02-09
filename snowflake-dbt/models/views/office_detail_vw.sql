@@ -17,4 +17,4 @@ SELECT
 FROM
   office_summary
 WHERE (office <> '' AND office IS NOT NULL) AND LOWER(site_section_2_name) <> 'alumni'
-GROUP BY dt, Office, country, Page_Type_name, Traffic_Type_Office, last_touch_marketing_channel_name;
+GROUP BY dt, Office, country, Page_Type_name, Traffic_Type_Office, last_touch_marketing_channel_name

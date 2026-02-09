@@ -59,4 +59,4 @@ SELECT
   (CASE WHEN o.visitor_id IS NOT NULL THEN 1 ELSE 0 END) AS Onboarded_users
 FROM
   Started_registeration_users s
-FULL OUTER JOIN Onboarded_users o ON (s.dt = o.dt AND s.visitor_id = o.visitor_id);
+FULL OUTER JOIN Onboarded_users o ON (s.dt = o.dt AND s.visitor_id = o.visitor_id)

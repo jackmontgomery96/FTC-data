@@ -76,4 +76,4 @@ FROM (
             'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.58 Mobile Safari/537.36 (compatible; Google-CloudVertexBot; +https://cloud.google.com/enterprise-search)'
         )
 )
-GROUP BY year_y, month_m, sitecore_id, title_text, publish_date;
+GROUP BY year_y, month_m, sitecore_id, title_text, publish_date

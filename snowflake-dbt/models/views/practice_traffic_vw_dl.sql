@@ -144,4 +144,4 @@ FROM (
 WHERE ap.practice_name <> ''
   AND ap.practice_name IS NOT NULL
   AND currency_type_code = 'USD'
-GROUP BY dt, ap.practice_name;
+GROUP BY dt, ap.practice_name

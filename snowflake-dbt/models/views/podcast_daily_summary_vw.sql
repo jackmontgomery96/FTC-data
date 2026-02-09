@@ -128,4 +128,4 @@ SELECT DISTINCT
   spotify_plays,
   spotify_completion
 FROM agg_podcast_data p
-WHERE p.episode_name IN (SELECT clip_title FROM omny_data);
+WHERE p.episode_name IN (SELECT clip_title FROM omny_data)

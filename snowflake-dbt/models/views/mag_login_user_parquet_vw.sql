@@ -30,4 +30,4 @@ SELECT
 FROM
   web_log_in_user w
 INNER JOIN app_log_in_user a ON ((w.year_y = a.year_y) AND (w.month_m = a.month_m))
-ORDER BY w.year_y ASC, w.month_m DESC;
+ORDER BY w.year_y ASC, w.month_m DESC

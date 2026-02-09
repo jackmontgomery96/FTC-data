@@ -38,4 +38,4 @@ SELECT DISTINCT
 FROM web_hit_data j
 INNER JOIN distinct_visitor fv ON j.visitor_id = fv.visitor_id
 )
-select distinct visitor_id, user_identifier from final_data where USER_IDENTIFIER != '' and USER_IDENTIFIER is not null and USER_IDENTIFIER != '0';
+select distinct visitor_id, user_identifier from final_data where USER_IDENTIFIER != '' and USER_IDENTIFIER is not null and USER_IDENTIFIER != '0'

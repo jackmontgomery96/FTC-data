@@ -76,4 +76,4 @@ FROM
      AND TO_DATE(traffic_date) < DATEADD(month, 0, DATE_TRUNC('month', CURRENT_DATE))
 ) a
 WHERE a.rn = 1
-GROUP BY year_y, month_m;
+GROUP BY year_y, month_m

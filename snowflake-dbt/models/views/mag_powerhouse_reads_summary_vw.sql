@@ -64,4 +64,4 @@ FROM
   (powerhouse_data p
 LEFT JOIN web_data w ON w.powerhouse = p.powerhouse)
 LEFT JOIN app_data c ON w.sitecore_id = c.sitecore_id AND w.powerhouse = c.powerhouse AND w.year_y = c.year_y AND w.month_m = c.month_m
-GROUP BY w.year_y, w.month_m, p.powerhouse;
+GROUP BY w.year_y, w.month_m, p.powerhouse

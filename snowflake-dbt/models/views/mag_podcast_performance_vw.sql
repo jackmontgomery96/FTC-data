@@ -13,4 +13,4 @@ INNER JOIN rdl_date_table d ON (CAST(w.dt AS DATE) = d.full_date))
 INNER JOIN article_info m ON (m.sitecore_id = w.sitecore_evar_id)
 WHERE (dt >= '2023-10-01' AND exclude_hit = 0 AND NOT (hit_source IN (5, 7, 8, 9)) AND post_evar141 <> '' AND LOWER(user_server) IN ('www.mckinsey.com', 'www.mckinsey.com.br', 'www.mckinsey.de', 'covid-tracker.mckinsey.com', 'www.mckinsey.org') AND site_section_5_evar_name <> 'dGhlLXNlbW')
 GROUP BY YEAR(TO_DATE(dt)), MONTH(TO_DATE(dt)), sitecore_evar_id, post_evar141, best_guess_publication_date
-ORDER BY year_month ASC, audio_play DESC;
+ORDER BY year_month ASC, audio_play DESC

@@ -99,4 +99,4 @@ LEFT JOIN (
    FROM
      app_hit_data_lifetime_summary
    WHERE (etl_load_date = CURRENT_DATE())
-)  a ON (m.sitecore_id = a.sitecore_evar_id);
+)  a ON (m.sitecore_id = a.sitecore_evar_id)

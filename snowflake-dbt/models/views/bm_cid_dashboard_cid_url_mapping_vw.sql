@@ -110,4 +110,4 @@ SELECT
   whd.report_suite_time AS whd_report_suite_time
 FROM cid_mapped cm
 LEFT JOIN web_hit_data_filtered whd ON cm.sitecore_id = whd.sitecore_evar_id 
-                                    AND cm.report_suite_time = whd.report_suite_time;
+                                    AND cm.report_suite_time = whd.report_suite_time

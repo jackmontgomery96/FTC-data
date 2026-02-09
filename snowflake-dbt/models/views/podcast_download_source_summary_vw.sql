@@ -154,4 +154,4 @@ LEFT JOIN
     PODCAST_METADATA_VW AS pm ON LOWER(p.episode_name) = LOWER(pm.episode_name)
 ORDER BY
     time_period_number DESC,
-    episode_name ASC;
+    episode_name ASC

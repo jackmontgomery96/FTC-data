@@ -209,4 +209,4 @@ FROM
 WHERE section <> ''
 GROUP BY dt, section, previous_page_evar_text, newsletter_name
 
-ORDER BY dt DESC;
+ORDER BY dt DESC

@@ -134,4 +134,4 @@ SELECT DISTINCT
     SUM(page_view) AS insight_cl_reads
 FROM final_data_cte
 WHERE rn = 1
-GROUP BY dt, newsletter_name;
+GROUP BY dt, newsletter_name

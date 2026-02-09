@@ -31,4 +31,4 @@ DATE)
     AUDITEE_IDENTIFIER,
     CLIENT_IDENTIFIER,
     EVENT_TEXT
-FROM user_subscriptions_360_vw;
+FROM user_subscriptions_360_vw

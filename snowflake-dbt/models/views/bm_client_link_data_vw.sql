@@ -102,4 +102,4 @@ DISTINCT
   BusinessGroup,
   CL_identifier
 FROM final_data_cte
-WHERE rn = 1;
+WHERE rn = 1

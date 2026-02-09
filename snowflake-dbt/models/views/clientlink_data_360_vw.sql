@@ -88,4 +88,4 @@
 )
 SELECT
     od.*
-FROM organization_data od;
+FROM organization_data od

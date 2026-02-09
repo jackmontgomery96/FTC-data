@@ -68,4 +68,4 @@ SELECT
     SUM(download_the_full_issue_event_indicator) AS download_the_full_issue_count
 FROM web_hit
 GROUP BY traffic_date, sitecore_id, page_name, LOWER(url)
-HAVING SUM(CASE WHEN post_page_event = 0 THEN 1 ELSE 0 END) > 0;
+HAVING SUM(CASE WHEN post_page_event = 0 THEN 1 ELSE 0 END) > 0

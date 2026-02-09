@@ -250,4 +250,4 @@ SELECT
     cl_global_reads
 FROM final_list_perf_data t_data
 LEFT JOIN n_code_mapping mapp 
-    ON UPPER(SPLIT_PART(newsletter_name, '_', 1)) = mapp.N_CODE;
+    ON UPPER(SPLIT_PART(newsletter_name, '_', 1)) = mapp.N_CODE

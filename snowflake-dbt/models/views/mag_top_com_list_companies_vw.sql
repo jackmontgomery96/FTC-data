@@ -176,4 +176,4 @@ WHERE
 GROUP BY organization_name
 ORDER BY
   count(DISTINCT parent_contact_identifier) DESC,
-  count(*) DESC;
+  count(*) DESC

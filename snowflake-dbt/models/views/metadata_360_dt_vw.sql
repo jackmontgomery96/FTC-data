@@ -75,4 +75,4 @@
     )
 
 SELECT *
-FROM combination_metadata;
+FROM combination_metadata

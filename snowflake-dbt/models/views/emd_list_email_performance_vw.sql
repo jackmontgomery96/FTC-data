@@ -222,4 +222,4 @@ SELECT DISTINCT
 FROM final_email_data f_data
 RIGHT JOIN emd_list_performance_deployment_traffic_data_vw traffic 
     ON f_data.email_list = traffic.email_list 
-    AND f_data.email_send_Date = traffic.dt;
+    AND f_data.email_send_Date = traffic.dt

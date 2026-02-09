@@ -68,4 +68,4 @@ SELECT
 FROM email_dashboard_email_reads_section_parquet_vw
 WHERE previous_page_evar_text IN (SELECT page_evar_name FROM valid_pages)
   AND previous_page_evar_text <> ''
-GROUP BY dt, section, newsletter_name;
+GROUP BY dt, section, newsletter_name

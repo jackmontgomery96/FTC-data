@@ -147,4 +147,4 @@ LEFT JOIN ncodes_mapping nc
     ON yms.subscription = nc.ncodes
 WHERE TRIM(COALESCE(nc.business_function, '')) <> ''
 GROUP BY nc.business_function, yms.year, yms.month_number, yms.subscription
-ORDER BY yms.year ASC, yms.month_number ASC, nc.business_function ASC, yms.subscription ASC;
+ORDER BY yms.year ASC, yms.month_number ASC, nc.business_function ASC, yms.subscription ASC

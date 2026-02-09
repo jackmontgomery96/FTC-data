@@ -71,4 +71,4 @@ SELECT
   SUM(visitor_count) AS unique_visitor_count,
   SUM(article_page_view) AS page_view_count
 FROM app_device_visitor_detail
-GROUP BY source_name, sitecore_id, device_type;
+GROUP BY source_name, sitecore_id, device_type

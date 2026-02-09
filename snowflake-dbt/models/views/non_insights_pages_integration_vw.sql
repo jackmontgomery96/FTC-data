@@ -278,4 +278,4 @@ INNER JOIN bounce_rate_calculation BRC ON PPV.sitecore_id = BRC.sitecore_id
 INNER JOIN time_spent_per_session_calc TSPS ON PPV.sitecore_id = TSPS.sitecore_id
 INNER JOIN next_page_sitecore_mapped NPC ON PPV.sitecore_id = NPC.sitecore_id
 INNER JOIN click_calc CC ON PPV.sitecore_id = CC.sitecore_id
-INNER JOIN sum_scroll_indicator SCROLL ON PPV.sitecore_id = SCROLL.sitecore_id;
+INNER JOIN sum_scroll_indicator SCROLL ON PPV.sitecore_id = SCROLL.sitecore_id

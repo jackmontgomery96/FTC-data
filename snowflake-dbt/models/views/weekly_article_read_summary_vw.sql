@@ -36,4 +36,4 @@ WHERE
         )
         OR w.post_evar88 IS NULL
     ) AND NOT (ai.url_text LIKE '%in-the-news%') AND LOWER(ai.content_type) = 'article'
-GROUP BY d.week_begin_date;
+GROUP BY d.week_begin_date

@@ -194,4 +194,4 @@ Select * ,
  Case when rev_cat = 'more 1 bn' then visitor_id end as More_than_1Bn_Visitors,
  Case when rev_cat = 'more 1 bn' then email_address_text end as More_than_1Bn_Email,
  Case when rev_cat = 'more 1 bn' then organization_name end as More_than_1Bn_Org
-from With_Com;
+from With_Com

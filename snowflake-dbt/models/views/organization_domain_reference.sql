@@ -50,4 +50,4 @@ FROM
 LEFT JOIN
   domain_reference_data AS target
   ON source.account_identifier = target.account_identifier
-  AND source.trimmed_domain_name = target.domain_name;
+  AND source.trimmed_domain_name = target.domain_name

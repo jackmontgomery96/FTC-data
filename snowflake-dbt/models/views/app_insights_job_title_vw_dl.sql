@@ -92,4 +92,4 @@ SELECT
   SUM(a.Page_views) AS Page_views
 FROM app_data a
 LEFT JOIN operating_system b ON a.operating_system = b.operating_systems_id
-GROUP BY a.dt, a.job_title_name, a.user_id, b.Operating_system_name;
+GROUP BY a.dt, a.job_title_name, a.user_id, b.Operating_system_name

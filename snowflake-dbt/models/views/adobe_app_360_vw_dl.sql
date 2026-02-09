@@ -34,4 +34,4 @@ source,
     dt
     
 FROM APP_HIT_DATA
-WHERE dt >= '2024-01-01';
+WHERE dt >= '2024-01-01'

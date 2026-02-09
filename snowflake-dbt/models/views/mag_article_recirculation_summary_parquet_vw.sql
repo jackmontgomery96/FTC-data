@@ -32,4 +32,4 @@ WHERE (
   AND TO_DATE(traffic_date) >= DATEADD('month', -2, DATE_TRUNC('month', CURRENT_DATE()))
   AND TO_DATE(traffic_date) < DATEADD('month', 0, DATE_TRUNC('month', CURRENT_DATE()))
 )
-GROUP BY YEAR(TO_DATE(traffic_date)), MONTH(TO_DATE(traffic_date)), sitecore_id, page_evar_name;
+GROUP BY YEAR(TO_DATE(traffic_date)), MONTH(TO_DATE(traffic_date)), sitecore_id, page_evar_name

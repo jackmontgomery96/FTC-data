@@ -125,4 +125,4 @@ SELECT
   ((CAST(click_rate AS DECIMAL(15, 7)) / NULLIF(CAST(open_rate AS DECIMAL(15, 7)), 0)) * 100) AS click_to_open_rate,
   ((CAST(optout_count AS DECIMAL(15, 7)) / NULLIF(CAST(deliver_count AS DECIMAL(15, 7)), 0)) * 100) AS optout_rate
 FROM
-  final_scorecard ws;
+  final_scorecard ws

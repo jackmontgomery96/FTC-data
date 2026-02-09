@@ -33,4 +33,4 @@ FROM
      (user_subscription us
    LEFT JOIN user_event_audit uea ON (us.user_identifier = uea.auditee_identifier))
 ) 
-WHERE (r = 1);
+WHERE (r = 1)

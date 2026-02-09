@@ -80,4 +80,4 @@ FROM
 WHERE source_name <> ''
   AND country_name <> ''
 GROUP BY source_name, sitecore_id, country_name
-ORDER BY source_name ASC, sitecore_id ASC, country_name ASC;
+ORDER BY source_name ASC, sitecore_id ASC, country_name ASC

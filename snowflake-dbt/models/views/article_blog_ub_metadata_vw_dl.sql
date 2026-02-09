@@ -47,4 +47,4 @@ UNION ALL SELECT
   best_guess_publication_date AS publication_date
 FROM
   sitecore_ub_info
-WHERE ((title <> '') AND (content_type_name IN ('Article', 'Article - About Us', 'Featured insights', 'MQ page', 'Impact Story', 'Impact Stories', 'Report', 'Case Study', 'Case Studies')));
+WHERE ((title <> '') AND (content_type_name IN ('Article', 'Article - About Us', 'Featured insights', 'MQ page', 'Impact Story', 'Impact Stories', 'Report', 'Case Study', 'Case Studies')))

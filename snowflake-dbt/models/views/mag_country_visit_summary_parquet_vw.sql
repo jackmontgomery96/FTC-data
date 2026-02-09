@@ -47,4 +47,4 @@ SELECT * FROM (
     )
     GROUP BY 'app', EXTRACT(YEAR FROM TRY_TO_DATE(traffic_date)), EXTRACT(MONTH FROM TRY_TO_DATE(traffic_date)), country_name
 )
-ORDER BY source DESC, year_y DESC, month_m DESC, unique_visitor_count DESC;
+ORDER BY source DESC, year_y DESC, month_m DESC, unique_visitor_count DESC

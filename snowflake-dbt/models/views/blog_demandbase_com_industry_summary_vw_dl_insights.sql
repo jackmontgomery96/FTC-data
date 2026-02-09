@@ -102,4 +102,4 @@ FROM (
           OR post_evar88 IS NULL)
 ) X
 GROUP BY source_name, sitecore_evar_id, blog_name, BusinessGroup
-ORDER BY BusinessGroup DESC, PV DESC;
+ORDER BY BusinessGroup DESC, PV DESC

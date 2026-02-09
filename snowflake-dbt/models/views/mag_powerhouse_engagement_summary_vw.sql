@@ -118,4 +118,4 @@ LEFT JOIN (
       AND load_date = CAST(DATEADD(month, 0, DATE_TRUNC('month', CURRENT_DATE)) AS VARCHAR)
   ) v ON a.visitor_id = v.visitor_id AND a.sitecore_id = v.sitecore_id
   GROUP BY a.year_y, a.month_m, powerhouse
-) a ON a.powerhouse = p.powerhouse;
+) a ON a.powerhouse = p.powerhouse

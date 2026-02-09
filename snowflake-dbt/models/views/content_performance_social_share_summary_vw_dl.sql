@@ -148,4 +148,4 @@ SELECT
   app_save_article_count,
   total_download_count
 FROM union_of_all uoa
-INNER JOIN metadata_info ai ON uoa.sitecore_id = ai.sitecore_id;
+INNER JOIN metadata_info ai ON uoa.sitecore_id = ai.sitecore_id

@@ -108,4 +108,4 @@ FROM web_device_visitor_detail
 GROUP BY source_name, sitecore_id, device_type
 UNION ALL
 SELECT * FROM app_article_blog_device_summary_parquet_vw
-ORDER BY source_name ASC, sitecore_id ASC, device_type ASC;
+ORDER BY source_name ASC, sitecore_id ASC, device_type ASC

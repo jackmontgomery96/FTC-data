@@ -82,4 +82,4 @@ SELECT
   LC.url
 FROM pages_per_visit_KPI PPV
 INNER JOIN article_practice_KPI APS ON PPV.sitecore_id = APS.sitecore_id
-INNER JOIN link_clicks LC ON PPV.sitecore_id = LC.sitecore_id;
+INNER JOIN link_clicks LC ON PPV.sitecore_id = LC.sitecore_id

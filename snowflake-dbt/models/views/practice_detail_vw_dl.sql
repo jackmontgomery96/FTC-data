@@ -117,4 +117,4 @@ FROM (
 WHERE ap.practice_name <> ''
   AND ap.practice_name IS NOT NULL
   AND ap.currency_type_code = 'USD'
-GROUP BY dt, ap.practice_name, Page_Type_name, "Traffic Type Practice", country, last_touch_marketing_channel_name;
+GROUP BY dt, ap.practice_name, Page_Type_name, "Traffic Type Practice", country, last_touch_marketing_channel_name

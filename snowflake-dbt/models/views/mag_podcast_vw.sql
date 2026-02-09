@@ -15,4 +15,4 @@ LEFT JOIN podcast_metadata_vw pm ON pd.episode_name = pm.episode_name
 WHERE (TO_DATE(traffic_date) >= DATEADD(month, -2, DATE_TRUNC('month', CURRENT_DATE())) 
   AND TO_DATE(traffic_date) < DATEADD(month, 0, DATE_TRUNC('month', CURRENT_DATE())) 
   AND omny_downloads IS NOT NULL)
-GROUP BY pd.episode_name, YEAR(TO_DATE(traffic_date)), MONTH(TO_DATE(traffic_date)), pm.releasedate;
+GROUP BY pd.episode_name, YEAR(TO_DATE(traffic_date)), MONTH(TO_DATE(traffic_date)), pm.releasedate

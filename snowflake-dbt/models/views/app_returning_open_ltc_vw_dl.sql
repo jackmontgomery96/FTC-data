@@ -34,4 +34,4 @@ WHERE exclude_hit = 0
   AND visitor_id IN (
       SELECT DISTINCT visitor_id
       FROM distinct_visitors
-  );
+  )

@@ -31,4 +31,4 @@ WHERE office <> ''
     AND office IS NOT NULL 
     AND currency_type_code = 'USD' 
     AND LOWER(site_section_2_name) <> 'alumni'
-GROUP BY dt, Office;
+GROUP BY dt, Office

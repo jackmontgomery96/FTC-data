@@ -75,4 +75,4 @@ SELECT
     COUNT(*) AS page_views_after_home
 FROM after_home_screens
 GROUP BY event_date, operating_system, screen_after_home, visitor_type
-ORDER BY event_date, operating_system, page_views_after_home DESC;
+ORDER BY event_date, operating_system, page_views_after_home DESC

@@ -135,4 +135,4 @@ FROM (
         AND site_section_5_evar_name <> 'dGhlLXNlbW'
 ) X 
 GROUP BY year_y, month_m, organization_name 
-ORDER BY pv DESC;
+ORDER BY pv DESC

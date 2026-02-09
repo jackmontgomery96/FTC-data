@@ -29,4 +29,4 @@ SELECT
   screen_name_evar_text AS screen_name
 FROM
   visitor_data a
-LEFT JOIN operating_system b ON (a.operating_system = b.operating_systems_id);
+LEFT JOIN operating_system b ON (a.operating_system = b.operating_systems_id)

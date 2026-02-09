@@ -202,4 +202,4 @@ LEFT JOIN (
   )
   WHERE RK1 = 1
 ) d
-  ON a.dt = d.dt AND a.practice_name = d.practice_name AND a.url = d.url;
+  ON a.dt = d.dt AND a.practice_name = d.practice_name AND a.url = d.url

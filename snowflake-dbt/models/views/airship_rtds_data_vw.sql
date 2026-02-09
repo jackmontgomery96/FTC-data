@@ -126,4 +126,4 @@ FROM (
   SELECT *, FALSE AS is_indirect_open_match FROM other_rows
   UNION ALL
   SELECT * FROM indirect_open_send_matches
-) final_result;
+) final_result

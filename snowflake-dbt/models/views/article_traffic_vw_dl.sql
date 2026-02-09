@@ -128,4 +128,4 @@ LEFT JOIN (
      AND hit_source NOT IN (5, 7, 8, 9)
      AND SUBSTR(report_suite_time, 1, 10) IN (SELECT DISTINCT date FROM web_load_control_file)
    GROUP BY SUBSTR(report_suite_time, 1, 10), REPLACE(REPLACE(sitecore_evar_id, '{'), '}')
-) e ON a.dt = e.dt AND a.sitecore_id = e.sitecore_evar_id;
+) e ON a.dt = e.dt AND a.sitecore_id = e.sitecore_evar_id

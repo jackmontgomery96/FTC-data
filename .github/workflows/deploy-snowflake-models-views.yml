@@ -1,0 +1,64 @@
+name: Deploy Snowflake Models
+
+on:
+  push:
+    branches:
+      - main   # triggers this workflow
+    paths:
+      - snowflake-dbt/models/views/**
+      - snowflake-dbt/dbt_project.yml
+      - snowflake-dbt/profiles.yml
+
+jobs:
+  deploy-uat:
+    name: Deploy to UAT
+    runs-on: ubuntu-latest
+    environment: uat
+    
+    env:
+      ENV: uat
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+      SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
+      SNOWFLAKE_DATABASE: ${{ secrets.SNOWFLAKE_DATABASE }}
+      SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
+      SNOWFLAKE_SCHEMA: ${{ secrets.SNOWFLAKE_SCHEMA }}
+      SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+      SNOWFLAKE_PRIVATE_KEY_PATH: private_key.p8
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt Snowflake
+        run: |
+          python -m pip install --upgrade pip
+          pip install dbt-snowflake python-dotenv
+
+      - name: Create private key file
+        run: |
+          cd snowflake-dbt
+          echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > private_key.p8
+          chmod 600 private_key.p8
+      
+      - name: Validate View Models
+        run: |
+          cd snowflake-dbt
+          echo "=========="
+          echo "Validating all View models..."
+          echo "=========="
+          dbt compile --select path:models/views --profiles-dir . --target $ENV
+
+      - name: Validate compiled view SQL
+        run: |
+          python scripts/pre_validate_compiled_view.py
+
+      - name: Deploy dbt on UAT
+        run: |
+          cd snowflake-dbt
+          dbt run --profiles-dir . --target $ENV

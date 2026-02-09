@@ -6,4 +6,4 @@ total_visitors,
 FROM app_overall_metrics_vw_dl o
 LEFT JOIN app_first_visitor_vw_dl f
     ON o.visitor_id = f.visitor_id
-GROUP BY o.dt;
+GROUP BY o.dt

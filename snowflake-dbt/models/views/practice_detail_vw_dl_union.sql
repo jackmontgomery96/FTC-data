@@ -35,4 +35,4 @@ FROM productinsights_practice_detail
 WHERE NOT (date IN (
   SELECT DISTINCT date
   FROM web_load_control_file
-));
+))

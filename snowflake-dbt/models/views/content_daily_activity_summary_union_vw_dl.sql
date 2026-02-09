@@ -60,4 +60,4 @@ FROM (
       INNER JOIN metadata_info m ON h.sitecore_id = m.sitecore_id
    ) h ON h.sitecore_id = w.sitecore_id
 ) a
-LEFT JOIN content_activity_summary_union_vw_dl b ON a.sitecore_id = b.sitecore_id;
+LEFT JOIN content_activity_summary_union_vw_dl b ON a.sitecore_id = b.sitecore_id

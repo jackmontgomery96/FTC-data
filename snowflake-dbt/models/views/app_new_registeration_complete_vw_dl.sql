@@ -40,4 +40,4 @@ SELECT
     WHEN b.Operating_system_name IS NULL OR b.Operating_system_name = '' THEN 'Others'
   END AS Operating_system_name
 FROM Started_registeration_users a
-LEFT JOIN operating_system b ON a.operating_system = b.operating_systems_id;
+LEFT JOIN operating_system b ON a.operating_system = b.operating_systems_id

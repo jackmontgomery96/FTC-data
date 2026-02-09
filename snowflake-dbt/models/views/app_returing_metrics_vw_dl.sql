@@ -43,4 +43,4 @@ SELECT
 FROM overall_data o
 LEFT JOIN app_first_opens f ON o.visitor_id = f.visitor_id
 LEFT JOIN operating_system os ON o.operating_system = os.operating_systems_id
-WHERE f.visitor_id IS NULL;
+WHERE f.visitor_id IS NULL

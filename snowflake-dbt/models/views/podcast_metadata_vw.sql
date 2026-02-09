@@ -70,4 +70,4 @@ SELECT DISTINCT
 FROM
   metadata_final
 WHERE
-  rn1 = 1;
+  rn1 = 1

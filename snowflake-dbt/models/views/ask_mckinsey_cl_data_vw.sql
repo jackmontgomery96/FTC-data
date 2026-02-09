@@ -84,4 +84,4 @@ UNION ALL
 SELECT 
     'CL_COM_CXO_LEVEL_USER' AS KPI_TYPE,
     COUNT(distinct clientlink_email_id) AS CL_COM_CXO_OVERLAP_COUNT
-FROM cxo_data;
+FROM cxo_data

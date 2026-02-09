@@ -77,4 +77,4 @@ FROM
     ) B
       ON (A.year_month = B.year_month AND A.sitecore_id = B.sitecore_id)
   )
-GROUP BY 1;
+GROUP BY 1

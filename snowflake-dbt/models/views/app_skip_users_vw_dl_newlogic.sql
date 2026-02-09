@@ -42,4 +42,4 @@ SELECT
   (CASE WHEN (s.visitor_id IS NOT NULL) THEN 1 ELSE 0 END) AS Skip_users,
   (CASE WHEN (o.visitor_id IS NOT NULL) THEN 1 ELSE 0 END) AS Onboarded_users
 FROM Skip_users s
-FULL JOIN Onboarded_users o ON ((s.dt = o.dt) AND (s.visitor_id = o.visitor_id));
+FULL JOIN Onboarded_users o ON ((s.dt = o.dt) AND (s.visitor_id = o.visitor_id))

@@ -73,4 +73,4 @@ SELECT
   SUM(a.Insight_reads) AS Insight_reads
 FROM app_data a
 LEFT JOIN operating_system b ON a.operating_system = b.operating_systems_id
-GROUP BY a.dt, a.device_type, b.Operating_system_name;
+GROUP BY a.dt, a.device_type, b.Operating_system_name

@@ -78,4 +78,4 @@ LEFT JOIN total_email_circulation_reads_data recirculate
     AND email_reads.section_group = recirculate.section_group 
     AND email_reads.newsletter_name = recirculate.newsletter_name
 LEFT JOIN n_code_mapping 
-    ON UPPER(SPLIT_PART(web_reads.newsletter_name, '_', 1)) = n_code_mapping.N_CODE;
+    ON UPPER(SPLIT_PART(web_reads.newsletter_name, '_', 1)) = n_code_mapping.N_CODE

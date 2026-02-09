@@ -37,4 +37,4 @@ DATE) AS date_d,
         AND A.dt >= '2025-01-01'
         AND A.campaign_description IS NOT NULL
         AND NOT (A.campaign_description IN ('', ' ', 'cid=pls', 'b'))
-);
+)

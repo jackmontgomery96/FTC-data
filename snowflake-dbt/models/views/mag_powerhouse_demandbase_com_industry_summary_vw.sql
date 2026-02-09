@@ -109,4 +109,4 @@ LEFT JOIN (
       AND site_section_5_evar_name <> 'dGhlLXNlbW'
 ) X ON p.powerhouse = X.powerhouse
 GROUP BY year_y, month_m, p.powerhouse, BusinessGroup
-ORDER BY BusinessGroup DESC, PV DESC;
+ORDER BY BusinessGroup DESC, PV DESC

@@ -59,4 +59,4 @@ FROM (
      AND TRY_CAST(traffic_date AS DATE) < DATEADD('month', 0, DATE_TRUNC('month', CURRENT_DATE()))
 ) a
 WHERE a.rn = 1
-GROUP BY 'app', a.year_y, a.month_m, a.sitecore_evar_id, best_guess_publication_date;
+GROUP BY 'app', a.year_y, a.month_m, a.sitecore_evar_id, best_guess_publication_date

@@ -2,4 +2,4 @@
 
 SELECT *
 FROM
-  monthly_mgi_abandon_visit_summary;
+  monthly_mgi_abandon_visit_summary

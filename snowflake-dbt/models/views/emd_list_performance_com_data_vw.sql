@@ -155,4 +155,4 @@ SELECT
     readers AS com_readers,
     PV AS com_reads
 FROM COM_Traffic_CTE
-WHERE BusinessGroup = 'COM';
+WHERE BusinessGroup = 'COM'

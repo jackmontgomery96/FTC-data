@@ -48,4 +48,4 @@ SELECT
   SUM(podcast_start_indicator) AS podcast_start_count,
   SUM(podcast_complete_indicator) AS podcast_complete_count
 FROM podcast_hit_data
-GROUP BY source_name, sitecore_id, event_label_text;
+GROUP BY source_name, sitecore_id, event_label_text

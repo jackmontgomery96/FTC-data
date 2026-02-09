@@ -64,4 +64,4 @@ LEFT JOIN (
    FROM
      article_blog_engagement_summary_history
    WHERE (source_name IN ('Dotcom Article', 'Dotcom Blog'))
-)  b ON (a.sitecore_id = b.sitecore_id));
+)  b ON (a.sitecore_id = b.sitecore_id))

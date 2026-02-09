@@ -31,4 +31,4 @@ WHERE exclude_hit = 0
   AND hit_source NOT IN (5, 7, 8, 9)
   AND LEFT(report_suite_time, 10) >= '2020-01-01'
   AND LEFT(report_suite_time, 10) <= '2024-12-31'
-  AND visitor_id IN (SELECT visitor_id FROM distinct_visitors);
+  AND visitor_id IN (SELECT visitor_id FROM distinct_visitors)

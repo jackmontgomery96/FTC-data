@@ -8,4 +8,4 @@ WHERE exclude_hit = 0
   AND hit_source NOT IN (5, 7, 8, 9)
   AND SUBSTR(report_suite_time, 1, 10) >= '2020-01-01'
   AND SUBSTR(report_suite_time, 1, 10) <= '2024-12-31'
-GROUP BY SUBSTR(report_suite_time, 1, 10);
+GROUP BY SUBSTR(report_suite_time, 1, 10)

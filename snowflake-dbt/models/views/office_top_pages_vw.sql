@@ -96,4 +96,4 @@ LEFT JOIN (
     )
     WHERE RK1 = 1
 ) d ON (a.dt = d.dt AND a.office = d.office AND a.url = d.url)
-WHERE a.page_views > 0;
+WHERE a.page_views > 0

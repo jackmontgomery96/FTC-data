@@ -45,4 +45,4 @@ SELECT
     SUM(web_page_views) + SUM(app_page_views) AS Pageviews,
     (SUM(web_page_views) + SUM(app_page_views)) / COUNT(DISTINCT sitecore_id) AS AVG_Pageviews
 FROM union_web_app
-GROUP BY year_month, half_month_number;
+GROUP BY year_month, half_month_number

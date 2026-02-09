@@ -146,4 +146,3 @@ SELECT
 FROM total_traffic t
 INNER JOIN metadata_info m ON t.sitecore_id = m.sitecore_id
 LEFT JOIN app_share_save s ON t.sitecore_id = s.sitecore_id AND s.traffic_date = t.traffic_date
-;

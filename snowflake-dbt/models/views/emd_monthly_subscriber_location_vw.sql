@@ -67,4 +67,4 @@ LEFT JOIN emd_monthly_list_active_historical_data ast
     AND ymc.subscription = ast.subscription
 WHERE ymc.country_name IS NOT NULL 
     AND ymc.subscription IS NOT NULL
-ORDER BY ymc.year ASC, ymc.month_number ASC, ymc.country_name ASC, ymc.subscription ASC;
+ORDER BY ymc.year ASC, ymc.month_number ASC, ymc.country_name ASC, ymc.subscription ASC

@@ -249,4 +249,4 @@ FROM (
 ) sub2
 WHERE section <> ''
 GROUP BY year_y, month_m, section, previous_page_evar_text
-ORDER BY year_month DESC;
+ORDER BY year_month DESC

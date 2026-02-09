@@ -47,4 +47,4 @@ LEFT JOIN emd_monthly_active_historical_data a
     AND master.month = a.month_number
 LEFT JOIN emd_monthly_email_inactive_historical_data ei
     ON master.year = ei.year 
-    AND master.month = ei.month_number;
+    AND master.month = ei.month_number

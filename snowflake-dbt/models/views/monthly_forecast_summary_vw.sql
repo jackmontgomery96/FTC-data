@@ -37,4 +37,4 @@ FROM
 UNION SELECT *
 FROM
   monthly_forecast_2025_data
-ORDER BY date ASC;
+ORDER BY date ASC

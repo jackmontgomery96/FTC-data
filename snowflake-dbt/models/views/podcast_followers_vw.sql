@@ -30,4 +30,4 @@ SELECT DISTINCT
   af.till_date
 FROM apple_followers af
 LEFT JOIN apple_meta_followers meta ON af.podcast_id = CAST(meta.podcast_id AS INTEGER)
-LEFT JOIN spotify_followers_data sf ON sf.podcast_name = meta.podcast_name;
+LEFT JOIN spotify_followers_data sf ON sf.podcast_name = meta.podcast_name

@@ -48,4 +48,4 @@ SELECT
   a.id,
   b.Operating_system_name
 FROM app_data a
-LEFT JOIN operating_system b ON a.operating_system = b.operating_systems_id;
+LEFT JOIN operating_system b ON a.operating_system = b.operating_systems_id

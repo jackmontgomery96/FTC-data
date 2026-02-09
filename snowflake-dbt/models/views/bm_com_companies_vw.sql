@@ -144,4 +144,4 @@ SELECT
         WHEN r.BusinessGroup = 'COM' THEN 1
         ELSE 0
     END AS COM_identifier
-FROM ranked_data r;
+FROM ranked_data r

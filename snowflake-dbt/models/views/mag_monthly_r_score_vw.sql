@@ -128,4 +128,4 @@ INNER JOIN R_Levels_CTE rl ON (rs.highest_interaction_l6m = rl.R_Level))
 INNER JOIN article_data_cl ma ON (ma.email_text = rs.email_address)
 WHERE ((rs.job_level LIKE '%C-Suite%') AND (rs.organization_name <> 'organization unknown') AND (rs.com_tagged = 'COM Tagged'))
 GROUP BY year_y, month_m, ma.sitecore_id, ma.title_text, rs.highest_interaction_l6m, rl.R_Level_Description
-ORDER BY contacts DESC;
+ORDER BY contacts DESC

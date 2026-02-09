@@ -2,4 +2,4 @@
 
 SELECT *
 FROM
-  monthly_mgi_video_summary;
+  monthly_mgi_video_summary

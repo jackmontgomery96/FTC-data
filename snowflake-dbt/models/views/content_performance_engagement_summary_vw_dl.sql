@@ -66,4 +66,4 @@ INNER JOIN (
 ) v ON a.visitor_id = v.visitor_id 
   AND a.traffic_date = v.traffic_date 
   AND a.SITECORE_ID = v.SITECORE_ID
-GROUP BY type, a.traffic_date, a.SITECORE_ID;
+GROUP BY type, a.traffic_date, a.SITECORE_ID

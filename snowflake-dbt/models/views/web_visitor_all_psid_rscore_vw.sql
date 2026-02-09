@@ -33,4 +33,4 @@ FROM (
         AND oc.email_address_text IS NOT NULL AND oc.email_address_text <> ''
         AND rs.email_address IS NOT NULL AND rs.email_address <> ''
 ) sub
-WHERE rn = 1;
+WHERE rn = 1

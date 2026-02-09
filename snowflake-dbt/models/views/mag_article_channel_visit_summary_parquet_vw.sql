@@ -38,4 +38,4 @@ WHERE
   AND last_touch_marketing_channel_name <> ''
   AND TO_DATE(traffic_date) >= DATEADD('month', -6, DATE_TRUNC('month', CURRENT_DATE))
   AND TO_DATE(traffic_date) < DATEADD('month', 0, DATE_TRUNC('month', CURRENT_DATE))
-GROUP BY 'app', YEAR(TO_DATE(traffic_date)), MONTH(TO_DATE(traffic_date)), last_touch_marketing_channel_name;
+GROUP BY 'app', YEAR(TO_DATE(traffic_date)), MONTH(TO_DATE(traffic_date)), last_touch_marketing_channel_name

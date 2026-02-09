@@ -130,4 +130,4 @@ GROUP BY
   title_text,
   organization_name
 ORDER BY
-  PV DESC;
+  PV DESC

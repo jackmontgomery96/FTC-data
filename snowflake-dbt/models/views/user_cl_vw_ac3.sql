@@ -1,0 +1,4 @@
+{{ config(materialized='view') }}
+
+SELECT *
+FROM ALUMNI_CENTER3_10037_PROD_DB.ALUMNI_DB.USER_CL_MV_AC3

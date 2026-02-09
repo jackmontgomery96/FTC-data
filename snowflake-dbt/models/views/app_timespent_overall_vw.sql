@@ -189,4 +189,4 @@ FROM app_total_pagetime a
 LEFT JOIN operating_system b
   ON a.operating_system = b.operating_systems_id
 GROUP BY a.dt, a.visitor_id, a.Screen_type, b.Operating_system_name
-ORDER BY a.dt ASC, a.visitor_id ASC, a.Screen_type ASC;
+ORDER BY a.dt ASC, a.visitor_id ASC, a.Screen_type ASC

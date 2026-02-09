@@ -288,4 +288,4 @@ SELECT
     PERSISTENCE_CID,
     DT,
     TO_VARCHAR(CURRENT_DATE()) AS SF_LOAD_DATE
-FROM final_data_load;
+FROM final_data_load

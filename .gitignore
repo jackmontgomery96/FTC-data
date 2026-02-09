@@ -22,3 +22,5 @@ snowflake_connection_local.py
 snowflake-dbt/.user.yml
 snowflake-dbt/logs/
 snowflake-dbt/target/
+
+logs/

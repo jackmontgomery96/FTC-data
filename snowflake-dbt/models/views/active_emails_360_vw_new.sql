@@ -108,4 +108,4 @@ WITH
 
 SELECT *
 FROM final_data
-WHERE rn <= 10000;
+WHERE rn <= 10000

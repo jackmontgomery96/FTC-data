@@ -71,4 +71,4 @@ LEFT JOIN operating_system b
 GROUP BY
     a.dt,
     b.Operating_system_name,
-    a.screen_name;
+    a.screen_name

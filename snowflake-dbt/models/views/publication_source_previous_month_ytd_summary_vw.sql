@@ -91,4 +91,4 @@ SELECT
   s2.visitor_count AS prev_yr_visitor_count
 FROM
   current_year_summary s1
-  LEFT JOIN previous_year_summary s2 ON s1.section = s2.section;
+  LEFT JOIN previous_year_summary s2 ON s1.section = s2.section

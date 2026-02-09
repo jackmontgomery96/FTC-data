@@ -83,4 +83,4 @@ WHERE ymsc.subscription IS NOT NULL
     AND ymsc.subscription <> '' 
     AND ymsc.business_function_identifier IS NOT NULL 
     AND ymsc.business_function_identifier <> ''
-ORDER BY ymsc.year ASC, ymsc.month_number ASC, ymsc.subscription ASC, ymsc.business_function_identifier ASC;
+ORDER BY ymsc.year ASC, ymsc.month_number ASC, ymsc.subscription ASC, ymsc.business_function_identifier ASC

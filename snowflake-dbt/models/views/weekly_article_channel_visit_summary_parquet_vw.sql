@@ -51,4 +51,4 @@
      AND CAST(week_start_date AS DATE) >= DATEADD('day', -43, DATE_TRUNC('week', CURRENT_DATE()))
      AND CAST(week_start_date AS DATE) <= DATEADD('day', -8, DATE_TRUNC('week', CURRENT_DATE()))
    GROUP BY 'app', week_start_date, last_touch_marketing_channel_name
-);
+)

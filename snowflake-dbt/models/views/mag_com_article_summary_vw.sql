@@ -132,4 +132,4 @@ FROM (
     SELECT * FROM vuture_data
 ) a
 GROUP BY year_y, month_m, sitecore_id, title_text, publish_date
-ORDER BY SUM(PV) DESC;
+ORDER BY SUM(PV) DESC

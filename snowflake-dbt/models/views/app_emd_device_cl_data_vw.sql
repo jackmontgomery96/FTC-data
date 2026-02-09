@@ -141,4 +141,4 @@ SELECT
     SUM(page_view) AS cl_page_view
 FROM final_data_cte
 WHERE rn = 1
-GROUP BY dt, device_type, newsletter_name;
+GROUP BY dt, device_type, newsletter_name

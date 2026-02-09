@@ -245,4 +245,4 @@ SELECT
     f.insights_page_view_count,
     f.insights_cl_reads
 FROM app_hit_device_final f
-LEFT JOIN total_read_app t ON f.dt = t.dt;
+LEFT JOIN total_read_app t ON f.dt = t.dt

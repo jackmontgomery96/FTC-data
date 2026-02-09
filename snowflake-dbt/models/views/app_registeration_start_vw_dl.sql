@@ -42,4 +42,4 @@ SELECT
     END AS Operating_system_name
 FROM Started_registeration_users a
 LEFT JOIN operating_system b
-    ON a.operating_system = b.operating_systems_id;
+    ON a.operating_system = b.operating_systems_id

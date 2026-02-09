@@ -67,4 +67,4 @@ WHERE title_text <> ''
   AND (content_type IN ('Article', 'Article - About Us', 'Featured insights', 'MQ page', 'Impact Story', 'Impact Stories', 'Report', 'MGI page', 'Case Study', 'Case Studies')
        OR SPLIT_PART(url_text, '/', 4) IN ('featured-insights')
        OR (SPLIT_PART(url_text, '/', 6) = 'our-insights' AND SPLIT_PART(url_text, '/', 4) IN ('industries', 'business-functions', 'capabilities'))
-       OR url_text LIKE '%www.mckinsey.com/~/media/mckinsey/email%');
+       OR url_text LIKE '%www.mckinsey.com/~/media/mckinsey/email%')

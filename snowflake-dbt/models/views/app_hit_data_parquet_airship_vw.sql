@@ -34,4 +34,4 @@ LEFT JOIN first_pop_time_per_visit fp ON a.visits = fp.visits
 WHERE
   a.exclude_hit = 0
   AND a.hit_source NOT IN (5, 7, 8, 9)
-  AND LEFT(a.report_suite_time, 10) >= '2020-01-01';
+  AND LEFT(a.report_suite_time, 10) >= '2020-01-01'

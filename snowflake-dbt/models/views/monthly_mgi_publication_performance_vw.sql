@@ -2,4 +2,4 @@
 
 SELECT *
 FROM
-  monthly_mgi_publication_performance_summary;
+  monthly_mgi_publication_performance_summary

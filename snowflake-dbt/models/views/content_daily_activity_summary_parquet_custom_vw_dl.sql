@@ -86,4 +86,4 @@ SELECT
   w.page_view_count AS lifetime_page_views,
   a.*
 FROM web_app_pv w
-LEFT JOIN content_daily_summary_parquet_vw a ON w.sitecore_id = a.sitecore_id;
+LEFT JOIN content_daily_summary_parquet_vw a ON w.sitecore_id = a.sitecore_id

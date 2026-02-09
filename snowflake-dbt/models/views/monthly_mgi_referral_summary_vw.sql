@@ -2,4 +2,4 @@
 
 SELECT *
 FROM
-  monthly_mgi_referral_summary;
+  monthly_mgi_referral_summary

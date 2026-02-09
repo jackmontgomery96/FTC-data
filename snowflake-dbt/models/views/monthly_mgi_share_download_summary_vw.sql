@@ -2,4 +2,4 @@
 
 SELECT *
 FROM
-  monthly_mgi_share_download_summary;
+  monthly_mgi_share_download_summary

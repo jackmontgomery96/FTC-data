@@ -155,4 +155,4 @@ LEFT JOIN (
     AND TO_DATE(traffic_date) < DATEADD('month', 0, DATE_TRUNC('month', CURRENT_DATE))
     AND site_section_5_evar_name <> 'dGhlLXNlbW'
   GROUP BY sitecore_id, YEAR(TO_DATE(traffic_date)), MONTH(TO_DATE(traffic_date))
-) d ON (d.sitecore_id = v.sitecore_id AND d.year_y = v.year_y AND d.month_m = v.month_m);
+) d ON (d.sitecore_id = v.sitecore_id AND d.year_y = v.year_y AND d.month_m = v.month_m)

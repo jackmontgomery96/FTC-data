@@ -94,4 +94,4 @@ SELECT DISTINCT
     hd.visitor_id,
     hd.psidnew AS user_identifier
 FROM historicaldata hd
-WHERE psidnew <> '';
+WHERE psidnew <> ''

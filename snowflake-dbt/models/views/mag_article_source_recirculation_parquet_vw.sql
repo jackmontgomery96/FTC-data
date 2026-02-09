@@ -68,4 +68,4 @@ FROM (
 WHERE
   previous_page_evar_text IN (SELECT DISTINCT page_evar_name FROM weekly_dotcom)
   AND previous_page_evar_text <> ''
-GROUP BY year_month, section;
+GROUP BY year_month, section

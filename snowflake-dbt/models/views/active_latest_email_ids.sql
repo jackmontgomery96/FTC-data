@@ -90,4 +90,4 @@ FROM (
   SELECT DISTINCT at.active_total AS active_email_ids
   FROM active_total at
   LEFT JOIN active_new an ON at.active_total = an.active_new
-);
+)

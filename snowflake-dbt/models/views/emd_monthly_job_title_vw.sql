@@ -150,4 +150,4 @@ SELECT
     ROUND(AVG(percentage_of_list), 2) AS percentage_of_list
 FROM final
 GROUP BY business_function, subscription, year, month_number, job_title_name
-ORDER BY year ASC, month_number ASC, business_function ASC, subscription ASC;
+ORDER BY year ASC, month_number ASC, business_function ASC, subscription ASC

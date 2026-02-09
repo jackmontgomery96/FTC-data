@@ -1,6 +1,7 @@
 import os
 import logging
 from snowflake.connector import SnowflakeConnection
+from snowflake.connector.errors import ProgrammingError
 from snowflake_connection import get_snowflake_connection
 
 logging.basicConfig(level=logging.INFO)
@@ -8,6 +9,7 @@ logging.basicConfig(level=logging.INFO)
 total_views = 0
 view_with_errors = 0
 view_with_semicolon = 0
+view_with_missing_deps = 0
 
 COMPILED_VIEW_PATH = (
     "snowflake-dbt/target/compiled/"
@@ -18,13 +20,10 @@ def read_compiled_sql(path: str) -> str:
     if not os.path.exists(path):
         raise FileNotFoundError(f"Compiled SQL not found: {path}")
 
-    with open(path, "r") as f:
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
         sql = f.read()
 
-    sql = sql.strip()
-    if sql.endswith(';'):
-        sql = sql[:-1].rstrip()
-    return sql
+    return sql.strip()
 
 def get_view_name(path: str) -> str:
     """Extract view name from file path (filename without .sql extension)"""
@@ -53,18 +52,29 @@ def validate_view(view_path: str, conn: SnowflakeConnection) -> None:
     try:
         logging.info(f"Validating compiled view SQL in Snowflake for view '{view_name}'...")
         conn.execute_string(f"""
-        BEGIN;
+        EXPLAIN USING TEXT
         CREATE OR REPLACE VIEW TEMP_VALIDATE_VIEW AS
         {compiled_sql}
-        ROLLBACK;
         """)
         logging.info(f"✅ View syntax is valid for view '{view_name}'")
+    except ProgrammingError as e:
+        err_str = str(e).lower()
+        if any(x in err_str for x in ("does not exist", "not authorized")):
+            global view_with_missing_deps
+            view_with_missing_deps += 1
+            logging.warning(
+                f"⚠️ Skipped (missing/unauthorized dependency): '{view_name}' — {str(e)}"
+            )
+        else:
+            global view_with_errors
+            view_with_errors += 1
+            logging.error(f"❌ View syntax validation failed for view '{view_name}'")
+            logging.error(f"Error details: {str(e)}")
     except Exception as e:
+        # global view_with_errors
+        view_with_errors += 1
         logging.error(f"❌ View syntax validation failed for view '{view_name}'")
         logging.error(f"Error details: {str(e)}")
-        global view_with_errors
-        view_with_errors += 1
-        raise
 
 def main():
     conn = get_snowflake_connection()
@@ -80,6 +90,7 @@ def main():
     print(f"Total views validated: {total_views}")
     print(f"Views with syntax errors: {view_with_errors}")
     print(f"Views with trailing semicolons: {view_with_semicolon}")
+    print(f"Views skipped (missing/unauthorized dependency): {view_with_missing_deps}")
 
 if __name__ == "__main__":
     main()

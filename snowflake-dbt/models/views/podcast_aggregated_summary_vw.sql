@@ -221,4 +221,4 @@ SELECT DISTINCT
   ps.spotify_completion
 FROM time_period_podcast ps
 LEFT JOIN podcast_metadata_vw pm
-  ON LOWER(ps.episode_name) = LOWER(pm.episode_name);
+  ON LOWER(ps.episode_name) = LOWER(pm.episode_name)

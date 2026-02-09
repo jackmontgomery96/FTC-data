@@ -1,6 +1,8 @@
 {{ config(materialized='view') }}
 
-cur_yr_page_view_count,
+SELECT
+  s1.section,
+  s1.page_view_count AS cur_yr_page_view_count,
   s1.visits_count AS cur_yr_visits_count,
   s1.visitor_count AS cur_yr_visitor_count,
   s2.page_view_count AS prev_yr_page_view_count,
@@ -115,4 +117,4 @@ FROM
       A.section <> ''
     GROUP BY
       section
-  ) s2 ON (s1.section = s2.section);
+  ) s2 ON (s1.section = s2.section)

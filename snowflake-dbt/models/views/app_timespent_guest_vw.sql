@@ -131,4 +131,4 @@ FROM app_guest_pagetime a
 LEFT JOIN operating_system b
   ON a.operating_system = b.operating_systems_id
 GROUP BY dt, visitor_id, screen_type, b.operating_system_name
-ORDER BY dt, visitor_id, screen_type;
+ORDER BY dt, visitor_id, screen_type

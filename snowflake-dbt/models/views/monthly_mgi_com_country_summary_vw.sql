@@ -2,4 +2,4 @@
 
 SELECT *
 FROM
-  monthly_mgi_com_country_summary;
+  monthly_mgi_com_country_summary

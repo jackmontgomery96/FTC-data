@@ -72,4 +72,4 @@ UNION ALL
      article_blog_video_summary_history
    WHERE ((((NOT (video_name LIKE '%ceros%')) AND (NOT (video_name LIKE 'podcast|%'))) AND (NOT (video_name LIKE 'podcast-transcript|%'))) AND (video_start_count > 0))
 )  a
-GROUP BY source_name, sitecore_id, video_evar_name;
+GROUP BY source_name, sitecore_id, video_evar_name

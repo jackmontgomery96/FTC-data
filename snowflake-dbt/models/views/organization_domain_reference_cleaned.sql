@@ -44,4 +44,4 @@ FROM
   split_data source
 LEFT JOIN domain_reference_data target 
   ON source.account_identifier = target.account_identifier 
-  AND source.trimmed_domain_name = target.domain_name;
+  AND source.trimmed_domain_name = target.domain_name

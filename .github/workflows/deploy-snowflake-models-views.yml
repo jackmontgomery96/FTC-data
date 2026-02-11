@@ -13,7 +13,7 @@ on:
 
 jobs:
   deploy-uat:
-    name: Deploy to UAT
+    name: Deploy views to UAT
     runs-on: ubuntu-latest
     environment: uat
     

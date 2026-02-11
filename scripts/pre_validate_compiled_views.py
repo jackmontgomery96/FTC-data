@@ -71,7 +71,6 @@ def validate_view(view_path: str, conn: SnowflakeConnection) -> None:
             logging.error(f"❌ View syntax validation failed for view '{view_name}'")
             logging.error(f"Error details: {str(e)}")
     except Exception as e:
-        # global view_with_errors
         view_with_errors += 1
         logging.error(f"❌ View syntax validation failed for view '{view_name}'")
         logging.error(f"Error details: {str(e)}")

@@ -71,7 +71,6 @@ def validate_table(table_path: str, conn: SnowflakeConnection) -> None:
             logging.error(f"❌ Table syntax validation failed for table '{table_name}'")
             logging.error(f"Error details: {str(e)}")
     except Exception as e:
-        global table_with_errors
         table_with_errors += 1
         logging.error(f"❌ Table syntax validation failed for table '{table_name}'")
         logging.error(f"Error details: {str(e)}")

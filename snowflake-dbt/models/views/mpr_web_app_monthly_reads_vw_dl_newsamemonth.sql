@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH web_data AS (
     SELECT
       'WEB' AS source_name,
       TO_VARCHAR(EXTRACT(year, TO_DATE(dt))) || '-' || TO_VARCHAR(EXTRACT(month, TO_DATE(dt))) AS year_month,

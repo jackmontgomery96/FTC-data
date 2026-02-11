@@ -1,13 +1,15 @@
 {{ config(materialized='view') }}
 
-sitecore_id,
-    psid_evar_id                                      AS user_identifier,
-    SUM(CASE WHEN post_page_event = 0 THEN 1 ELSE 0 END) AS web_reads
-  FROM web_hit_data
-  WHERE exclude_hit = 0
-    AND hit_source NOT IN (5, 7, 8, 9)
-  GROUP BY REPLACE(REPLACE(sitecore_evar_id, '}', ''), '{', ''), psid_evar_id
-),
+WITH web_data AS (
+  SELECT
+    sitecore_id,
+      psid_evar_id                                      AS user_identifier,
+      SUM(CASE WHEN post_page_event = 0 THEN 1 ELSE 0 END) AS web_reads
+    FROM web_hit_data
+    WHERE exclude_hit = 0
+      AND hit_source NOT IN (5, 7, 8, 9)
+    GROUP BY REPLACE(REPLACE(sitecore_evar_id, '}', ''), '{', ''), psid_evar_id
+  ),
 
 meta_data AS (
   SELECT DISTINCT sitecore_id, title_text

@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH sitecoreArticle AS (
         SELECT
               'sitecore article' AS origin
             , sitecore_id

@@ -1,6 +1,7 @@
 {{ config(materialized='view') }}
 
-page_type,
+SELECT
+  page_type,
   practice_traffic_type,
   page_view_count,
   visitor_count,

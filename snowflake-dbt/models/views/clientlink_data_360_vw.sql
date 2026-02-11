@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH organization_data AS (
     SELECT
         oa.organization_identifier,
         oa.organization_name,

@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH organization_domain_data AS (
     SELECT DISTINCT
       organization_domain_reference_dl_key AS organization_domain_reference_dl_key_tgt,
       account_identifier,

@@ -1,8 +1,10 @@
 {{ config(materialized='view') }}
 
-visitors,
-  SUM(PV) AS PV
-FROM (
+WITH visitor_data AS (
+  SELECT
+    visitors,
+    SUM(PV) AS PV
+  FROM (
   SELECT
     CASE
       WHEN (

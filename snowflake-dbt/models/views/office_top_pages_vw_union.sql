@@ -1,6 +1,7 @@
 {{ config(materialized='view') }}
 
-traffic_date,
+SELECT
+  traffic_date,
     office AS office_name,
     url AS url_text,
     page_type AS page_type,

@@ -1,6 +1,7 @@
 {{ config(materialized='view') }}
 
-traffic_date,
+SELECT
+  traffic_date,
   section AS practice_name,
   url AS url_text,
   CASE WHEN page_type = 'Blog post' THEN 'Blog Post' ELSE page_type END AS Page_Type,

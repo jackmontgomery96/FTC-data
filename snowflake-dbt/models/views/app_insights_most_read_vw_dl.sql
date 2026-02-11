@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH operating_system AS (
     SELECT DISTINCT
         operating_systems_id,
         CASE 

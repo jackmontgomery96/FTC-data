@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH omny_data AS (
     SELECT
       download_date,
       TRIM(clip_title) AS clip_title,

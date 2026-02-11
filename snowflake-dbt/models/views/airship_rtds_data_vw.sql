@@ -1,13 +1,13 @@
 {{ config(materialized='view') }}
 
-(
+WITH push_body_titles AS (
     SELECT
       group_id,
       push_id,
       custom_title
     FROM airship_rtds_events_data
     WHERE type = 'PUSH_BODY' AND custom_title <> ''
-  ),
+),
   send_with_updated_title AS (
     SELECT
       s.*,

@@ -1,7 +1,6 @@
 {{ config(materialized='view') }}
 
-(
-
+WITH valid_pages AS (
     SELECT DISTINCT page_evar_name
     FROM web_hit_data web
     LEFT JOIN (

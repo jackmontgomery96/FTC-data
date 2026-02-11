@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH date_ranges AS (
     SELECT
         o.download_date AS traffic_date,
         o.clip_title AS episode_name,

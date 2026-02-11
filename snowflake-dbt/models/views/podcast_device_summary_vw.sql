@@ -1,8 +1,7 @@
 {{ config(materialized='view') }}
 
-(
-    WITH
-    web_data AS (
+WITH
+  web_data AS (
         SELECT
             dt,
             title_Text AS episode_name,

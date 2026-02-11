@@ -1,7 +1,8 @@
 {{ config(materialized='view') }}
 
-source,
-SITECORE_EVAR_ID	as	SITECORE_ID	,
+SELECT
+    'WEB' AS source,
+    SITECORE_EVAR_ID	as	SITECORE_ID	,
 VISITOR_ID	as	VISITOR_ID	,
 VISITS	as	Visit_id	,
 COUNTRY_NAME	as	COUNTRY_NAME	,

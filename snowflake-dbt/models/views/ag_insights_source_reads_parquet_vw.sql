@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH weekly_dotcom1 AS (
     SELECT
       YEAR(TRY_CAST(dt AS DATE)) AS year_y,
       MONTH(TRY_CAST(dt AS DATE)) AS month_m,

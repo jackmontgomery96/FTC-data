@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH distinct_visitor AS (
     SELECT DISTINCT visitor_id
     FROM web_hit_data
     WHERE exclude_hit = 0

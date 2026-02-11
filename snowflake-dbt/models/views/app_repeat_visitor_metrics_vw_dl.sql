@@ -1,6 +1,8 @@
 {{ config(materialized='view') }}
 
-total_visitors,
+SELECT
+  o.dt,
+  COUNT(DISTINCT o.visitor_id) AS total_visitors,
     COUNT(DISTINCT f.visitor_id) AS first_time_visitors,
     (COUNT(DISTINCT o.visitor_id) - COUNT(DISTINCT f.visitor_id)) AS returning_visitors
 FROM app_overall_metrics_vw_dl o

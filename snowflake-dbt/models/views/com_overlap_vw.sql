@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH unified_visitor_data AS (
     SELECT DISTINCT
         CAST(dt AS DATE) AS report_date,
         visitor_id,
@@ -16,7 +16,7 @@
         REPLACE(REPLACE(sitecore_evar_id, '}', ''), '{', '') AS sitecore_id,
         post_evar139 AS persistence_cid,
         visits
-    FROM AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.WEB_HIT_DATA
+    FROM AUDIENCE_INSIGHTS_13867_UAT_DB.AIA_DATALAKE.WEB_HIT_DATA
     WHERE exclude_hit = 0
       AND dt >= '2025-06-15' AND CAST(dt AS date) <= DATEADD('day', -2, current_date)
       AND hit_source NOT IN (5, 7, 8, 9)
@@ -66,7 +66,7 @@ FROM user_subscription
 ,source_identification as (
 select Distinct wh.visitor_id, cv.final_identifier, cv.identifier_source
 from web_data wh
-inner join AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.transit_psid_hctky_fmno_evar86 cv on wh.visitor_id = cv.visitor_id
+inner join AUDIENCE_INSIGHTS_13867_UAT_DB.AIA_DATALAKE.transit_psid_hctky_fmno_evar86 cv on wh.visitor_id = cv.visitor_id
 )
 ,user_identifier_and_hctky_email_address as (
     select Distinct si.visitor_id,si.final_identifier,us.email_text email_text 
@@ -77,13 +77,13 @@ inner join AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.transit_psid_hctky_fmno_
 ,fmno_email_address as (
     select Distinct si.visitor_id,si.final_identifier,al.primary_email email_text
     from source_identification si
-    inner join ALUMNI_CENTER3_10037_PROD_DB.ALUMNI_DB.USER_CL_MV_AC3 al 
+    inner join ALUMNI_CENTER3_10037_UAT_DB.ALUMNI_DB.USER_CL_MV_AC3 al 
             on si.final_identifier = CAST(al.fmno AS VARCHAR) and identifier_source in ('fmno')
 )
 ,cl4p_cl4c_email_address as (
     select Distinct si.visitor_id,si.final_identifier,oc.email_address_text email_text
     from source_identification si
-    INNER join AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.ORGANIZATION_CONTACT oc
+    INNER join AUDIENCE_INSIGHTS_13867_UAT_DB.AIA_DATALAKE.ORGANIZATION_CONTACT oc
             on si.final_identifier = oc.contact_identifier 
             and identifier_source in ('cl4p_cl4c')
 )
@@ -117,8 +117,8 @@ inner join AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.transit_psid_hctky_fmno_
        when oa.revenue = '' then 'Blank' else 'more 1 bn' end as rev_cat
     FROM
      ((combined_email_address ca
-      INNER JOIN AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.ORGANIZATION_CONTACT oc ON  (lower(oc.email_address_text) = lower(ca.email_text)))
-      INNER JOIN AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.ORGANIZATION_ACCOUNT oa ON (oa.organization_identifier = oc.organization_identifier))
+      INNER JOIN AUDIENCE_INSIGHTS_13867_UAT_DB.AIA_DATALAKE.ORGANIZATION_CONTACT oc ON  (lower(oc.email_address_text) = lower(ca.email_text)))
+      INNER JOIN AUDIENCE_INSIGHTS_13867_UAT_DB.AIA_DATALAKE.ORGANIZATION_ACCOUNT oa ON (oa.organization_identifier = oc.organization_identifier))
       WHERE 
         (NOT (oa.organization_identifier IN ('0018X00003EQ3uvQAD', '001o000000DiLKWAA3', '001o000000xG6WUAA0'))) 
         AND (oc.contact_record_type_name = 'Public Contact') 
@@ -161,7 +161,7 @@ left join (Select distinct visitor_id from combined_email_address) as B on A.vis
 left join CL_overlap as C
        on A.visitor_id = C.visitor_id
  LEFT JOIN 
- AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.WEB_VISITOR_ALL_PSID_RSCORE_VW as rs 
+ AUDIENCE_INSIGHTS_13867_UAT_DB.AIA_DATALAKE.WEB_VISITOR_ALL_PSID_RSCORE_VW as rs 
  ON rs.visitor_id = A.visitor_id      
        )
 Select * , 

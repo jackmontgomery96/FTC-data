@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH content_types AS (
    SELECT
      'Article' AS type,
      sitecore_id
@@ -27,8 +27,7 @@
      AND (content_type_name IN ('Article', 'Article - About Us', 'Featured insights', 'MQ page', 'Impact Story', 'Impact Stories', 'Report', 'MGI page', 'Case Study', 'Case Studies')
           OR SPLIT_PART(full_page_url, '/', 4) IN ('featured-insights')
           OR (SPLIT_PART(full_page_url, '/', 6) = 'our-insights' AND SPLIT_PART(full_page_url, '/', 4) IN ('industries', 'business-functions', 'capabilities')))
-) 
-, app_article_blog_channel_detail AS (
+), app_article_blog_channel_detail AS (
    SELECT
      (CASE WHEN (a.type = 'Article') THEN 'App Article' 
            WHEN (a.type = 'Knowledge Blog') THEN 'App Blog' 

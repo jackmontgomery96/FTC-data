@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH distinct_messages AS (
     SELECT DISTINCT
       message,
       occurred_date

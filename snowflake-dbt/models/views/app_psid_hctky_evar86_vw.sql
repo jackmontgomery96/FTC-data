@@ -1,6 +1,9 @@
 {{ config(materialized='view') }}
 
-user_identifier
+WITH psid_data AS (
+  SELECT DISTINCT
+    visitor_id,
+    user_identifier
     FROM APP_HIT_DATA a
     WHERE exclude_hit = 0
       AND hit_source NOT IN (5, 7, 8, 9)

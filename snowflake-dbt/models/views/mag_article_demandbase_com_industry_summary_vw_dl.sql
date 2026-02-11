@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH demandbase_data AS (
     SELECT
       week_begin_date,
       full_date,

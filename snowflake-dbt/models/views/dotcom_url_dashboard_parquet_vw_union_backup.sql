@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH web_hit_filtered AS (
     SELECT
         dt AS traffic_date
       , sitecore_evar_id AS sitecore_id
@@ -66,6 +66,6 @@ SELECT
     SUM(latest_thinking_clicks_event_indicator) AS latest_thinking_clicks_count,
     SUM(email_a_colleague_event_indicator) AS email_a_colleague_count,
     SUM(download_the_full_issue_event_indicator) AS download_the_full_issue_count
-FROM web_hit
+FROM web_hit_filtered
 GROUP BY traffic_date, sitecore_id, page_name, LOWER(url)
 HAVING SUM(CASE WHEN post_page_event = 0 THEN 1 ELSE 0 END) > 0

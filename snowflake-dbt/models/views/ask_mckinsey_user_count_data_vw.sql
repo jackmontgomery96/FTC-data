@@ -1,7 +1,8 @@
 {{ config(materialized='view') }}
 
-USER_COUNT_LEVEL,
-count(distinct auditee_identifier) users_count 
+SELECT
+  'SOCIAL_LOGIN_&_REGISTERED_USERS_UNIQUE' as USER_COUNT_LEVEL,
+  count(distinct auditee_identifier) users_count 
 from user_event_audit where client_identifier = 'AskMcKinsey' 
 and (event_text like '%SocialLogin%' or  event_text = 'Registered')
 AND substring(create_at_date,1,10) >= '2025-07-01'

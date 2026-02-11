@@ -1,6 +1,7 @@
 {{ config(materialized='view') }}
 
-source,
+SELECT
+    'APP' AS source,
     REPLACE(REPLACE(sitecore_evar_id, '{', ''), '}', '') AS sitecore_evar_id,
     visitor_id,
     visits,

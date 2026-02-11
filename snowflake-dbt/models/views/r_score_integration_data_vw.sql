@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH web_hit_data_cte AS (
     SELECT 
         sitecore_evar_id, 
         visitor_id, 
@@ -53,7 +53,7 @@ alumni_data_cte AS (
         employment_status,
         deceased_date,
         site_access
-    FROM ALUMNI_CENTER3_10037_PROD_DB.ALUMNI_DB.USER_DATA_MV_AC3
+    FROM ALUMNI_CENTER3_10037_UAT_DB.ALUMNI_DB.USER_DATA_MV_AC3
     WHERE employment_status = 'Alumni'
       AND deceased_date IS NULL
       AND site_access = 1

@@ -1,8 +1,11 @@
 {{ config(materialized='view') }}
 
-DATE)
-        ELSE NULL
-    END AS LAST_LOGIN_AT_DATE,
+SELECT
+  dt,
+  CASE
+    WHEN subscription_date IS NOT NULL AND subscription_date <> '' THEN CAST(subscription_date AS DATE)
+    ELSE NULL
+  END AS subscription_date_formatted,
     EMAIL_TEXT,
     SUBSCRIPTION_TEXT,
     NUMBER_OF_SUBSCRIPTION,

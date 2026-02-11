@@ -1,6 +1,8 @@
 {{ config(materialized='view') }}
 
-campaign_name,
+WITH article_data AS (
+  SELECT
+    campaign_name,
         mct.EMAIL_CATEGORY           AS mct_category_name,
         mct.EMAIL_SUB_CATEGORY       AS mct_email_sub_category,
         mct.CAMPAIGN_IDENTIFIER      AS mct_campaign_identifier,

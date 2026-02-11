@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH monthly_ytd_forecast_2023_data AS (
     SELECT
       DATEADD(year, 1, CAST(date AS DATE)) AS date,
       CAST(total_read_count * 1.1 AS INT) AS total_read

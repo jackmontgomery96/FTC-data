@@ -35,7 +35,7 @@ SELECT
         social_media_clicks_event_indicator,
         --Scroll
        (CASE WHEN ((LOWER(SPLIT_PART(scroll_milestone_ippv_page_scrolled_dwell_rate_evar_time, '|', 4)) = 'true') AND (SPLIT_PART(scroll_milestone_ippv_page_scrolled_dwell_rate_evar_time, '|', 1) = '50')) THEN 1 ELSE 0 END) scroll_50_percent_visitor_id_count
-    FROM AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.WEB_HIT_DATA
+    FROM AUDIENCE_INSIGHTS_13867_UAT_DB.AIA_DATALAKE.WEB_HIT_DATA
     WHERE exclude_hit = 0
       AND dt >= '2025-12-01' AND CAST(dt AS date) < DATEADD('day', -2, current_date)
       AND hit_source NOT IN (5, 7, 8, 9)

@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH metadata AS (
     SELECT
       program_name,
       TRIM(clip_title) AS clip_title

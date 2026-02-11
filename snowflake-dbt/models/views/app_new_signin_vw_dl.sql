@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH sign_in_attempt_users AS (
     SELECT DISTINCT
       LEFT(report_suite_time, 10) AS dt,
       operating_system,

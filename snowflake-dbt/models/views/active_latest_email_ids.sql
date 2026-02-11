@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH open_date AS (
     SELECT
       customer_key_identifier,
       MAX(action_timestamp) AS last_open_date

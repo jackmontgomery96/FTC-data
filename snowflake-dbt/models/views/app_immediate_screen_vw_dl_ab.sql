@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH ordered_events AS (
     SELECT
         SUBSTR(report_suite_time, 1, 10) AS event_date,
         visitor_id,

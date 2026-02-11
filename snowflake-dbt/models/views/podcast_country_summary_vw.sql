@@ -1,8 +1,7 @@
 {{ config(materialized='view') }}
 
-(
-    WITH
-    web_data AS (
+WITH
+  web_data AS (
         SELECT
             dt,
             title_Text AS episode_name,
@@ -49,21 +48,17 @@
         web_data AS w ON (LOWER(w.episode_name) = LOWER(o.clip_title) AND w.country_name = o.country_name AND w.dt = o.download_date)
 ),
 period_number_podcast AS (
-    WITH
-    week_month_date AS (
-        SELECT
-            DATEADD('day', -7, week_begin_date) AS prev_week_begin_date,
-            DATEADD('day', -1, week_begin_date) AS prev_week_end_date,
-            DATEADD('month', -1, DATE_TRUNC('month', CURRENT_DATE())) AS prev_month_begin_date,
-            DATEADD('month', -3, DATE_TRUNC('month', CURRENT_DATE())) AS prev_3_month_begin_date,
-            DATEADD('day', -1, DATE_TRUNC('month', CURRENT_DATE())) AS prev_month_end_date,
-            full_date
-        FROM
-            RDL_DATE_TABLE
-        WHERE
-            full_date = CURRENT_DATE()
-    ),
-    daily_podcast AS (
+    SELECT
+        DATEADD('day', -7, week_begin_date) AS prev_week_begin_date,
+        DATEADD('day', -1, week_begin_date) AS prev_week_end_date,
+        DATEADD('month', -1, DATE_TRUNC('month', CURRENT_DATE())) AS prev_month_begin_date,
+        DATEADD('month', -3, DATE_TRUNC('month', CURRENT_DATE())) AS prev_3_month_begin_date,
+        DATEADD('day', -1, DATE_TRUNC('month', CURRENT_DATE())) AS prev_month_end_date,
+        full_date
+    FROM RDL_DATE_TABLE
+    WHERE full_date = CURRENT_DATE()
+  ),
+  daily_podcast AS (
         SELECT
             traffic_date,
             episode_name,

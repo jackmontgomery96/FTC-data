@@ -1,7 +1,8 @@
 {{ config(materialized='view') }}
 
-date
-  FROM web_load_control_file
+SELECT
+  MAX(date)
+FROM web_load_control_file
 )
 
 UNION

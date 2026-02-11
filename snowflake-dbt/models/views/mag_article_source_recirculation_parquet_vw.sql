@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH recirculation_data AS (
   SELECT DISTINCT page_evar_name
   FROM monthly_dotcom_summary_parquet
   WHERE

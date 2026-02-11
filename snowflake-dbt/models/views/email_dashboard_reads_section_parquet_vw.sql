@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH email_content_source AS (
     SELECT
         'Dotcom Article' AS source_name,
         sitecore_id

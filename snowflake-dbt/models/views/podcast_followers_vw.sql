@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH podcast_data AS (
     SELECT DISTINCT
       podcast_id,
       podcast_name

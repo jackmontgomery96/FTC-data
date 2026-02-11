@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH practice_data AS (
     SELECT DISTINCT
          practice_name,
          practice_slug
@@ -20,10 +20,8 @@ profile_practice AS (
         WHERE practice_slug <> ''
         GROUP BY practice_slug, profile_url
     ) s
-    INNER JOIN (
-        SELECT DISTINCT  practice_name,  practice_slug
-        FROM (
-            SELECT *
+    INNER JOIN practice_data t ON s.practice_slug = t.practice_slug
+  )
             FROM (
                 SELECT *,
                     ROW_NUMBER() OVER (PARTITION BY practice_slug ORDER BY practice_id DESC) AS rn

@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH filtered_events AS (
     SELECT *
     FROM app_hit_data
     WHERE

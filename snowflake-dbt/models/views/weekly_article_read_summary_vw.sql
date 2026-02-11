@@ -1,6 +1,7 @@
 {{ config(materialized='view') }}
 
-week_start_date,
+SELECT
+    d.week_start_date,
     SUM(CASE WHEN w.post_page_event = 0 THEN 1 ELSE 0 END) AS page_views
 FROM
     WEB_HIT_DATA w

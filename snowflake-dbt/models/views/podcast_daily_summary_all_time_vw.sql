@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH podcast_summary AS (
   SELECT
     episode_name,
     SUM(apple_plays) AS apple_plays,

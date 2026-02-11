@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH date_params AS (
     SELECT
       DATE_TRUNC('year', DATEADD('month', -1, CURRENT_DATE())) AS cur_yr_start,
       DATEADD('day', -1, DATE_TRUNC('month', CURRENT_DATE())) AS cur_yr_end,

@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH date_ranges AS (
     SELECT
       DATEADD(day, -7, week_begin_date) AS prev_week_begin_date,
       DATEADD(day, -1, week_begin_date) AS prev_week_end_date,

@@ -24,3 +24,10 @@ snowflake-dbt/logs/
 snowflake-dbt/target/
 
 logs/
+check_sql_syntax.py
+check_syntax_error.py
+dbt_commands.md
+issues.md
+local_dry_run.ps1
+local_dry_run.sh
+sql_syntax_issues_report.md

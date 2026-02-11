@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH new_registered_visitors AS (
     SELECT DISTINCT
       a.audit_identifier AS ID,
       a.auditor_identifier,

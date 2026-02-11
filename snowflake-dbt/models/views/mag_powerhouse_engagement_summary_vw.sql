@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH powerhouse_data AS (
   SELECT DISTINCT powerhouse
   FROM monthly_article_info
   WHERE

@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH org_from_vuture AS (
     SELECT
       organization_name,
       client_opportunity_map_indicator,

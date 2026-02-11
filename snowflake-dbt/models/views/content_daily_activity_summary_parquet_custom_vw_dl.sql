@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH content_types AS (
     SELECT
       'Article' AS type,
       sitecore_id,

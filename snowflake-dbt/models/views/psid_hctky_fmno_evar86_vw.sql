@@ -69,7 +69,7 @@
      c.primary_email,
      c.fmno
    FROM web_hit_data w
-   INNER JOIN ALUMNI_CENTER3_10037_PROD_DB.ALUMNI_DB.USER_CL_MV_AC3 c ON CAST(w.evar41 AS VARCHAR) = CAST(c.fmno AS VARCHAR)
+   INNER JOIN ALUMNI_CENTER3_10037_UAT_DB.ALUMNI_DB.USER_CL_MV_AC3 c ON CAST(w.evar41 AS VARCHAR) = CAST(c.fmno AS VARCHAR)
    WHERE (
      w.evar41 IS NOT NULL
      AND w.evar41 <> ''

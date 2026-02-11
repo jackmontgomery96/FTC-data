@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH ranked_data AS (
     SELECT
         organization_name,
         sitecore_evar_id,

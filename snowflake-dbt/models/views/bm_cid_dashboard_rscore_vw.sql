@@ -1,6 +1,7 @@
 {{ config(materialized='view') }}
 
-DATE) AS date_d,
+SELECT
+  CAST(A.dt AS DATE) AS date_d,
         C.visitor_id AS Identified_Visitors,
         CASE WHEN C.CL_identifier IS NULL THEN 'N' ELSE 'Y' END AS CL_Mark,
         CASE WHEN (C.visitor_id IS NOT NULL) AND (C.CL_identifier = 1) THEN 1 ELSE 0 END AS COM_identifier,
@@ -37,4 +38,3 @@ DATE) AS date_d,
         AND A.dt >= '2025-01-01'
         AND A.campaign_description IS NOT NULL
         AND NOT (A.campaign_description IN ('', ' ', 'cid=pls', 'b'))
-)

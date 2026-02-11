@@ -1,8 +1,10 @@
 {{ config(materialized='view') }}
 
-BusinessGroup,
-     visitor_id,
-     dt,
+WITH cl_Traffic_Raw AS (
+  SELECT
+    BusinessGroup,
+       visitor_id,
+       dt,
      sitecore_evar_id,
      (CASE WHEN (post_page_event = 0) THEN 1 ELSE 0 END) AS PV,
      COALESCE(NULLIF(campaign_id_evar_text, ''), post_evar139) AS campaign_id,

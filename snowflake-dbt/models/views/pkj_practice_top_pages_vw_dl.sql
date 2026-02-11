@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH practice_data AS (
     SELECT DISTINCT
       practice_name,
       practice_slug

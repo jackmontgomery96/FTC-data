@@ -1,12 +1,16 @@
 {{ config(materialized='view') }}
 
-page_view_count,
+SELECT
+    dt,
+    section,
+    newsletter_name,
+    SUM(page_views) AS page_view_count,
     SUM(direct_page_view) AS direct_page_view_count,
     SUM(refreshed_page_view) AS refreshed_page_view_count
 FROM (
     SELECT
         dt,
-        CASE WHEN post_page_event = 0 THEN 1 ELSE 0 END AS "Page Views",
+        CASE WHEN post_page_event = 0 THEN 1 ELSE 0 END AS page_views,
         CASE WHEN post_page_event = 0 AND (previous_page_evar_text = '' OR previous_page_evar_text IS NULL) THEN 1 ELSE 0 END AS direct_page_view,
         CASE WHEN post_page_event = 0 AND previous_page_evar_text = page_evar_name AND (previous_page_evar_text IS NOT NULL OR previous_page_evar_text <> '') THEN 1 ELSE 0 END AS refreshed_page_view,
         previous_page_evar_text,

@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH first_visit AS (
     SELECT
       MIN(DATE(LEFT(report_suite_time, 10))) AS report_date,
       visitor_id

@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH daily_data AS (
     SELECT 
         dt, 
         SUM(CASE WHEN post_page_event = 0 THEN 1 ELSE 0 END) AS page_view_count

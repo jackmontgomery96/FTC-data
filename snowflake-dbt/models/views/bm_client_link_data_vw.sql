@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH web_data AS (
    SELECT
      sitecore_evar_id,
      visitor_id,

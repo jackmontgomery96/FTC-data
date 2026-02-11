@@ -1,8 +1,8 @@
 {{ config(materialized='view') }}
 
-(
+WITH ask_mckc_cte AS (
     SELECT DISTINCT
-    TRY_CAST(USER_ID AS NUMBER) AS ID,
+    TRY_CAST(USER_ID AS NUMBER) AS ID
     FROM ask_mckinsey_user_id_vw
     where TRY_CAST(USER_ID AS NUMBER) is not null and cast(timestamp as date) >= '2025-07-01'
 ),

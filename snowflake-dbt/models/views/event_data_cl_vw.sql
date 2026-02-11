@@ -1,25 +1,27 @@
 {{ config(materialized='view') }}
 
-rsvp_date,
-      '' AS parent_contact_id,
-      firstname AS attendee_first_name,
-      lastname AS attendee_last_name,
-      title AS event_attendee_job_title,
-      '' AS job_level_standardized,
-      company,
-      email AS attendee_email_address,
-      status AS event_status,
-      TRY_TO_TIMESTAMP_NTZ(timestart) AS event_start_date,
-      TRY_TO_TIMESTAMP_NTZ(timeend) AS event_end_date,
-      name AS event_name,
-      '' AS region_original,
-      '' AS region_standardized,
-      country,
-      '' AS event_format_original,
-      '' AS event_format_standardized,
-      '' AS event_organizer,
-      eventid AS event_id
-    FROM ring_central_events_data_vw
+WITH events_cl_data AS (
+  SELECT
+    rsvp_date,
+        '' AS parent_contact_id,
+        firstname AS attendee_first_name,
+        lastname AS attendee_last_name,
+        title AS event_attendee_job_title,
+        '' AS job_level_standardized,
+        company,
+        email AS attendee_email_address,
+        status AS event_status,
+        TRY_TO_TIMESTAMP_NTZ(timestart) AS event_start_date,
+        TRY_TO_TIMESTAMP_NTZ(timeend) AS event_end_date,
+        name AS event_name,
+        '' AS region_original,
+        '' AS region_standardized,
+        country,
+        '' AS event_format_original,
+        '' AS event_format_standardized,
+        '' AS event_organizer,
+        eventid AS event_id
+      FROM ring_central_events_data_vw
   ),
 
   campaign_data AS (
@@ -66,7 +68,7 @@ INNER JOIN ORGANIZATION_CONTACT oc
 INNER JOIN organization_account oa
   ON oa.organization_identifier = oc.organization_identifier
 LEFT JOIN campaign_data cd
-  ON ev.attendee_id = cd.campaign_member_identifier
+  ON ev.event_id = cd.campaign_member_identifier
 WHERE
   ev.attendee_email_address <> ''
   AND oa.organization_identifier NOT IN ('0018X00003EQ3uvQAD', '001o000000DiLKWAA3', '001o000000xG6WUAA0')

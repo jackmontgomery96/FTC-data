@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main   # triggers this workflow
+    paths:
+      - snowflake-dbt/models/tables/**
+      - snowflake-dbt/dbt_project.yml
+      - snowflake-dbt/profiles.yml
+      - .github/workflows/deploy-snowflake-models-tables.yml
+      - scripts/pre_validate_compiled_tables.py
 
 jobs:
   deploy-uat:
@@ -41,7 +47,12 @@ jobs:
           cd snowflake-dbt
           echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > private_key.p8
           chmod 600 private_key.p8
-      
+
+      - name: Clean dbt target
+        run: |
+          cd snowflake-dbt
+          dbt clean --profiles-dir . --target $ENV
+
       - name: Validate Table Models
         run: |
           cd snowflake-dbt
@@ -49,30 +60,12 @@ jobs:
           echo "Validating all Table models..."
           echo "=========="
           dbt compile --select path:models/tables --profiles-dir . --target $ENV
-      
-      - name: Validate View Models
-        run: |
-          cd snowflake-dbt
-          echo "=========="
-          echo "Validating all View models..."
-          echo "=========="
-          dbt compile --select path:models/views --profiles-dir . --target $ENV
 
-      - name: Validate dbt project connection
+      - name: Validate compiled table SQL
         run: |
-          cd snowflake-dbt
-          dbt debug --profiles-dir . --target $ENV
-
-      - name: Compile single view
-        run: |
-          cd snowflake-dbt
-          dbt compile --select ab_mpr_semi_monthly_insightsreads_ltc_vw --profiles-dir . --target uat
-
-      - name: Validate compiled view SQL
-        run: |
-          python scripts/pre_validate_compiled_view.py
+          python scripts/pre_validate_compiled_tables.py
 
       - name: Deploy dbt on UAT
         run: |
           cd snowflake-dbt
-          dbt run --profiles-dir . --target $ENV
+          dbt run --select path:models/tables --profiles-dir . --target $ENV

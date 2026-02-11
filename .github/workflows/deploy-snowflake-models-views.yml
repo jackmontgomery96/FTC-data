@@ -8,6 +8,8 @@ on:
       - snowflake-dbt/models/views/**
       - snowflake-dbt/dbt_project.yml
       - snowflake-dbt/profiles.yml
+      - .github/workflows/deploy-snowflake-models-views.yml
+      - scripts/pre_validate_compiled_views.py
 
 jobs:
   deploy-uat:
@@ -45,6 +47,11 @@ jobs:
           cd snowflake-dbt
           echo "${{ secrets.SNOWFLAKE_PRIVATE_KEY }}" > private_key.p8
           chmod 600 private_key.p8
+
+      - name: Clean dbt target
+        run: |
+          cd snowflake-dbt
+          dbt clean --profiles-dir . --target $ENV
       
       - name: Validate View Models
         run: |
@@ -56,9 +63,9 @@ jobs:
 
       - name: Validate compiled view SQL
         run: |
-          python scripts/pre_validate_compiled_view.py
+          python scripts/pre_validate_compiled_views.py
 
       - name: Deploy dbt on UAT
         run: |
           cd snowflake-dbt
-          dbt run --profiles-dir . --target $ENV
+          dbt run --select path:models/views --profiles-dir . --target $ENV

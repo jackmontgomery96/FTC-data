@@ -1,4 +1,4 @@
-name: Deploy Snowflake Models
+name: Deploy snowflake tables
 
 on:
   push:

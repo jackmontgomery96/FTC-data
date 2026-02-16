@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as id,
   cast(null as varchar) as type,
@@ -18,4 +16,3 @@ select
   cast(null as varchar) as session_id,
   cast(null as varchar) as custom_title,
   cast(null as date) as occurred_date
-where 1 = 0

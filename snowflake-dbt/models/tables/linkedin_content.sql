@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as content_id,
   cast(null as timestamp) as created_time,
@@ -299,4 +297,3 @@ select
   cast(null as number) as aa_new_chat,
   cast(null as number) as "aa_persisting_cid_-_campaign_code_v149_instances",
   cast(null as varchar) as post_type
-where 1 = 0

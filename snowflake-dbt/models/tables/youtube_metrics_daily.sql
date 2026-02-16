@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as social_platform_id,
   cast(null as varchar) as company_id,
@@ -299,4 +297,3 @@ select
   cast(null as varchar) as "aa_persisting_cid_-_campaign_code_v149_instances",
   cast(null as number) as subscribers_count,
   cast(null as number) as number_of_content
-where 1 = 0

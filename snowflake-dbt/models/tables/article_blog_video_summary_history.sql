@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as source_name,
   cast(null as varchar) as sitecore_id,
@@ -9,4 +7,3 @@ select
   cast(null as number) as video_50_complete_count,
   cast(null as number) as video_75_complete_count,
   cast(null as number) as video_complete_count
-where 1 = 0

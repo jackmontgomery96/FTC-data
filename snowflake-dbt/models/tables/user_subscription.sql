@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as user_identifier,
   cast(null as varchar) as subscribe_at_date,
@@ -106,4 +104,3 @@ select
   cast(null as number) as subscription_n48_indicator,
   cast(null as number) as subscription_n49_indicator,
   cast(null as varchar) as sf_load_date
-where 1 = 0

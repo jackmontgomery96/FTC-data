@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as organization_contact_dl_key,
   cast(null as varchar) as contact_identifier,
@@ -139,4 +137,3 @@ select
   cast(null as varchar) as owner_identifier,
   cast(null as varchar) as zerobounce_status,
   cast(null as varchar) as is_historical_record
-where 1 = 0

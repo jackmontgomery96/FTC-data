@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as date,
   cast(null as varchar) as office,
@@ -14,4 +12,3 @@ select
   cast(null as number) as contact_us_starts,
   cast(null as number) as contact_us_completes,
   cast(null as number) as social_media_channel_clicks
-where 1 = 0

@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as site_id,
   cast(null as varchar) as sitecore_id,
@@ -67,4 +65,3 @@ select
   cast(null as varchar) as randedashboard_name_text,
   cast(null as varchar) as seo_title,
   cast(null as varchar) as seo_description
-where 1 = 0

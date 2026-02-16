@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as sitecore_id,
   cast(null as varchar) as title_text,
@@ -72,4 +70,3 @@ select
   cast(null as varchar) as seo_title,
   cast(null as varchar) as seo_description,
   cast(null as varchar) as article_pdf_url
-where 1 = 0

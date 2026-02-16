@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as sitecore_key,
   cast(null as varchar) as sitecore_evar_id,
@@ -410,4 +408,3 @@ select
   cast(null as varchar) as evar139,
   cast(null as varchar) as post_evar139,
   cast(null as varchar) as dt
-where 1 = 0

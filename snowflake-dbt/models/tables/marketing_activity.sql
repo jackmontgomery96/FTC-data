@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as marketing_activity_dl_key,
   cast(null as number) as activity_log_identifier,
@@ -27,4 +25,3 @@ select
   cast(null as varchar) as etl_load_timestamp,
   cast(null as number) as organization_contact_dl_key,
   cast(null as varchar) as activity_date
-where 1 = 0

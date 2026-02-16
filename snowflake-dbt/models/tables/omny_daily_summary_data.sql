@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as source_name,
   cast(null as varchar) as user_agent_family,
@@ -12,4 +10,3 @@ select
   cast(null as number) as download_count,
   cast(null as date) as etl_load_date,
   cast(null as varchar) as download_date
-where 1 = 0

@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as traffic_date,
   cast(null as varchar) as sitecore_id,
@@ -53,4 +51,3 @@ select
   cast(null as number) as save_success_event_indicator,
   cast(null as varchar) as post_evar88_ua_text,
   cast(null as varchar) as month_start_date
-where 1 = 0

@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as social_platform_id,
   cast(null as varchar) as company_id,
@@ -343,4 +341,3 @@ select
   cast(null as number) as page_media_view_paid,
   cast(null as number) as page_media_view_follower,
   cast(null as number) as page_media_view_non_follower
-where 1 = 0

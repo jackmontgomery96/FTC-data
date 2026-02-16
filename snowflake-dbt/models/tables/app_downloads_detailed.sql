@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as "source type",
   cast(null as varchar) as "source info",
@@ -16,4 +14,3 @@ select
   cast(null as varchar) as "app version",
   cast(null as varchar) as device,
   cast(null as varchar) as "platform version"
-where 1 = 0

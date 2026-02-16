@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as visitor_id,
   cast(null as varchar) as visits,
@@ -343,4 +341,3 @@ select
   cast(null as varchar) as evar87,
   cast(null as varchar) as post_evar87,
   cast(null as varchar) as dt
-where 1 = 0

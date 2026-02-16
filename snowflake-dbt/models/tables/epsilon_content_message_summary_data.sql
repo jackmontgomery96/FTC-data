@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as type,
   cast(null as varchar) as sitecore_id,
@@ -17,4 +15,3 @@ select
   cast(null as number) as click_count,
   cast(null as number) as unique_click_count,
   cast(null as varchar) as sf_load_date
-where 1 = 0

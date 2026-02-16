@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as date,
   cast(null as varchar) as podcast_id,
@@ -17,4 +15,3 @@ select
   cast(null as number) as lifetime_unique_listeners,
   cast(null as number) as average_completion_percent,
   cast(null as number) as average_completion_seconds
-where 1 = 0

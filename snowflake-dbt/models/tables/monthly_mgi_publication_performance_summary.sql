@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as source,
   cast(null as number) as year,
@@ -8,4 +6,3 @@ select
   cast(null as number) as download_success_count,
   cast(null as number) as download_attempt_count,
   cast(null as number) as page_view_count
-where 1 = 0

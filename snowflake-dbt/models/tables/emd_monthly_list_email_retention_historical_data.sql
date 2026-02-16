@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as year,
   cast(null as number) as month_number,
@@ -18,4 +16,3 @@ select
   cast(null as number) as m10_engaged,
   cast(null as number) as m11_engaged,
   cast(null as number) as m12_engaged
-where 1 = 0

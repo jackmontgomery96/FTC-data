@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as source,
   cast(null as number) as traffic_year,
@@ -14,4 +12,3 @@ select
   cast(null as number) as visitor_level_total_time_spent,
   cast(null as number) as visitor_level_download_success_count,
   cast(null as number) as visitor_level_download_attempt_count
-where 1 = 0

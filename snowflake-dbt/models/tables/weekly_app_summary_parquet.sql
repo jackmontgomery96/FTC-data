@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as last_touch_marketing_channel_name,
   cast(null as varchar) as standard_practice_name,
@@ -31,4 +29,3 @@ select
   cast(null as varchar) as practice,
   cast(null as varchar) as source_publication_text,
   cast(null as varchar) as week_start_date
-where 1 = 0

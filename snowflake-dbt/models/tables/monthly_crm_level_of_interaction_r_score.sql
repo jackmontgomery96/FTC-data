@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as contact_identifier,
   cast(null as varchar) as dotcom_flag,
@@ -96,4 +94,3 @@ select
   cast(null as varchar) as associations,
   cast(null as date) as as_of_date,
   cast(null as varchar) as load_month
-where 1 = 0

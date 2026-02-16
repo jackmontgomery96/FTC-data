@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as non_direct_page_view_count,
   cast(null as number) as refresh_page_view_count,
@@ -19,4 +17,3 @@ select
   cast(null as number) as app_save_count,
   cast(null as number) as dotcom_visitor_count,
   cast(null as number) as app_visitor_count
-where 1 = 0

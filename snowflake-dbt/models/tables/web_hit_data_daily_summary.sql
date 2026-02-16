@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as page_view_count,
   cast(null as number) as direct_page_view_count,
@@ -15,4 +13,3 @@ select
   cast(null as varchar) as sitecore_id,
   cast(null as date) as etl_load_date,
   cast(null as varchar) as dt
-where 1 = 0

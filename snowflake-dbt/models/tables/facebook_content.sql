@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as content_id,
   cast(null as timestamp) as created_time,
@@ -365,4 +363,3 @@ select
   cast(null as number) as post_media_view_non_follower,
   cast(null as varchar) as post_type,
   cast(null as varchar) as post_media_type
-where 1 = 0

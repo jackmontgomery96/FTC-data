@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as profile_id,
   cast(null as varchar) as profile_url,
@@ -9,4 +7,3 @@ select
   cast(null as varchar) as person_key,
   cast(null as varchar) as delete_flag,
   cast(null as varchar) as dl_creation_date
-where 1 = 0

@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as organization_account_dl_key,
   cast(null as varchar) as organization_identifier,
@@ -93,4 +91,3 @@ select
   cast(null as number) as taxonomy_type3,
   cast(null as varchar) as taxonomy_type4,
   cast(null as varchar) as load_date
-where 1 = 0

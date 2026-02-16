@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as social_platform_id,
   cast(null as varchar) as company_id,
@@ -283,4 +281,3 @@ select
   cast(null as number) as aa_chatbot_display,
   cast(null as number) as aa_new_chat,
   cast(null as number) as "aa_persisting_cid_-_campaign_code_v149_instances"
-where 1 = 0

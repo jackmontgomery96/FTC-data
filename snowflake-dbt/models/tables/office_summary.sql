@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as pagetime,
   cast(null as varchar) as office,
@@ -55,4 +53,3 @@ select
   cast(null as varchar) as page_name_evar,
   cast(null as number) as scroll_more_than_30_percent_indicator,
   cast(null as varchar) as dt
-where 1 = 0

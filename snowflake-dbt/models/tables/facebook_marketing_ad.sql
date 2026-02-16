@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as ad_id,
   cast(null as varchar) as created_time,
@@ -20,4 +18,3 @@ select
   cast(null as varchar) as native_ad_type,
   cast(null as varchar) as native_url,
   cast(null as varchar) as target_url
-where 1 = 0

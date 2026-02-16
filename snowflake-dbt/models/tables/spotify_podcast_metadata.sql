@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as podcast_id,
   cast(null as varchar) as podcast_name,
@@ -15,4 +13,3 @@ select
   cast(null as varchar) as episode_releasedate,
   cast(null as varchar) as episode_language,
   cast(null as number) as duration
-where 1 = 0

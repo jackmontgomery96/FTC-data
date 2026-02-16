@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as date,
   cast(null as varchar) as office,
@@ -11,4 +9,3 @@ select
   cast(null as number) as unique_visitors,
   cast(null as number) as visits,
   cast(null as number) as total_time_spent
-where 1 = 0

@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as attendee_id,
   cast(null as varchar) as event_id,
@@ -14,4 +12,3 @@ select
   cast(null as varchar) as company,
   cast(null as varchar) as attendee_email_address,
   cast(null as timestamp) as etl_load_date
-where 1 = 0

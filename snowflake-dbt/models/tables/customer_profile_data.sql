@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as atp58_podcast_indicator,
   cast(null as varchar) as is_register_indicator,
@@ -188,4 +186,3 @@ select
   cast(null as float) as consretail_segment_number,
   cast(null as float) as consretail_score_number,
   cast(null as varchar) as sf_load_date
-where 1 = 0

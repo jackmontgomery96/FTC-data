@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as source_name,
   cast(null as varchar) as sitecore_id,
@@ -15,4 +13,3 @@ select
   cast(null as number) as app_unique_visitor_count,
   cast(null as number) as app_save_count,
   cast(null as number) as app_share_count
-where 1 = 0

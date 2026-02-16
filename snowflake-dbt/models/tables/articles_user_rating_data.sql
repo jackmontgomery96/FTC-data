@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as id,
   cast(null as number) as userid,
@@ -12,4 +10,3 @@ select
   cast(null as timestamp) as modifiedat,
   cast(null as timestamp) as etl_load_date,
   cast(null as varchar) as source
-where 1 = 0

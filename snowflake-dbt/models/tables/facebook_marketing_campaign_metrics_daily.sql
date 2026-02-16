@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as campaign_id,
   cast(null as varchar) as date,
@@ -351,4 +349,3 @@ select
   cast(null as varchar) as aa_chatbot_display,
   cast(null as varchar) as aa_new_chat,
   cast(null as varchar) as "aa_persisting_cid_-_campaign_code_v149_instances"
-where 1 = 0

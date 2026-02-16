@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as sitecore_id,
   cast(null as varchar) as last_touch_channel_name,
@@ -33,4 +31,3 @@ select
   cast(null as number) as scroll_80,
   cast(null as number) as year,
   cast(null as number) as month
-where 1 = 0

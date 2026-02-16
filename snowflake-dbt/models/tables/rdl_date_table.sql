@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as row_identifier,
   cast(null as date) as full_date,
@@ -16,4 +14,3 @@ select
   cast(null as number) as quarter,
   cast(null as number) as year,
   cast(null as varchar) as last_day_in_month_identifier
-where 1 = 0

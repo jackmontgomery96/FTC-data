@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as message_identifier,
   cast(null as varchar) as deployment_identifier,
@@ -13,4 +11,3 @@ select
   cast(null as number) as distinct_deliver_customer_key,
   cast(null as number) as article_click_customer_key,
   cast(null as number) as distinct_article_click_customer_key
-where 1 = 0

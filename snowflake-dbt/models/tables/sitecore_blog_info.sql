@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as sitecore_identifier,
   cast(null as varchar) as blog_title_text,
@@ -22,4 +20,3 @@ select
   cast(null as varchar) as hero_image_description,
   cast(null as varchar) as hero_image_source_path,
   cast(null as varchar) as etl_load_date
-where 1 = 0

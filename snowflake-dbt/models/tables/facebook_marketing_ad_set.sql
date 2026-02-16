@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as ad_set_id,
   cast(null as varchar) as native_ad_set_id,
@@ -17,4 +15,3 @@ select
   cast(null as varchar) as created_time,
   cast(null as varchar) as objective,
   cast(null as varchar) as campaign_name
-where 1 = 0

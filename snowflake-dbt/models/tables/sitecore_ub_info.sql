@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as sitecore_id,
   cast(null as varchar) as full_page_url,
@@ -17,4 +15,3 @@ select
   cast(null as varchar) as html_body,
   cast(null as varchar) as etl_load_date,
   cast(null as varchar) as best_guess_publication_date
-where 1 = 0

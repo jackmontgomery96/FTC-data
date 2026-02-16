@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as message_type,
   cast(null as varchar) as message,
@@ -12,4 +10,3 @@ select
   cast(null as varchar) as opt_out_user_count,
   cast(null as float) as opt_out_rate,
   cast(null as varchar) as delivery_date
-where 1 = 0

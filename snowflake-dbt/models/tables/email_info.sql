@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as message_identifier,
   cast(null as varchar) as message_name,
@@ -12,4 +10,3 @@ select
   cast(null as varchar) as n_code,
   cast(null as varchar) as notation_name,
   cast(null as number) as rtm_flag
-where 1 = 0

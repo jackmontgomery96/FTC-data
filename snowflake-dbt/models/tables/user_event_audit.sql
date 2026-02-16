@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as audit_identifier,
   cast(null as number) as auditor_identifier,
@@ -11,4 +9,3 @@ select
   cast(null as varchar) as create_at_date,
   cast(null as varchar) as etl_load_timestamp,
   cast(null as varchar) as sf_load_date
-where 1 = 0

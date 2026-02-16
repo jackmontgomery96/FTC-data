@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as source_name,
   cast(null as number) as year,
@@ -18,4 +16,3 @@ select
   cast(null as number) as unique_30_percent_visitor_count,
   cast(null as varchar) as abbreviate_standard_practice_name,
   cast(null as number) as page_view_count
-where 1 = 0

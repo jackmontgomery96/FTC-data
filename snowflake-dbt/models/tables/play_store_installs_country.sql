@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as active_device_installs,
   cast(null as timestamp) as created_dt,
@@ -17,4 +15,3 @@ select
   cast(null as varchar) as package_name,
   cast(null as varchar) as country,
   cast(null as varchar) as etl_name
-where 1 = 0

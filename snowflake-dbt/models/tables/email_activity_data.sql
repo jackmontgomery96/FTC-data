@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as private_equity_n21_indicator,
   cast(null as number) as public_sector_n22_indicator,
@@ -110,4 +108,3 @@ select
   cast(null as number) as the_daily_read_n46_indicator,
   cast(null as varchar) as action_event_date,
   cast(null as varchar) as sf_load_date
-where 1 = 0

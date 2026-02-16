@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as number) as year,
   cast(null as number) as month_number,
@@ -12,4 +10,3 @@ select
   cast(null as number) as click_rate,
   cast(null as number) as open_rate,
   cast(null as number) as click_to_open_rate
-where 1 = 0

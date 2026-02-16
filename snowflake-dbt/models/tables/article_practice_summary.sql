@@ -1,5 +1,3 @@
-{{ config(materialized='table') }}
-
 select
   cast(null as varchar) as practice_name,
   cast(null as number) as pagetime,
@@ -107,4 +105,3 @@ select
   cast(null as varchar) as url_parameters_evar_text,
   cast(null as varchar) as dt,
   cast(null as varchar) as sf_load_date
-where 1 = 0

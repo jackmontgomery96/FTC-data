@@ -2,7 +2,15 @@
 
 WITH visitor_data AS (
   SELECT
-    visitors,
+    dt,
+    newsletter_name,
+    campaign_id_evar_text,
+    sitecore_evar_id,
+    type,
+    title_text,
+    publication_date,
+    BusinessGroup,
+    COUNT(DISTINCT visitor_id) AS visitors,
     SUM(PV) AS PV
   FROM (
   SELECT
@@ -130,6 +138,9 @@ WITH visitor_data AS (
         )
       ) OR post_evar88 IS NULL
     )
-) X
+  ) X
 WHERE newsletter_name <> 'Other'
 GROUP BY dt, newsletter_name, campaign_id_evar_text, sitecore_evar_id, type, title_text, publication_date, BusinessGroup
+)
+
+SELECT * FROM visitor_data

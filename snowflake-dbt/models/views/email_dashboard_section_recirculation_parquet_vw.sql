@@ -2,7 +2,7 @@
 
 WITH valid_pages AS (
     SELECT DISTINCT page_evar_name
-    FROM web_hit_data web
+    FROM {{ ref('web_hit_data') }} web
     LEFT JOIN (
         SELECT DISTINCT
               sitecore_id,
@@ -13,7 +13,7 @@ WITH valid_pages AS (
                     WHEN source_name = 'McKinsey Health Institute' THEN 'McKinsey Health Institute'
                     ELSE 'Practice articles'
               END AS sitecore_section1
-        FROM article_info
+        FROM {{ ref('article_info') }}
         WHERE LOWER(content_type) IN ('article', 'article - about us')
     ) art 
       ON art.sitecore_id = web.sitecore_evar_id
@@ -64,7 +64,7 @@ SELECT
       section,
       newsletter_name,
       SUM(page_view_count - (direct_page_view_count + refreshed_page_view_count)) AS recirculation_count
-FROM email_dashboard_email_reads_section_parquet_vw
+FROM {{ ref('email_dashboard_email_reads_section_parquet_vw') }}
 WHERE previous_page_evar_text IN (SELECT page_evar_name FROM valid_pages)
   AND previous_page_evar_text <> ''
 GROUP BY dt, section, newsletter_name

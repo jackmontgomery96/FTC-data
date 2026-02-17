@@ -42,7 +42,7 @@ WITH sign_in_attempt_users AS (
       dt,
       operating_system,
       visitor_id
-    FROM Sign_in_users
+    FROM sign_in_attempt_users
     UNION ALL
     SELECT
       dt,

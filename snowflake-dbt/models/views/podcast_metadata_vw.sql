@@ -1,11 +1,11 @@
 {{ config(materialized='view') }}
 
-WITH metadata AS (
+WITH omny_meta AS (
     SELECT
       program_name,
       TRIM(clip_title) AS clip_title
     FROM
-      OMNY_DAILY_SUMMARY_DATA
+      {{ ref('omny_daily_summary_data') }}
   ),
 
   apple_meta AS (

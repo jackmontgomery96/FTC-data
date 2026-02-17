@@ -1,4 +1,4 @@
-{{ config(materialized='view') }}
+{{ config(materialized='view', enabled=false) }}
 
 WITH deployment_data AS (
   SELECT
@@ -15,7 +15,7 @@ WITH deployment_data AS (
         CASE WHEN eadata.action_type_name = 'SpamComplaint' THEN eadata.customer_key_identifier ELSE NULL END AS spam_customer_key,
         CASE WHEN eadata.action_type_name = 'Undelivered' THEN eadata.customer_key_identifier ELSE NULL END AS undeliver_customer_key
     FROM email_activity_data AS eadata
-    LEFT JOIN EMD_MESSAGE_TO_CAMPAIGN_MAPPING_TABLE mct
+    LEFT JOIN {{ ref('emd_message_to_campaign_mapping_vw') }} mct
       ON eadata.DEPLOYMENT_IDENTIFIER = mct.DEPLOYMENT_IDENTIFIER
     WHERE TRIM(LOWER(eadata.action_type_name)) <> 'botopen'
       AND eadata.action_event_date >= '2025-01-01'
@@ -51,7 +51,7 @@ email_agg AS (
         COUNT(isp_unsub_customer_key) AS isp_unsub_count,
         COUNT(email_link_unsub_customer_key) AS email_link_unsub_count,
         COUNT(undeliver_customer_key) AS undeliver_unsub_count
-    FROM email_activity
+    FROM {{ ref('email_activity_data') }}
     GROUP BY message_name, message_identifier, deployment_identifier
 ),
 

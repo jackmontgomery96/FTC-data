@@ -5,18 +5,18 @@ WITH
    SELECT
      replace(replace(sitecore_evar_id, '}', ''), '{', '') AS sitecore_id,
      psid_evar_id AS user_identifier
-   FROM web_hit_data
+   FROM {{ ref('web_hit_data') }}
    WHERE exclude_hit = 0 AND hit_source NOT IN (5, 7, 8, 9)
 ) 
 , meta_data AS (
    SELECT DISTINCT sitecore_id, title_text
-   FROM article_info
+   FROM {{ ref('article_info') }}
    UNION ALL
    SELECT DISTINCT sitecore_identifier AS sitecore_id, blog_title_text AS title_text
-   FROM sitecore_blog_info
+   FROM {{ ref('sitecore_blog_info') }}
    UNION ALL
    SELECT DISTINCT sitecore_id, title AS title_text
-   FROM sitecore_ub_info
+   FROM {{ ref('sitecore_ub_info') }}
 ) 
 , article_data_cl AS (
    SELECT DISTINCT
@@ -42,7 +42,7 @@ SELECT DISTINCT
     ELSE 'C-Level Executives (uncategorised)'
   END AS title,
   COUNT(DISTINCT rs.contact_identifier) AS contacts
-FROM crm_level_of_interaction_r_score rs
+FROM {{ ref('crm_level_of_interaction_r_score') }} rs
 INNER JOIN article_data_cl ma ON ma.email_text = rs.email_address
 WHERE rs.job_level LIKE '%C-Suite%'
   AND rs.organization_name <> 'organization unknown'

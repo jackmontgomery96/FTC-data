@@ -31,7 +31,7 @@ SELECT
     , 2)
   END AS indirect_open_rate
 FROM airship_rtds_data_vw av
-INNER JOIN all_send_messages sm
+INNER JOIN distinct_messages sm
   ON av.message = sm.message AND av.occurred_date = sm.occurred_date
 WHERE av.detailed_event_type IN ('SEND', 'INDIRECT_OPEN_BASE', 'DIRECT_OPEN')
 GROUP BY av.occurred_date, av.message, av.device_type

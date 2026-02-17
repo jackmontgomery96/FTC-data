@@ -20,7 +20,7 @@ campagin_mapping AS (
         m.email_sub_category,
         m.email_category
     FROM filtered_email e
-    LEFT JOIN emd_message_to_campaign_mapping_table m
+    LEFT JOIN {{ ref('emd_message_to_campaign_mapping_vw') }} m
         ON e.deployment_identifier = m.deployment_identifier
 ),
 email_daily_scorecard AS (

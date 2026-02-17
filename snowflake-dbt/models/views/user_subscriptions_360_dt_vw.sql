@@ -1,9 +1,9 @@
 {{ config(materialized='view') }}
 
 SELECT
-  dt,
+  UPDATE_AT_DATE as dt,
   CASE
-    WHEN subscription_date IS NOT NULL AND subscription_date <> '' THEN CAST(subscription_date AS DATE)
+    WHEN subscribe_at_date IS NOT NULL AND subscribe_at_date <> '' THEN CAST(subscribe_at_date AS DATE)
     ELSE NULL
   END AS subscription_date_formatted,
     EMAIL_TEXT,
@@ -34,4 +34,4 @@ SELECT
     AUDITEE_IDENTIFIER,
     CLIENT_IDENTIFIER,
     EVENT_TEXT
-FROM user_subscriptions_360_vw
+FROM {{ ref('user_subscriptions_360_vw') }}

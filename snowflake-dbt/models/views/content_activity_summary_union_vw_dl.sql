@@ -1,23 +1,23 @@
 {{ config(materialized='view') }}
 
-WITH DATE_RANGE AS (
+WITH WEEK_MONTH_DATE AS (
     SELECT
       DATEADD(day, -7, WEEK_BEGIN_DATE) AS PREV_WEEK_BEGIN_DATE,
       DATEADD(day, -1, WEEK_BEGIN_DATE) AS PREV_WEEK_END_DATE,
       DATEADD(month, -1, DATE_TRUNC(month, CURRENT_DATE())) AS PREV_MONTH_BEGIN_DATE,
       DATEADD(day, -1, DATE_TRUNC(month, CURRENT_DATE())) AS PREV_MONTH_END_DATE,
       FULL_DATE
-    FROM RDL_DATE_TABLE
+    FROM {{ ref('rdl_date_table') }}
     WHERE FULL_DATE = CURRENT_DATE()
   ),
   DAILY_SOCIAL_SHARE AS (
-    SELECT * FROM CONTENT_PERFORMANCE_SOCIAL_SHARE_SUMMARY_VW_DL
+    SELECT * FROM {{ ref('content_performance_social_share_summary_vw_dl') }}
   ),
   DAILY_ARTICLE_BLOG_VISITOR_DETAIL AS (
-    SELECT * FROM CONTENT_PERFORMANCE_VISITOR_VW_DL
+    SELECT * FROM {{ ref('content_performance_visitor_vw_dl') }}
   ),
   DAILY_ARTICLE_BLOG_ENGAGEMENT AS (
-    SELECT * FROM CONTENT_PERFORMANCE_ENGAGEMENT_SUMMARY_VW_DL
+    SELECT * FROM {{ ref('content_performance_engagement_summary_vw_dl') }}
   ),
   YEARLY_SOCIAL_SHARE_COUNT AS (
     SELECT

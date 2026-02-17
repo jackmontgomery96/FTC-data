@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-WITH date_ranges AS (
+WITH week_month_date AS (
     SELECT
       DATEADD(day, -7, week_begin_date) AS prev_week_begin_date,
       DATEADD(day, -1, week_begin_date) AS prev_week_end_date,
@@ -8,7 +8,7 @@ WITH date_ranges AS (
       DATEADD(month, -3, DATE_TRUNC(month, CURRENT_DATE())) AS prev_3_month_begin_date,
       DATEADD(day, -1, DATE_TRUNC(month, CURRENT_DATE())) AS prev_month_end_date,
       full_date
-    FROM rdl_date_table
+    FROM {{ ref('rdl_date_table') }}
     WHERE full_date = CURRENT_DATE()
   ),
 
@@ -28,7 +28,7 @@ WITH date_ranges AS (
       apple_completion,
       spotify_plays,
       spotify_completion
-    FROM podcast_daily_summary_vw
+    FROM {{ ref('podcast_daily_summary_vw') }}
   ),
 
   yearly_podcast AS (

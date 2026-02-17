@@ -1,12 +1,12 @@
 {{ config(materialized='view') }}
 
-WITH organization_domain_data AS (
+WITH domain_reference_data AS (
     SELECT DISTINCT
       organization_domain_reference_dl_key AS organization_domain_reference_dl_key_tgt,
       account_identifier,
       domain_name
     FROM
-      organization_domain_reference_history
+      {{ ref('organization_domain_reference_history') }}
   ),
   organization_account_data AS (
     SELECT DISTINCT
@@ -15,7 +15,7 @@ WITH organization_domain_data AS (
       client_opportunity_map_indicator,
       website_domain_name AS domain_name
     FROM
-      organization_account
+      {{ ref('organization_account') }}
     WHERE
       organization_identifier <> '001o000000HWZKJAA5'
   ),

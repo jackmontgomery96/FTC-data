@@ -1,10 +1,10 @@
 {{ config(materialized='view') }}
 
-WITH podcast_data AS (
+WITH apple_meta_followers AS (
     SELECT DISTINCT
       podcast_id,
       podcast_name
-    FROM apple_podcast_metadata
+    FROM {{ ref('apple_podcast_metadata') }}
   ),
   spotify_metadata_ranked AS (
     SELECT *,

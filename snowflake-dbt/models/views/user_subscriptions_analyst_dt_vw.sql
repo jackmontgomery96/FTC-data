@@ -43,4 +43,4 @@ SELECT
         ELSE NULL
     END AS CREATE_AT_DATE,
     EVENT_TEXT
-FROM USER_SUBSCRIPTIONS_ANALYST_VW
+FROM {{ ref('user_subscriptions_analyst_vw') }}

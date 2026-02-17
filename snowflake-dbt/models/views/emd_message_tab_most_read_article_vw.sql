@@ -1,8 +1,16 @@
 {{ config(materialized='view') }}
 
-WITH article_data AS (
-  SELECT
-    campaign_name,
+WITH email_activity AS (
+    SELECT
+        eadata.message_identifier,
+        eadata.deployment_identifier,
+        eadata.customer_key_identifier,
+        eadata.message_name,
+        eadata.email_address_text,
+        eadata.action_event_date,
+        eadata.tag_m_text,
+        eadata.subject_line_text,
+        SPLIT_PART(mct.CAMPAIGN_IDENTIFIER, '-', 1) AS campaign_name,
         mct.EMAIL_CATEGORY           AS mct_category_name,
         mct.EMAIL_SUB_CATEGORY       AS mct_email_sub_category,
         mct.CAMPAIGN_IDENTIFIER      AS mct_campaign_identifier,
@@ -14,8 +22,8 @@ WITH article_data AS (
         CASE WHEN eadata.action_type_name = 'Delivered' THEN eadata.customer_key_identifier ELSE NULL END AS deliver_customer_key,
         CASE WHEN eadata.action_type_name = 'SpamComplaint' THEN eadata.customer_key_identifier ELSE NULL END AS spam_customer_key,
         CASE WHEN eadata.action_type_name = 'Undelivered' THEN eadata.customer_key_identifier ELSE NULL END AS undeliver_customer_key
-    FROM email_activity_data AS eadata
-    LEFT JOIN emd_message_to_campaign_mapping_vw mct
+    FROM {{ ref('email_activity_data') }} AS eadata
+    LEFT JOIN {{ ref('emd_message_to_campaign_mapping_vw') }} mct
       ON eadata.DEPLOYMENT_IDENTIFIER = mct.DEPLOYMENT_IDENTIFIER
     WHERE TRIM(LOWER(eadata.action_type_name)) <> 'botopen'
       AND eadata.action_event_date >= '2026-01-01'

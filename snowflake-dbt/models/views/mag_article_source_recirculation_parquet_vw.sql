@@ -1,8 +1,8 @@
 {{ config(materialized='view') }}
 
-WITH recirculation_data AS (
+WITH weekly_dotcom AS (
   SELECT DISTINCT page_evar_name
-  FROM monthly_dotcom_summary_parquet
+  FROM {{ ref('monthly_dotcom_summary_parquet') }}
   WHERE
     LOWER(user_server) IN (
       'www.mckinsey.com',

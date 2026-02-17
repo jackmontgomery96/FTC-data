@@ -1,7 +1,11 @@
 {{ config(materialized='view') }}
 
 SELECT
-  page_type,
+    traffic_date,
+    office_name,
+    country_name,
+    last_touch_channel_name,
+    page_type,
     office_traffic_type,
     page_view_count,
     visitor_count,

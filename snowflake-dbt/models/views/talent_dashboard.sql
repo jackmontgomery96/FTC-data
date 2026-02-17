@@ -1,7 +1,7 @@
 {{ config(materialized='view') }}
 
 SELECT
-        report_date,
+        dt as report_date,
         visitor_id,
         CASE 
             WHEN psid_evar_id IS NULL THEN 
@@ -65,5 +65,5 @@ SELECT
               'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.6422.78 Safari/537.36', 
               'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.58 Mobile Safari/537.36 (compatible; Google-CloudVertexBot; +)'
           ) 
-          OR post_evar88 IS NULL )
+          OR post_evar88 IS NULL
       )

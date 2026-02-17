@@ -1,13 +1,13 @@
 {{ config(materialized='view') }}
 
-WITH practice_data AS (
+WITH practice_reference AS (
     SELECT DISTINCT
          practice_name,
          practice_slug
     FROM (
         SELECT *,
             ROW_NUMBER() OVER (PARTITION BY practice_slug ORDER BY practice_id DESC) AS rn
-        FROM web_practice
+        FROM {{ ref('web_practice') }}
     ) a
     WHERE practice_slug <> ''
       AND a.rn = 1
@@ -20,18 +20,7 @@ profile_practice AS (
         WHERE practice_slug <> ''
         GROUP BY practice_slug, profile_url
     ) s
-    INNER JOIN practice_data t ON s.practice_slug = t.practice_slug
-  )
-            FROM (
-                SELECT *,
-                    ROW_NUMBER() OVER (PARTITION BY practice_slug ORDER BY practice_id DESC) AS rn
-                FROM web_practice
-            ) a
-            WHERE a.rn = 1
-        ) p
-        WHERE practice_slug <> ''
-    ) t ON s.practice_slug = t.practice_slug
-    GROUP BY s.profile_url, t.practice_name
+    INNER JOIN practice_reference t ON s.practice_slug = t.practice_slug
 ),
 article_practice AS (
     SELECT

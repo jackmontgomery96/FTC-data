@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH base AS (
     SELECT
         CAST(week_start_date AS DATE) AS week_start_date,
         sitecore_id,
@@ -37,7 +37,7 @@
                 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.69 Mobile Safari/537.36 (compatible; Google-CloudVertexBot; +https://cloud.google.com/enterprise-search)',
                 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.36 Safari/537.36',
                 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.6422.78 Safari/537.36',
-                'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.58 Mobile Safari/537.36 (compatible; Google-CloudVertexBot; +https://cloud.google.com/enterprise-search)'
+        'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.58 Mobile Safari/537.36 (compatible; Google-CloudVertexBot; +https://cloud.google.com/enterprise-search)'
               )
         )
         AND CAST(week_start_date AS DATE) BETWEEN
@@ -50,7 +50,7 @@ v AS (
         week_start_date,
         sitecore_id,
         COUNT(DISTINCT visitor_id) AS total_visitor_count,
-        SUM(page_view)          AS total_page_view
+        SUM(page_view) AS total_page_view
     FROM base
     GROUP BY week_start_date, sitecore_id
 ),

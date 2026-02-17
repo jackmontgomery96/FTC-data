@@ -1,4 +1,4 @@
-{{ config(materialized='view') }}
+{{ config(materialized='view', enabled=false) }}
 
 WITH unified_visitor_data AS (
     SELECT DISTINCT

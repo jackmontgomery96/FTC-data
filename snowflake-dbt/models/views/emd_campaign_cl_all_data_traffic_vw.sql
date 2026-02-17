@@ -2,7 +2,7 @@
 
 WITH cl_Traffic_Raw AS (
   SELECT
-    BusinessGroup,
+    COALESCE(d.organization_name, 'Unknown') AS BUSINESSGROUP,
        visitor_id,
        dt,
      sitecore_evar_id,
@@ -15,7 +15,7 @@ WITH cl_Traffic_Raw AS (
      lower(trim(site_section_4_evar_name)) AS _site_section_4_evar_name_trim,
      page_url_text
    FROM
-     (WEB_HIT_DATA w
+     ({{ ref('web_hit_data') }} w
    LEFT JOIN (
       SELECT *
       FROM
@@ -26,14 +26,14 @@ WITH cl_Traffic_Raw AS (
            o.client_opportunity_map_indicator,
            row_number() OVER (PARTITION BY domain_name ORDER BY o.client_opportunity_map_indicator DESC) AS rn
          FROM
-           (organization_domain_reference d
+           ({{ ref('organization_domain_reference') }} d
          INNER JOIN (
             SELECT
               organization_name,
               organization_identifier,
               (CASE WHEN (organization_identifier IN ('0018X00003EQ3uvQAD', '001o000000DiLKWAA3', '001o000000xG6WUAA0')) THEN 0 ELSE client_opportunity_map_indicator END) AS client_opportunity_map_indicator
             FROM
-              organization_account
+              {{ ref('organization_account') }}
          )  o ON (o.organization_identifier = d.account_identifier))
       )  t
       WHERE (rn = 1)

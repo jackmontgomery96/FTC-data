@@ -1,7 +1,7 @@
 {{ config(materialized='view') }}
 
 SELECT
-    d.week_start_date,
+    DATE_TRUNC('week', d.full_date) AS week_start_date,
     SUM(CASE WHEN w.post_page_event = 0 THEN 1 ELSE 0 END) AS page_views
 FROM
     WEB_HIT_DATA w
@@ -36,5 +36,7 @@ WHERE
             'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.58 Mobile Safari/537.36 (compatible; Google-CloudVertexBot; +https://cloud.google.com/enterprise-search)'
         )
         OR w.post_evar88 IS NULL
-    ) AND NOT (ai.url_text LIKE '%in-the-news%') AND LOWER(ai.content_type) = 'article'
-GROUP BY d.week_begin_date
+    ) 
+    AND NOT (ai.url_text LIKE '%in-the-news%') 
+    AND LOWER(ai.content_type) = 'article'
+GROUP BY DATE_TRUNC('week', d.full_date)

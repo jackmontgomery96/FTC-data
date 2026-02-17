@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-(
+WITH nullpsid AS (
     SELECT DISTINCT
         a.visitor_id,
         CAST(a.psid_evar_id AS STRING) AS user_identifier
@@ -85,7 +85,7 @@ historicaldata AS (
 considerpsidlessthanequalto2 AS (
     SELECT
         visitor_id,
-        COUNT(DISTINCT psidnew)
+        COUNT(DISTINCT psidnew) AS psid_count
     FROM historicaldata
     GROUP BY visitor_id
     HAVING COUNT(DISTINCT psidnew) <= 2 AND COUNT(DISTINCT psidnew) > 0
@@ -94,4 +94,5 @@ SELECT DISTINCT
     hd.visitor_id,
     hd.psidnew AS user_identifier
 FROM historicaldata hd
-WHERE psidnew <> ''
+INNER JOIN considerpsidlessthanequalto2 fid ON hd.visitor_id = fid.visitor_id
+WHERE hd.psidnew <> ''

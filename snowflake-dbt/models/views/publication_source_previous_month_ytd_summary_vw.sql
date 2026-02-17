@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-WITH date_params AS (
+WITH date_range AS (
     SELECT
       DATE_TRUNC('year', DATEADD('month', -1, CURRENT_DATE())) AS cur_yr_start,
       DATEADD('day', -1, DATE_TRUNC('month', CURRENT_DATE())) AS cur_yr_end,
@@ -22,8 +22,8 @@ WITH date_params AS (
       ) AS section,
       w.dt
     FROM
-      article_practice_summary AS w
-      INNER JOIN ARTICLE_INFO AS s ON w.sitecore_id = s.sitecore_id
+      {{ ref('article_practice_summary') }} AS w
+      INNER JOIN {{ ref('article_info') }} AS s ON w.sitecore_id = s.sitecore_id
     WHERE
       w.sitecore_id <> ''
       AND LOWER(TRIM(w.site_section_2_name)) <> 'alumni'

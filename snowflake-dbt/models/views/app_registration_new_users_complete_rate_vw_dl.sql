@@ -24,7 +24,7 @@ started_registration_users AS (
         a.visitor_id,
         COALESCE(os_map.operating_system_name, 'Others') AS operating_system
     FROM app_hit_data a
-    LEFT JOIN operating_systems_map os_map
+    LEFT JOIN operating_system os_map
         ON a.operating_system = os_map.operating_systems_id
     WHERE
         exclude_hit = 0

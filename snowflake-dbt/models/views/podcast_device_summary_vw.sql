@@ -1,7 +1,9 @@
 {{ config(materialized='view') }}
 
 WITH
-  web_data AS (
+PODCAST_DEVICE AS (
+    WITH
+    web_data AS (
         SELECT
             dt,
             title_Text AS episode_name,
@@ -9,9 +11,9 @@ WITH
             SUM(CASE WHEN on_site_audio_play_event_indicator = 1 THEN 1 ELSE 0 END) AS audio_play,
             SUM(CASE WHEN on_site_audio_75percent_event_indicator = 1 THEN 1 ELSE 0 END) AS audio_75_complete
         FROM
-            WEB_HIT_DATA AS w
+            {{ ref('web_hit_data') }} AS w
         INNER JOIN
-            ARTICLE_INFO AS a ON (w.sitecore_evar_id = a.sitecore_id)
+            {{ ref('article_info') }} AS a ON (w.sitecore_evar_id = a.sitecore_id)
         WHERE
             dt >= '2023-01-01'
             AND exclude_hit = 0
@@ -28,7 +30,7 @@ WITH
             device_type,
             SUM(download_count) AS download_count
         FROM
-            OMNY_DAILY_SUMMARY_DATA
+            {{ ref('omny_daily_summary_data') }}
         WHERE
             download_date >= '2023-01-01'
         GROUP BY
@@ -58,7 +60,7 @@ PERIOD_NUMBER_PODCAST AS (
             DATEADD('day', -1, DATE_TRUNC('month', CURRENT_DATE())) AS prev_month_end_date,
             full_date
         FROM
-            RDL_DATE_TABLE
+            {{ ref('rdl_date_table') }}
         WHERE
             full_date = CURRENT_DATE()
     ),
@@ -103,7 +105,7 @@ PERIOD_NUMBER_PODCAST AS (
         FROM
             daily_podcast
         LEFT JOIN
-            RDL_DATE_TABLE ON CAST(full_date AS VARCHAR) = CAST(traffic_date AS VARCHAR)
+            {{ ref('rdl_date_table') }} ON CAST(full_date AS VARCHAR) = CAST(traffic_date AS VARCHAR)
         GROUP BY
             YEAR(CAST(traffic_date AS DATE)), quarter, episode_name, traffic_date, device_type
     ),
@@ -118,7 +120,7 @@ PERIOD_NUMBER_PODCAST AS (
             SUM(audio_play) AS audio_play
         FROM
             daily_podcast
-        CROSS JOIN -- Use CROSS JOIN as there is no join condition specified in the original query
+        CROSS JOIN
             week_month_date
         WHERE
             CAST(traffic_date AS DATE) >= prev_month_begin_date
@@ -190,10 +192,9 @@ SELECT
     p.download_count,
     p.audio_play
 FROM
-    period_number_podcast AS p
+    PERIOD_NUMBER_PODCAST AS p
 LEFT JOIN
-    PODCAST_METADATA_VW AS pm ON LOWER(p.episode_name) = LOWER(pm.episode_name)
--- The ORDER BY clause is moved to the final SELECT statement
+    {{ ref('podcast_metadata_vw') }} AS pm ON LOWER(p.episode_name) = LOWER(pm.episode_name)
 ORDER BY
     time_period_number DESC,
     episode_name ASC

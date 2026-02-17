@@ -179,7 +179,7 @@ web_hit_metrics_final AS (
         ON a.dt = b.dt 
         AND a.device_type = b.device_type 
         AND a.newsletter_name = b.newsletter_name
-    LEFT JOIN emd_device_cl_web_data_vw cl_data 
+    LEFT JOIN {{ ref('emd_device_cl_web_data_vw') }} cl_data 
         ON a.dt = cl_data.dt 
         AND a.device_type = cl_data.device_type 
         AND a.newsletter_name = cl_data.newsletter_name

@@ -92,13 +92,13 @@ user_subscriptions AS (
     SELECT DISTINCT
         user_identifier,
         email_text
-    FROM user_subscriptions_360_vw
+    FROM {{ ref('user_subscriptions_360_vw') }}
 ),
 
 client_link AS (
     SELECT 
         cl.email_address_text AS cl_email_address_text
-    FROM clientlink_data_360_vw cl
+    FROM {{ ref('clientlink_data_360_vw') }} cl
 ),
 
 joining_data_cte AS (

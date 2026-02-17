@@ -1,6 +1,6 @@
-{{ config(materialized='view') }}
+{{ config(materialized='view', enabled=false) }}
 
-(
+WITH visitor_base AS (
    SELECT DISTINCT visitor_id
    FROM web_hit_data a
    WHERE (

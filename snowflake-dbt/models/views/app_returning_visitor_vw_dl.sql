@@ -36,5 +36,5 @@ SELECT
     a.visitor_id,
     b.Operating_system_name
 FROM app_returning_visitor a
-LEFT JOIN operating_system b
+LEFT JOIN operating_system_mapping b
     ON a.operating_system = b.operating_systems_id

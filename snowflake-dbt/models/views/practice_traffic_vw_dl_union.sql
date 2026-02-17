@@ -1,11 +1,10 @@
 {{ config(materialized='view') }}
 
+WITH max_date AS (
 SELECT
-  MAX(date)
+  MAX(date) AS max_control_date
 FROM web_load_control_file
 )
-
-UNION
 
 SELECT
   TO_DATE(date) AS traffic_date,

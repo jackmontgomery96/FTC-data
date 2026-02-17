@@ -23,7 +23,7 @@ WITH email_activity AS (
         CASE WHEN eadata.action_type_name = 'SpamComplaint' THEN eadata.customer_key_identifier ELSE NULL END AS spam_customer_key,
         CASE WHEN eadata.action_type_name = 'Undelivered' THEN eadata.customer_key_identifier ELSE NULL END AS undeliver_customer_key
     FROM email_activity_data AS eadata
-    LEFT JOIN emd_message_to_campaign_mapping_vw mct
+    LEFT JOIN {{ ref('emd_message_to_campaign_mapping_vw') }} mct
       ON eadata.DEPLOYMENT_IDENTIFIER = mct.DEPLOYMENT_IDENTIFIER
     WHERE TRIM(LOWER(eadata.action_type_name)) <> 'botopen'
       AND eadata.action_event_date >= '2021-01-01'

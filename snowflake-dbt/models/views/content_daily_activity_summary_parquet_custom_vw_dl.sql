@@ -1,11 +1,12 @@
 {{ config(materialized='view') }}
 
-WITH content_types AS (
+WITH
+  metadata_info AS (
     SELECT
       'Article' AS type,
       sitecore_id,
       title_text
-    FROM article_info
+    FROM {{ ref('article_info') }}
     WHERE title_text <> ''
     UNION ALL
     SELECT
@@ -16,14 +17,14 @@ WITH content_types AS (
       END AS type,
       sitecore_identifier AS sitecore_id,
       blog_title_text AS title_text
-    FROM sitecore_blog_info
+    FROM {{ ref('sitecore_blog_info') }}
     WHERE blog_title_text <> ''
     UNION ALL
     SELECT
       'UB_Page' AS type,
       sitecore_id,
       TRIM(title) AS title_text
-    FROM sitecore_ub_info
+    FROM {{ ref('sitecore_ub_info') }}
     WHERE title <> ''
       AND (
         content_type_name IN ('Article', 'Article - About Us', 'Featured insights', 'MQ page', 'Impact Story', 'Impact Stories', 'Report', 'MGI page', 'Case Study', 'Case Studies')
@@ -35,7 +36,7 @@ WITH content_types AS (
     SELECT
       sitecore_evar_id,
       SUM(article_page_view_count) AS app_page_view_count
-    FROM app_hit_data_daily_summary a
+    FROM {{ ref('app_hit_data_daily_summary') }} a
     INNER JOIN metadata_info m ON a.sitecore_evar_id = m.sitecore_id
     GROUP BY sitecore_evar_id
   ),
@@ -43,7 +44,7 @@ WITH content_types AS (
     SELECT
       a.sitecore_id,
       SUM(CASE WHEN post_page_event = 0 THEN 1 ELSE 0 END) AS page_view_count
-    FROM article_practice_summary a
+    FROM {{ ref('article_practice_summary') }} a
     INNER JOIN metadata_info m ON a.sitecore_id = m.sitecore_id
     WHERE a.sitecore_id <> ''
       AND exclude_hit = 0
@@ -78,7 +79,7 @@ WITH content_types AS (
     LEFT JOIN app_hit d ON ai.sitecore_id = d.sitecore_evar_id
     LEFT JOIN (
       SELECT *
-      FROM article_blog_activity_summary_history
+      FROM {{ ref('article_blog_activity_summary_history') }}
     ) aa ON aa.sitecore_id = ai.sitecore_id
   )
 SELECT
@@ -86,4 +87,4 @@ SELECT
   w.page_view_count AS lifetime_page_views,
   a.*
 FROM web_app_pv w
-LEFT JOIN content_daily_summary_parquet_vw a ON w.sitecore_id = a.sitecore_id
+LEFT JOIN {{ ref('content_daily_summary_parquet_vw') }} a ON w.sitecore_id = a.sitecore_id

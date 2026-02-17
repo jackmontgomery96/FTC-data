@@ -26,7 +26,7 @@ FROM (
         INNER JOIN organization_contact oc
             ON us.email_text = oc.email_address_text
            AND oc.contact_record_type_name = 'Public Contact'
-        INNER JOIN crm_level_of_interaction_r_score rs
+        INNER JOIN {{ ref('crm_level_of_interaction_r_score') }} rs
             ON LOWER(us.email_text) = LOWER(rs.email_address)
     WHERE
         length(vp.user_identifier) > 5

@@ -1,15 +1,19 @@
 {{ config(materialized='view') }}
 
 SELECT
-  page_type,
-  practice_traffic_type,
-  page_view_count,
-  visitor_count,
-  visit_count,
-  total_time_spent_count,
-  contact_us_start_count,
-  contact_us_complete_count,
-  social_media_channel_click_count
+    traffic_date,
+    practice_name,
+    country_name,
+    last_touch_channel_name,
+    page_type,
+    practice_traffic_type,
+    page_view_count,
+    visitor_count,
+    visit_count,
+    total_time_spent_count,
+    contact_us_start_count,
+    contact_us_complete_count,
+    social_media_channel_click_count
 FROM practice_detail_vw_dl
 WHERE traffic_date IN (
   SELECT DISTINCT date

@@ -1,4 +1,4 @@
-{{ config(materialized='view') }}
+{{ config(materialized='view', enabled=false) }}
 
 WITH web_hit_data_cte AS (
     SELECT 

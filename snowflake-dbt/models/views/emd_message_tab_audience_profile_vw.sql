@@ -24,8 +24,8 @@ WITH email_activity AS (
         CASE WHEN eadata.action_type_name = 'Delivered' THEN eadata.customer_key_identifier ELSE NULL END AS deliver_customer_key,
         CASE WHEN eadata.action_type_name = 'SpamComplaint' THEN eadata.customer_key_identifier ELSE NULL END AS spam_customer_key,
         CASE WHEN eadata.action_type_name = 'Undelivered' THEN eadata.customer_key_identifier ELSE NULL END AS undeliver_customer_key
-    FROM email_activity_data AS eadata
-    LEFT JOIN emd_message_to_campaign_mapping_vw mct
+    FROM {{ ref('email_activity_data') }} AS eadata
+    LEFT JOIN {{ ref('emd_message_to_campaign_mapping_vw') }} mct
       ON eadata.DEPLOYMENT_IDENTIFIER = mct.DEPLOYMENT_IDENTIFIER
     WHERE TRIM(LOWER(eadata.action_type_name)) <> 'botopen'
       AND eadata.action_event_date >= '2024-01-01'
@@ -126,23 +126,23 @@ sp.value     AS sponsor_name,
 se.value     AS sender_name,
 loc.value    AS location_name
 FROM email_info_metrics a
-LEFT JOIN EMD_CID_CODE_VALUE_MAPPING ch
+LEFT JOIN {{ ref('emd_cid_code_value_mapping') }} ch
     ON ch.code = SPLIT_PART(a.mct_campaign_identifier, '-', 2)
    AND ch.type_name = 'Channel'
 
-LEFT JOIN EMD_CID_CODE_VALUE_MAPPING sub
+LEFT JOIN {{ ref('emd_cid_code_value_mapping') }} sub
     ON sub.code = SPLIT_PART(a.mct_campaign_identifier, '-', 3)
    AND sub.type_name = 'Sub - Channel'
 
-LEFT JOIN EMD_CID_CODE_VALUE_MAPPING sp
+LEFT JOIN {{ ref('emd_cid_code_value_mapping') }} sp
     ON sp.code = SPLIT_PART(a.mct_campaign_identifier, '-', 4)
    AND sp.type_name = 'Sponsor'
 
-LEFT JOIN EMD_CID_CODE_VALUE_MAPPING se
+LEFT JOIN {{ ref('emd_cid_code_value_mapping') }} se
     ON se.code = SPLIT_PART(a.mct_campaign_identifier, '-', 5)
    AND se.type_name = 'Sender'
 
-LEFT JOIN EMD_CID_CODE_VALUE_MAPPING loc
+LEFT JOIN {{ ref('emd_cid_code_value_mapping') }} loc
     ON loc.code = SPLIT_PART(a.mct_campaign_identifier, '-', 6)
    AND loc.type_name = 'Location'
 )

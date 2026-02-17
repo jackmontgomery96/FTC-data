@@ -76,9 +76,9 @@ WITH organization_data AS (
         oa.taxonomy_priority_tag1,
         oa.taxonomy_type1,
         oc.transform_standard_country_name AS country_name
-    FROM organization_contact oc 
-    LEFT JOIN organization_account oa ON oa.organization_identifier = oc.organization_identifier
-    LEFT JOIN crm_level_of_interaction_r_score cli ON oa.organization_identifier = cli.organization_identifier AND oc.contact_identifier = cli.contact_identifier
+    FROM {{ ref('organization_contact') }} oc 
+    LEFT JOIN {{ ref('organization_account') }} oa ON oa.organization_identifier = oc.organization_identifier
+    LEFT JOIN {{ ref('crm_level_of_interaction_r_score') }} cli ON oa.organization_identifier = cli.organization_identifier AND oc.contact_identifier = cli.contact_identifier
     WHERE
         NOT (oa.organization_identifier IN ('0018X00003EQ3uvQAD', '001o000000DiLKWAA3', '001o000000xG6WUAA0'))
         AND oc.contact_record_type_name = 'Public Contact'

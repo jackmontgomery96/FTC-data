@@ -1,10 +1,10 @@
 {{ config(materialized='view') }}
 
-WITH content_types AS (
+WITH metadata_info AS (
    SELECT
      'Article' AS type,
      sitecore_id
-   FROM article_info
+   FROM {{ ref('article_info') }}
    WHERE title_text <> ''
    
    UNION ALL    
@@ -14,7 +14,7 @@ WITH content_types AS (
            WHEN (SPLIT_PART(blog_url_text, '/', 5) = 'new-at-mckinsey-blog') THEN 'NAM Blog' 
            ELSE 'Knowledge Blog' END) AS type,
      sitecore_identifier AS sitecore_id
-   FROM sitecore_blog_info
+   FROM {{ ref('sitecore_blog_info') }}
    WHERE blog_title_text <> ''
    
    UNION ALL    
@@ -22,7 +22,7 @@ WITH content_types AS (
    SELECT
      'UB_Page' AS type,
      sitecore_id
-   FROM sitecore_ub_info
+   FROM {{ ref('sitecore_ub_info') }}
    WHERE title <> '' 
      AND (content_type_name IN ('Article', 'Article - About Us', 'Featured insights', 'MQ page', 'Impact Story', 'Impact Stories', 'Report', 'MGI page', 'Case Study', 'Case Studies')
           OR SPLIT_PART(full_page_url, '/', 4) IN ('featured-insights')
@@ -38,13 +38,13 @@ WITH content_types AS (
      c.channel_name AS last_touch_marketing_channel_name,
      visitor_id,
      (CASE WHEN (post_page_event = 0) THEN 1 ELSE 0 END) AS page_view_count
-   FROM app_hit_data h
+   FROM {{ ref('app_hit_data') }} h
    INNER JOIN metadata_info a ON a.sitecore_id = REPLACE(REPLACE(h.sitecore_prop_id, '{', ''), '}', '')
    LEFT JOIN (
       SELECT DISTINCT
         channel_id,
         channel_name
-      FROM marketing_channel_lkp
+      FROM {{ ref('marketing_channel_lkp') }}
       WHERE source = 'app'
    ) c ON h.last_touch_channel_id = c.channel_id
    WHERE exclude_hit = 0 
@@ -53,7 +53,7 @@ WITH content_types AS (
      AND last_touch_channel_id IS NOT NULL
      AND SUBSTR(report_suite_time, 1, 10) IN (
         SELECT DISTINCT date
-        FROM web_load_control_file
+        FROM {{ ref('web_load_control_file') }}
      )
 ) 
 SELECT
@@ -74,7 +74,7 @@ FROM (
      last_touch_marketing_channel_name,
      visitor_id,
      (CASE WHEN (post_page_event = 0) THEN 1 ELSE 0 END) AS page_view_count
-   FROM article_practice_summary a
+   FROM {{ ref('article_practice_summary') }} a
    INNER JOIN metadata_info m ON m.sitecore_id = REPLACE(REPLACE(a.sitecore_id, '{', ''), '}', '')
    WHERE a.sitecore_id <> ''
      AND LOWER(site_section_2_name) <> 'alumni'
@@ -105,7 +105,7 @@ SELECT
   TRIM(last_touch_channel_name) AS last_touch_marketing_channel_name,
   visitor_count,
   content_view_count AS article_page_view
-FROM daily_article_blog_channel_summary_history h
+FROM {{ ref('daily_article_blog_channel_summary_history') }} h
 INNER JOIN metadata_info m ON m.sitecore_id = REPLACE(REPLACE(h.sitecore_id, '{', ''), '}', '')
 WHERE traffic_date < '2019-07-01' 
   AND source_name IN ('Dotcom Blog', 'App Blog', 'Dotcom Article', 'App Article')

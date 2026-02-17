@@ -4,6 +4,7 @@ SELECT
     dt,
     section,
     newsletter_name,
+    previous_page_evar_text,
     SUM(page_views) AS page_view_count,
     SUM(direct_page_view) AS direct_page_view_count,
     SUM(refreshed_page_view) AS refreshed_page_view_count

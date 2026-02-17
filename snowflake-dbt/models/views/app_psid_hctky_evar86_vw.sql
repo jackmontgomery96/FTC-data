@@ -1,10 +1,24 @@
 {{ config(materialized='view') }}
 
-WITH psid_data AS (
-  SELECT DISTINCT
-    visitor_id,
-    user_identifier
-    FROM APP_HIT_DATA a
+WITH all_distinct_visitor_id AS (
+    SELECT DISTINCT visitor_id
+    FROM {{ ref('app_hit_data') }} a
+    WHERE exclude_hit = 0
+      AND hit_source NOT IN (5, 7, 8, 9)
+),
+
+ps_prop_id AS (
+    SELECT DISTINCT
+        a.visitor_id,
+        CAST(a.ps_prop_id AS VARCHAR) AS user_identifier
+    FROM {{ ref('app_hit_data') }} a
+    WHERE exclude_hit = 0
+      AND hit_source NOT IN (5, 7, 8, 9)
+),
+
+all_distinct_visitor_id AS (
+    SELECT DISTINCT visitor_id
+    FROM {{ ref('app_hit_data') }} a
     WHERE exclude_hit = 0
       AND hit_source NOT IN (5, 7, 8, 9)
 ),
@@ -17,8 +31,8 @@ hctky AS (
              AND LENGTH(SPLIT_PART(SPLIT_PART(post_evar48, '&hctky=', 2), '&', 1)) <= 8
             THEN CAST(SPLIT_PART(SPLIT_PART(post_evar48, '&hctky=', 2), '&', 1) AS VARCHAR)
             ELSE ''
-        END AS user_identifier_hctky
-    FROM APP_HIT_DATA a
+        END AS USER_ID_hctky
+    FROM {{ ref('app_hit_data') }} a
     WHERE ps_prop_id = 0
       AND CAST(SPLIT_PART(SPLIT_PART(post_evar48, '&hctky=', 2), '&', 1) AS VARCHAR) <> ''
       AND exclude_hit = 0
@@ -29,7 +43,7 @@ cl4p_cl4c AS (
     SELECT DISTINCT
         w.visitor_id,
         REPLACE(w.post_evar87, 'cl4p-', '') AS post_evar87
-    FROM APP_HIT_DATA w
+    FROM {{ ref('app_hit_data') }} w
     INNER JOIN organization_contact c
         ON REPLACE(w.post_evar87, 'cl4p-', '') = c.contact_identifier
     INNER JOIN organization_account a
@@ -54,13 +68,13 @@ cl4p_cl4c AS (
 final_output_2 AS (
     SELECT
         all_vis.visitor_id,
-        c1.user_identifier,
-        c2.user_identifier_hctky,
+        c1.user_identifier AS USER_ID,
+        c2.USER_ID_hctky,
         c4.post_evar87 AS cl4p_cl4c,
         COALESCE(
             NULLIF(TRIM( c4.post_evar87), ''),
             NULLIF(TRIM( c1.user_identifier), ''),
-            NULLIF(TRIM( c2.user_identifier_hctky), '')
+            NULLIF(TRIM( c2.USER_ID_hctky), '')
         ) AS final_identifier,
         CASE
             WHEN c4.post_evar87 IS NOT NULL
@@ -68,10 +82,10 @@ final_output_2 AS (
             THEN 'cl4p_cl4c'
             WHEN c1.user_identifier IS NOT NULL
              AND TRIM( c1.user_identifier) <> ''
-            THEN 'user_identifier'
-            WHEN c2.user_identifier_hctky IS NOT NULL
-             AND TRIM( c2.user_identifier_hctky) <> ''
-            THEN 'user_identifier_hctky'
+            THEN 'USER_ID'
+            WHEN c2.USER_ID_hctky IS NOT NULL
+             AND TRIM( c2.USER_ID_hctky) <> ''
+            THEN 'USER_ID_hctky'
             ELSE ''
         END AS identifier_source
     FROM all_distinct_visitor_id all_vis
@@ -89,8 +103,8 @@ consider_max2_finalidenitifier AS (
         COUNT(DISTINCT final_identifier) AS identifier_cnt
     FROM final_output_2
     WHERE (
-        (user_identifier IS NOT NULL AND user_identifier <> '')
-        OR (user_identifier_hctky IS NOT NULL AND user_identifier_hctky <> '')
+        (USER_ID IS NOT NULL AND USER_ID <> '')
+        OR (USER_ID_hctky IS NOT NULL AND USER_ID_hctky <> '')
         OR (cl4p_cl4c IS NOT NULL AND cl4p_cl4c <> '')
     )
     GROUP BY visitor_id

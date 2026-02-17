@@ -23,7 +23,7 @@ SELECT
         )
         ELSE NULL 
     END AS sub_net_growth_rate
-FROM emd_monthly_file_dates master
+FROM {{ ref('emd_monthly_file_dates_table') }} master
 LEFT JOIN emd_monthly_inactive_historical_data i
     ON master.year = i.year 
     AND master.month = i.month_number

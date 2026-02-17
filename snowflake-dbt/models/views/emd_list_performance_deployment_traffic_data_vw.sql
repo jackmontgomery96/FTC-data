@@ -202,7 +202,7 @@ final_list_perf_data AS (
     LEFT JOIN insights_total_reads_web i 
         ON o.newsletter_name = i.newsletter_name 
         AND o.dt = i.dt
-    LEFT JOIN emd_list_performance_cl_web_data_vw cl 
+    LEFT JOIN {{ ref('emd_list_performance_cl_web_data_vw') }} cl 
         ON o.newsletter_name = cl.newsletter_name 
         AND o.dt = cl.dt
     LEFT JOIN emd_list_performance_cl_global_reads_vw cl_gl 

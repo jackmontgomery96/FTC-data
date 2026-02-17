@@ -1,6 +1,6 @@
 {{ config(materialized='view') }}
 
-WITH practice_data AS (
+WITH practice_reference AS (
     SELECT DISTINCT
       practice_name,
       practice_slug
@@ -20,7 +20,7 @@ WITH practice_data AS (
       SELECT
         practice_slug,
         profile_url
-      FROM our_people_data
+      FROM {{ ref('our_people_data') }}
       WHERE practice_slug <> ''
       GROUP BY practice_slug, profile_url
     ) s
@@ -34,7 +34,7 @@ WITH practice_data AS (
           SELECT
             *,
             ROW_NUMBER() OVER (PARTITION BY practice_slug ORDER BY practice_id DESC) AS rn
-          FROM web_practice
+          FROM {{ ref('web_practice') }}
         ) a
         WHERE a.rn = 1
       ) p

@@ -38,7 +38,7 @@ total_email_circulation_reads_data AS (
             ELSE section 
         END AS section_group,
         SUM(recirculation_count) AS recirculation_reads_count
-    FROM email_dashboard_section_recirculation_parquet_vw
+    FROM {{ ref('email_dashboard_section_recirculation_parquet_vw') }}
     GROUP BY dt, newsletter_name, section_group
 ),
 

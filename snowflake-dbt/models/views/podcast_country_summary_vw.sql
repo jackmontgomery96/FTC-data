@@ -1,7 +1,9 @@
 {{ config(materialized='view') }}
 
 WITH
-  web_data AS (
+omny_podcast_country AS (
+    WITH
+    web_data AS (
         SELECT
             dt,
             title_Text AS episode_name,
@@ -9,11 +11,11 @@ WITH
             SUM(CASE WHEN on_site_audio_play_event_indicator = 1 THEN 1 ELSE 0 END) AS audio_play,
             SUM(CASE WHEN on_site_audio_75percent_event_indicator = 1 THEN 1 ELSE 0 END) AS audio_75_complete
         FROM
-            WEB_HIT_DATA AS w
+            {{ ref('web_hit_data') }} AS w
         INNER JOIN
-            ARTICLE_INFO AS a ON (w.sitecore_evar_id = a.sitecore_id)
+            {{ ref('article_info') }} AS a ON (w.sitecore_evar_id = a.sitecore_id)
         LEFT JOIN
-            WEB_GEO_COUNTRY AS c ON (TRIM(LOWER(c.geo_country_code)) = TRIM(LOWER(w.geo_country_code)))
+            {{ ref('web_geo_country') }} AS c ON (TRIM(LOWER(c.geo_country_code)) = TRIM(LOWER(w.geo_country_code)))
         WHERE
             dt >= '2023-01-01'
             AND exclude_hit = 0
@@ -30,7 +32,7 @@ WITH
             country_name,
             SUM(download_count) AS download_count
         FROM
-            OMNY_DAILY_SUMMARY_DATA
+            {{ ref('omny_daily_summary_data') }}
         WHERE
             download_date >= '2023-01-01'
         GROUP BY
@@ -48,17 +50,21 @@ WITH
         web_data AS w ON (LOWER(w.episode_name) = LOWER(o.clip_title) AND w.country_name = o.country_name AND w.dt = o.download_date)
 ),
 period_number_podcast AS (
-    SELECT
-        DATEADD('day', -7, week_begin_date) AS prev_week_begin_date,
-        DATEADD('day', -1, week_begin_date) AS prev_week_end_date,
-        DATEADD('month', -1, DATE_TRUNC('month', CURRENT_DATE())) AS prev_month_begin_date,
-        DATEADD('month', -3, DATE_TRUNC('month', CURRENT_DATE())) AS prev_3_month_begin_date,
-        DATEADD('day', -1, DATE_TRUNC('month', CURRENT_DATE())) AS prev_month_end_date,
-        full_date
-    FROM RDL_DATE_TABLE
-    WHERE full_date = CURRENT_DATE()
-  ),
-  daily_podcast AS (
+    WITH
+    week_month_date AS (
+        SELECT
+            DATEADD('day', -7, week_begin_date) AS prev_week_begin_date,
+            DATEADD('day', -1, week_begin_date) AS prev_week_end_date,
+            DATEADD('month', -1, DATE_TRUNC('month', CURRENT_DATE())) AS prev_month_begin_date,
+            DATEADD('month', -3, DATE_TRUNC('month', CURRENT_DATE())) AS prev_3_month_begin_date,
+            DATEADD('day', -1, DATE_TRUNC('month', CURRENT_DATE())) AS prev_month_end_date,
+            full_date
+        FROM
+            {{ ref('rdl_date_table') }}
+        WHERE
+            full_date = CURRENT_DATE()
+    ),
+    daily_podcast AS (
         SELECT
             traffic_date,
             episode_name,
@@ -99,7 +105,7 @@ period_number_podcast AS (
         FROM
             daily_podcast
         LEFT JOIN
-            RDL_DATE_TABLE ON (CAST(full_date AS VARCHAR) = CAST(traffic_date AS VARCHAR))
+            {{ ref('rdl_date_table') }} ON (CAST(full_date AS VARCHAR) = CAST(traffic_date AS VARCHAR))
         GROUP BY
             YEAR(CAST(traffic_date AS DATE)), quarter, episode_name, traffic_date, country_name
     ),
@@ -163,7 +169,7 @@ period_number_podcast AS (
     SELECT year AS time_period_number, episode_name, traffic_date, start_date, end_date, country_name, download_count, audio_play FROM yearly_podcast
     UNION ALL
     SELECT quarter AS time_period_number, episode_name, traffic_date, start_date, end_date, country_name, download_count, audio_play FROM quaterly_podcast
-)
+  )
 SELECT
     p.time_period_number,
     p.episode_name,
@@ -182,7 +188,7 @@ SELECT
 FROM
     period_number_podcast AS p
 LEFT JOIN
-    PODCAST_METADATA_VW AS pm ON (LOWER(p.episode_name) = LOWER(pm.episode_name))
+    {{ ref('podcast_metadata_vw') }} AS pm ON (LOWER(p.episode_name) = LOWER(pm.episode_name))
 ORDER BY
     time_period_number DESC,
     episode_name ASC

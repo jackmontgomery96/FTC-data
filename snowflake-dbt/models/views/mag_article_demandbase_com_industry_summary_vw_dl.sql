@@ -5,7 +5,7 @@ WITH demandbase_data AS (
       week_begin_date,
       full_date,
       year
-    FROM rdl_date_table
+    FROM {{ ref('rdl_date_table') }}
     WHERE year >= 2023
   ),
   db_industry_segmentation AS (
@@ -69,7 +69,7 @@ WITH demandbase_data AS (
       WHERE rn = 1
     ) d ON LOWER(w.web_site_name) = LOWER(d.domain_name)
     INNER JOIN article_info c ON w.sitecore_evar_id = c.sitecore_id
-    INNER JOIN date_table dtbl ON dtbl.full_date = CAST(w.dt AS DATE)
+    INNER JOIN demandbase_data dtbl ON dtbl.full_date = CAST(w.dt AS DATE)
     WHERE CAST(w.dt AS DATE) >= DATEADD('month', -1, DATE_TRUNC('month', CURRENT_DATE()))
       AND CAST(w.dt AS DATE) < DATEADD('month', 0, DATE_TRUNC('month', CURRENT_DATE()))
       AND marketing_alias_name IS NOT NULL

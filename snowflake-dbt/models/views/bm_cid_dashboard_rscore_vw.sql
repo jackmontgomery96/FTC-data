@@ -8,8 +8,8 @@ SELECT
         CASE WHEN C.organization_name IS NULL THEN 'Others' ELSE C.organization_name END AS COM_Name,
         CASE WHEN B.COM_identifier IS NULL THEN 0 ELSE B.COM_identifier END AS COM_DB_identifier,
         CASE WHEN B.organization_name IS NULL THEN 'Others' ELSE B.organization_name END AS COM_DB_Name
-    FROM bm_cid_dashboard A
-    LEFT JOIN (SELECT DISTINCT * FROM BM_CLIENT_LINK_DATA_VW 
+    FROM {{ ref('bm_cid_dashboard') }} A
+    LEFT JOIN (SELECT DISTINCT * FROM {{ ref('bm_client_link_data_vw') }}
               where BUSINESSGROUP is not NULL 
               AND BUSINESSGROUP != ''
               ) C

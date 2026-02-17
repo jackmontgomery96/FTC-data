@@ -3,14 +3,14 @@
 WITH ask_mckc_cte AS (
     SELECT DISTINCT
     TRY_CAST(USER_ID AS NUMBER) AS ID
-    FROM ask_mckinsey_user_id_vw
+    FROM {{ ref('ask_mckinsey_user_id_vw') }}
     where TRY_CAST(USER_ID AS NUMBER) is not null and cast(timestamp as date) >= '2025-07-01'
 ),
 email_ids_from_us AS (
     SELECT 
         us.email_text, 
         ask.id
-    FROM user_subscription us
+    FROM {{ ref('user_subscription') }} us
     INNER JOIN ask_mckc_cte ask
         ON us.user_identifier = ask.id
 ),
@@ -21,7 +21,7 @@ clientlink_ranked AS (
             PARTITION BY email_address_text 
             ORDER BY last_modify_date DESC
         ) AS row_num
-    FROM clientlink_data_360_vw
+    FROM {{ ref('clientlink_data_360_vw') }}
 ),
 overall_CL_overlap as (SELECT DISTINCT
     em.id,

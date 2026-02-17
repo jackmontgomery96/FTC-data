@@ -12,7 +12,7 @@ FROM
    , us.email_text
    , us.subscription_text
    , (CASE WHEN ((subscription_text IS NULL) OR (subscription_text = '')) THEN 0 ELSE ((LENGTH(subscription_text) - LENGTH(REPLACE(subscription_text, ',', ''))) + 1) END) AS number_of_subscription
-   , map_subscription_codes(us.subscription_text) AS subscription_names  -- CALL THE FUNCTION
+   , us.subscription_text AS subscription_names  -- Use subscription_text directly
    , us.global_opt_out_indicator
    , us.global_opt_out_at_date
    , us.source_name
@@ -30,7 +30,7 @@ FROM
    , us.etl_batch_identifier AS us_etl_batch_identifier
    , row_number() OVER (PARTITION BY us.user_identifier ORDER BY us.etl_batch_identifier DESC) AS r
    FROM
-     (user_subscription us
-   LEFT JOIN user_event_audit uea ON (us.user_identifier = uea.auditee_identifier))
+     ({{ ref('user_subscription') }} us
+   LEFT JOIN {{ ref('user_event_audit') }} uea ON (us.user_identifier = uea.auditee_identifier))
 ) 
 WHERE (r = 1)

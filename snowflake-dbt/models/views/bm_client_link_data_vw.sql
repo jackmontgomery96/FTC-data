@@ -7,7 +7,7 @@ WITH web_data AS (
      marketing_alias_name,
      CASE WHEN post_page_event = 0 THEN 1 ELSE 0 END AS page_view,
      dt
-   FROM web_hit_data
+   FROM {{ ref('web_hit_data') }}
    WHERE
      exclude_hit = 0
      AND NOT (hit_source IN (5, 7, 8, 9))
@@ -52,14 +52,14 @@ client_link AS (
      email_address_text AS cl_email_address_text,
      client_opportunity_map_indicator,
      coalesce(domain_name,'') as domain_name
-   FROM CLIENTLINK_DATA_360_VW
+   FROM {{ ref('clientlink_data_360_vw') }}
    where email_address_text !=''
 ),
 joining_data_cte AS (
    SELECT
-     adobe_data.sitecore_evar_id,
-     adobe_data.visitor_id,
-     adobe_data.dt,
+     web_data.sitecore_evar_id,
+     web_data.visitor_id,
+     web_data.dt,
      psid_data.indentified_psid,
      user_subscriptions.user_identifier,
      user_subscriptions.email_text,
@@ -73,9 +73,9 @@ joining_data_cte AS (
            AND NOT (LOWER(client_link.domain_name) LIKE '%mckinsey%')
          THEN 'COM'
         END AS BusinessGroup,
-     adobe_data.page_view
-   FROM adobe_data
-   LEFT JOIN psid_data ON adobe_data.visitor_id = psid_data.visitor_id
+     web_data.page_view
+   FROM web_data
+   LEFT JOIN psid_data ON web_data.visitor_id = psid_data.visitor_id
    INNER JOIN user_subscriptions ON psid_data.indentified_psid = CAST(user_subscriptions.user_identifier AS VARCHAR)
    INNER JOIN client_link ON user_subscriptions.email_text = client_link.cl_email_address_text
    WHERE psid_data.indentified_psid IS NOT NULL 

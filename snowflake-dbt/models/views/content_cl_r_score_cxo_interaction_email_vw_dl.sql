@@ -51,7 +51,7 @@ SELECT DISTINCT
 , rs.highest_interaction_l6m AS highest_interaction
 , rl.R_Level_Description
 , COUNT(DISTINCT rs.contact_identifier) AS contacts
-FROM crm_level_of_interaction_r_score rs
+FROM {{ ref('crm_level_of_interaction_r_score') }} rs
 INNER JOIN R_Levels_CTE rl ON rs.highest_interaction_l6m = rl.R_Level
 INNER JOIN article_data_cl ma ON ma.email_text = rs.email_address
 WHERE rs.job_level LIKE '%C-Suite%'

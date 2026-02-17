@@ -31,3 +31,22 @@ issues.md
 local_dry_run.ps1
 local_dry_run.sh
 sql_syntax_issues_report.md
+<<<<<<< Updated upstream
+=======
+errors.md
+error_summary.csv
+issues_updated.md
+disable_models.py
+compare_views.py
+2025-12-01 12_10pm_2026-02-13-1658.csv
+view_comparison_report.md
+quick_analysis.py
+analyze_failures.py
+snowflake-dbt/test_batch.py
+check_parse.py
+update_all_view_descriptions.ps1
+update_descriptions.ps1
+merge_view_fixes.ps1
+MERGE_STRATEGY.md
+views_to_merge.txt
+>>>>>>> Stashed changes

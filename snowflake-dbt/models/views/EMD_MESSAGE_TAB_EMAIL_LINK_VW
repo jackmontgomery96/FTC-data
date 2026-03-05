@@ -1,0 +1,316 @@
+create or replace view AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.EMD_MESSAGE_TAB_EMAIL_LINK_VW(
+	MESSAGE_NAME,
+	MESSAGE_IDENTIFIER,
+	DEPLOYMENT_IDENTIFIER,
+	EMAIL_SEND_DATE,
+	FIRST_EMAIL_SEND_DATE,
+	TAG_M_TEXT,
+	LINK_NAME,
+	LINK_URL_WITHOUT_PARAMETER_TEXT,
+	SUBJECT_LINE_TEXT,
+	CAMPAIGN_NAME,
+	MCT_CATEGORY_NAME,
+	MCT_EMAIL_SUB_CATEGORY,
+	MCT_CAMPAIGN_IDENTIFIER,
+	CLICK_COUNT,
+	CLICK_COUNT_PERCENTAGE,
+	UNIQUE_CLICK_COUNT,
+	TOTAL_DISTINCT_CUSTOMER_KEY_IDENTIFIER,
+	UNIQUE_CLICK_COUNT_PERCENTAGE,
+	DELIVER_COUNT,
+	UNIQUE_DELIVER_COUNT,
+	CHANNEL_CODE,
+	SUB_CHANNEL_CODE,
+	SPONSOR_CODE,
+	SENDER_CODE,
+	LOCATION_CODE,
+	CREATIVE_CODE,
+	CHANNEL_NAME,
+	SUB_CHANNEL_NAME,
+	SPONSOR_NAME,
+	SENDER_NAME,
+	LOCATION_NAME,
+	OVERALL_GLOBAL_READS,
+	OVERALL_INSIGHTS_READS,
+	CL_INSIGHTS_READS,
+	CL_GLOBAL_READS
+) as
+
+WITH mct_dedup AS (
+    SELECT
+        deployment_identifier,
+        MAX(email_category)      AS email_category,
+        MAX(email_sub_category)  AS email_sub_category,
+        MAX(campaign_identifier) AS campaign_identifier
+    FROM EMD_MESSAGE_TO_CAMPAIGN_MAPPING_VW
+    GROUP BY deployment_identifier
+),
+
+email_activity AS (
+    SELECT
+        e.message_identifier,
+        e.deployment_identifier,
+        e.customer_key_identifier,
+        e.message_name,
+        e.tag_m_text,
+        e.subject_line_text,
+        e.link_name,
+        e.link_url_without_parameter_text,
+        e.action_type_name,
+        d.email_category      AS mct_category_name,
+        d.email_sub_category  AS mct_email_sub_category,
+        d.campaign_identifier AS mct_campaign_identifier,
+
+        /* dotcom clicks */
+        CASE
+            WHEN e.action_type_name = 'Click'
+             AND LOWER(COALESCE(e.link_url_without_parameter_text, '')) LIKE '%https://www.mckinsey.com%'
+            THEN e.link_url_without_parameter_text
+        END AS dotcom_link_url_without_param
+    FROM email_activity_data e
+    LEFT JOIN mct_dedup d
+      ON e.deployment_identifier = d.deployment_identifier
+    WHERE TRIM(LOWER(e.action_type_name)) <> 'botopen'
+      AND e.action_event_date >= '2024-01-01'
+      AND e.subject_line_text NOT ILIKE '%[#assign%'
+      AND LOWER(COALESCE(e.link_name, '')) NOT LIKE '%ghost_%'
+),
+
+email_agg AS (
+    SELECT
+        message_name,
+        message_identifier,
+        deployment_identifier,
+        link_name,
+        link_url_without_parameter_text,
+        MAX(tag_m_text)           AS tag_m_text,
+        MAX(subject_line_text)    AS subject_line_text,
+        MAX(SPLIT_PART(mct_campaign_identifier, '-', 1)) AS campaign_name,
+        MAX(mct_category_name)    AS mct_category_name,
+        MAX(mct_email_sub_category) AS mct_email_sub_category,
+        MAX(mct_campaign_identifier) AS mct_campaign_identifier,
+
+        SUM(IFF(action_type_name = 'Delivered', 1, 0)) AS deliver_count,
+        COUNT(DISTINCT IFF(action_type_name = 'Delivered', customer_key_identifier, NULL)) AS unique_deliver_count,
+
+        -- SUM(IFF(action_type_name = 'Open', 1, 0)) AS open_count,
+        -- COUNT(DISTINCT IFF(action_type_name = 'Open', customer_key_identifier, NULL)) AS unique_open_count,
+
+        SUM(IFF(action_type_name = 'Click', 1, 0)) AS click_count,
+        COUNT(DISTINCT IFF(action_type_name = 'Click', customer_key_identifier, NULL)) AS unique_click_count,
+
+        -- SUM(IFF(action_type_name = 'SpamComplaint', 1, 0)) AS spam_count,
+        -- COUNT(DISTINCT IFF(action_type_name = 'SpamComplaint', customer_key_identifier, NULL)) AS unique_spam_count,
+
+        -- SUM(IFF(action_type_name = 'ISPLinkUnsubscribe', 1, 0)) AS isp_unsub_count,
+        -- SUM(IFF(action_type_name = 'EmailLinkUnsubscribe', 1, 0)) AS email_link_unsub_count,
+        -- SUM(IFF(action_type_name = 'Undelivered', 1, 0)) AS undeliver_unsub_count,
+
+        -- COUNT(DISTINCT dotcom_link_url_without_param) AS unique_dotcom_urls_clicks
+    FROM email_activity
+    GROUP BY message_name, message_identifier, deployment_identifier, link_name,
+        link_url_without_parameter_text
+),
+
+email_info_metrics AS (
+    SELECT
+        ea.*,
+        ei.email_send_date
+    FROM email_agg ea
+    JOIN email_info ei
+      ON ea.message_identifier = ei.message_identifier
+     AND ea.deployment_identifier = ei.deployment_identifier
+    WHERE ei.rtm_flag = 0
+      AND ea.tag_m_text NOT ILIKE '%n48%'
+      AND ea.tag_m_text <> ''
+      AND ea.tag_m_text NOT IN ('n01;promo', 'n32;rethink')
+      AND ei.subject_line_text NOT ILIKE '%[#assign%'
+),
+
+-- Distinct subscribers who clicked (any link) per deployment_identifier and message_name; same for all links in that deployment+message
+deployment_message_total_distinct_clicks AS (
+    SELECT
+        e.deployment_identifier,
+        e.message_name,
+        COUNT(DISTINCT e.customer_key_identifier) AS total_distinct_customer_key_identifier
+    FROM email_activity e
+    JOIN email_info ei
+      ON e.message_identifier = ei.message_identifier
+     AND e.deployment_identifier = ei.deployment_identifier
+    WHERE e.action_type_name = 'Click'
+      AND ei.rtm_flag = 0
+      AND e.tag_m_text NOT ILIKE '%n48%'
+      AND e.tag_m_text <> ''
+      AND e.tag_m_text NOT IN ('n01;promo', 'n32;rethink')
+      AND ei.subject_line_text NOT ILIKE '%[#assign%'
+    GROUP BY e.deployment_identifier, e.message_name
+),
+
+traffic_by_deploy_day AS (
+    SELECT
+        tr.deployment_id_epsilon_evar_id AS deployment_identifier,
+        tr.url_non_parameters_evar_text,
+        tr.dt,
+        tr.global_reads AS overall_global_reads,
+        tr.insight_reads AS overall_insights_reads,
+        com.com_insights_reads,
+        com.com_global_reads,
+        cl.cl_insights_reads,
+        cl.cl_global_reads
+    FROM emd_link_traffic_data_vw tr
+    LEFT JOIN emd_link_cl_all_data_traffic_vw cl
+      ON tr.deployment_id_epsilon_evar_id = cl.deployment_id_epsilon_evar_id
+      and tr.url_non_parameters_evar_text = cl.url_non_parameters_evar_text
+     AND tr.dt = cl.dt
+    LEFT JOIN emd_link_com_all_data_traffic_vw com
+      ON tr.deployment_id_epsilon_evar_id = com.deployment_id_epsilon_evar_id
+      and tr.url_non_parameters_evar_text = com.url_non_parameters_evar_text
+     AND tr.dt = com.dt
+),
+
+deployment_lookup AS (
+    SELECT
+        deployment_identifier,
+        MAX(link_name) AS link_name,
+        MAX(link_url_without_parameter_text) AS link_url_without_parameter_text,
+        MAX(tag_m_text)                 AS tag_m_text,
+        MAX(subject_line_text)          AS subject_line_text,
+        MAX(message_name)              AS message_name,
+        MAX(message_identifier)        AS message_identifier,
+        MAX(SPLIT_PART(mct_campaign_identifier, '-', 1)) AS campaign_name,
+        MAX(mct_category_name)          AS mct_category_name,
+        MAX(mct_email_sub_category)     AS mct_email_sub_category,
+        MAX(mct_campaign_identifier)    AS mct_campaign_identifier
+    FROM email_info_metrics
+    GROUP BY deployment_identifier
+),
+
+base AS (
+    SELECT
+        COALESCE(e.message_name, dl.message_name) AS message_name,
+        COALESCE(e.message_identifier, '') AS message_identifier,
+        COALESCE(t.deployment_identifier, e.deployment_identifier) AS deployment_identifier,
+        COALESCE(t.dt, e.email_send_date) AS email_send_date,
+        COALESCE(e.link_name, dl.link_name, '') AS link_name,
+        COALESCE(e.link_url_without_parameter_text, dl.link_url_without_parameter_text, '') AS link_url_without_parameter_text,
+        COALESCE(e.tag_m_text, dl.tag_m_text, '') AS tag_m_text,
+        COALESCE(e.subject_line_text, dl.subject_line_text, '') AS subject_line_text,
+        COALESCE(e.campaign_name, dl.campaign_name, '') AS campaign_name,
+        COALESCE(e.mct_category_name, dl.mct_category_name, '') AS mct_category_name,
+        COALESCE(e.mct_email_sub_category, dl.mct_email_sub_category, '') AS mct_email_sub_category,
+        COALESCE(dl.mct_campaign_identifier, e.mct_campaign_identifier) AS mct_campaign_identifier,
+
+        -- COALESCE(e.unique_open_count, 0) AS unique_open_count,
+        -- COALESCE(e.open_count, 0) AS open_count,
+        COALESCE(e.click_count, 0) AS click_count,
+        COALESCE(e.unique_click_count, 0) AS unique_click_count,
+        COALESCE(e.deliver_count, 0) AS deliver_count,
+        COALESCE(e.unique_deliver_count, 0) AS unique_deliver_count,
+        -- COALESCE(e.spam_count, 0) AS spam_count,
+        -- COALESCE(e.unique_spam_count, 0) AS unique_spam_count,
+        -- COALESCE(e.isp_unsub_count, 0) AS isp_unsub_count,
+        -- COALESCE(e.email_link_unsub_count, 0) AS email_link_unsub_count,
+        -- COALESCE(e.undeliver_unsub_count, 0) AS undeliver_unsub_count,
+        -- COALESCE(e.unique_dotcom_urls_clicks, 0) AS unique_dotcom_urls_clicks,
+        SPLIT_PART(COALESCE(e.mct_campaign_identifier, dl.mct_campaign_identifier), '-', 2) AS channel_code,
+        SPLIT_PART(COALESCE(e.mct_campaign_identifier, dl.mct_campaign_identifier), '-', 3) AS sub_channel_code,
+        SPLIT_PART(COALESCE(e.mct_campaign_identifier, dl.mct_campaign_identifier), '-', 4) AS sponsor_code,
+        SPLIT_PART(COALESCE(e.mct_campaign_identifier, dl.mct_campaign_identifier), '-', 5) AS sender_code,
+        SPLIT_PART(COALESCE(e.mct_campaign_identifier, dl.mct_campaign_identifier), '-', 6) AS location_code,
+        SPLIT_PART(COALESCE(e.mct_campaign_identifier, dl.mct_campaign_identifier), '-', 8) AS creative_code,
+
+        t.overall_global_reads,
+        t.overall_insights_reads,
+        t.com_insights_reads,
+        t.com_global_reads,
+        t.cl_insights_reads,
+        t.cl_global_reads
+    FROM traffic_by_deploy_day t
+    full JOIN email_info_metrics e
+      ON e.deployment_identifier = t.deployment_identifier
+      and  e.link_url_without_parameter_text = t.url_non_parameters_evar_text
+     AND e.email_send_date = t.dt
+    full JOIN deployment_lookup dl
+      ON dl.deployment_identifier = t.deployment_identifier
+      and dl.link_url_without_parameter_text = t.url_non_parameters_evar_text
+),
+
+intermediate_cte AS (
+    SELECT
+        b.message_name              AS MESSAGE_NAME,
+        b.message_identifier        AS MESSAGE_IDENTIFIER,
+        b.deployment_identifier     AS DEPLOYMENT_IDENTIFIER,
+        b.email_send_date           AS email_send_date,
+        MIN(b.email_send_date) OVER (PARTITION BY b.deployment_identifier) AS FIRST_EMAIL_SEND_DATE,
+        b.tag_m_text                AS TAG_M_TEXT,
+        b.link_name                 AS link_name,
+        b.link_url_without_parameter_text AS link_url_without_parameter_text,
+        b.subject_line_text         AS SUBJECT_LINE_TEXT,
+        b.campaign_name             AS CAMPAIGN_NAME,
+        b.mct_category_name        AS MCT_CATEGORY_NAME,
+        b.mct_email_sub_category    AS MCT_EMAIL_SUB_CATEGORY,
+        b.mct_campaign_identifier    AS mct_campaign_identifier,
+
+        -- b.unique_open_count         AS UNIQUE_OPEN_COUNT,
+        -- b.open_count                AS OPEN_COUNT,
+        b.click_count               AS CLICK_COUNT,
+        b.click_count * 1.0 / NULLIF(SUM(b.click_count) OVER (PARTITION BY b.deployment_identifier, b.message_name), 0) AS CLICK_COUNT_percentage,
+        b.unique_click_count        AS UNIQUE_CLICK_COUNT,
+        mtd.total_distinct_customer_key_identifier,
+        b.unique_click_count * 1.0 / NULLIF(mtd.total_distinct_customer_key_identifier, 0) AS UNIQUE_CLICK_COUNT_percentage,
+
+        b.deliver_count             AS DELIVER_COUNT,
+        b.unique_deliver_count      AS UNIQUE_DELIVER_COUNT,
+        -- b.spam_count                AS SPAM_COUNT,
+        -- b.unique_spam_count         AS UNIQUE_SPAM_COUNT,
+        -- b.isp_unsub_count           AS ISP_UNSUB_COUNT,
+        -- b.email_link_unsub_count    AS EMAIL_LINK_UNSUB_COUNT,
+        -- b.undeliver_unsub_count     AS UNDELIVER_UNSUB_COUNT,
+        -- b.unique_dotcom_urls_clicks  AS unique_dotcom_urls_clicks,
+
+        b.channel_code              AS CHANNEL_CODE,
+        b.sub_channel_code          AS SUB_CHANNEL_CODE,
+        b.sponsor_code              AS SPONSOR_CODE,
+        b.sender_code               AS SENDER_CODE,
+        b.location_code             AS LOCATION_CODE,
+        b.creative_code             AS CREATIVE_CODE,
+
+        COALESCE(ch.value, '')       AS CHANNEL_NAME,
+        COALESCE(sub.value, '')      AS SUB_CHANNEL_NAME,
+        COALESCE(sp.value, '')       AS SPONSOR_NAME,
+        COALESCE(se.value, '')       AS SENDER_NAME,
+        COALESCE(loc.value, '')      AS LOCATION_NAME,
+         COALESCE(b.overall_global_reads , 0)       AS OVERALL_GLOBAL_READS,
+         COALESCE(b.overall_insights_reads , 0)    AS OVERALL_INSIGHTS_READS,
+        -- b.com_insights_reads        AS COM_INSIGHTS_READS,
+        -- b.com_global_reads          AS COM_GLOBAL_READS,
+         COALESCE(b.cl_insights_reads , 0)         AS CL_INSIGHTS_READS,
+        COALESCE(b.cl_global_reads , 0)             AS CL_GLOBAL_READS
+    FROM base b
+    LEFT JOIN deployment_message_total_distinct_clicks mtd
+      ON b.deployment_identifier = mtd.deployment_identifier
+     AND b.message_name = mtd.message_name
+    LEFT JOIN emd_cid_code_value_mapping ch
+      ON ch.code = b.channel_code AND ch.type_name = 'Channel'
+    LEFT JOIN emd_cid_code_value_mapping sub
+      ON sub.code = b.sub_channel_code AND sub.type_name = 'Sub - Channel'
+    LEFT JOIN emd_cid_code_value_mapping sp
+      ON sp.code = b.sponsor_code AND sp.type_name = 'Sponsor'
+    LEFT JOIN emd_cid_code_value_mapping se
+      ON se.code = b.sender_code AND se.type_name = 'Sender'
+    LEFT JOIN emd_cid_code_value_mapping loc
+      ON loc.code = b.location_code AND loc.type_name = 'Location'
+    WHERE b.deployment_identifier IS NOT NULL
+      AND b.deployment_identifier <> ''
+      AND b.tag_m_text IS NOT NULL
+      AND b.tag_m_text <> ''
+      AND TRIM(COALESCE(b.link_name, '')) <> ''
+      AND TRIM(COALESCE(b.link_url_without_parameter_text, '')) <> ''
+)
+
+SELECT ic.*
+FROM intermediate_cte ic 
+-- where 
+-- email_send_date ='2026-02-12' and message_name = 'Guide_ProbSol_Sq1_Em1'
+
+;

@@ -1,0 +1,165 @@
+create or replace view AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.EMD_MESSAGE_TAB_MOST_READ_OVERALL(
+	SITECORE_EVAR_ID,
+	DT,
+	DEPLOYMENT_ID_EPSILON_EVAR_ID,
+	ARTICLE_TITLE,
+	EMAIL_CATEGORY,
+	EMAIL_SUB_CATEGORY,
+	SEND_DATE,
+	MESSAGE_NAME,
+	TAG_M_TEXT,
+	SUBJECT_LINE_TEXT,
+	CAMPAIGN_NAME,
+	CAMPAIGN_ID,
+	CHANNEL_CODE,
+	CHANNEL_NAME,
+	TOTAL_READS,
+	EMAIL_READS,
+	CL_READS
+) as
+WITH metadata_info AS (
+    SELECT DISTINCT
+        ai.sitecore_id,
+        ai.title_text AS title
+    FROM article_info ai
+    -- UNION ALL
+    -- SELECT DISTINCT
+    --     sb.sitecore_identifier AS sitecore_id,
+    --     sb.blog_title_text AS title
+    -- FROM sitecore_blog_info sb
+    -- UNION ALL
+    -- SELECT DISTINCT
+    --     su.sitecore_id,
+    --     su.title
+    -- FROM SITECORE_UB_INFO su
+),
+
+web_reads AS (
+    SELECT
+        wh.sitecore_evar_id,
+        mi.title,
+        wh.dt,
+        wh.last_touch_marketing_channel_name,
+        wh.deployment_id_epsilon_evar_id,
+        SUM(CASE WHEN wh.post_page_event = 0 THEN 1 ELSE 0 END) AS total_reads
+    FROM web_hit_data wh
+    INNER JOIN metadata_info mi ON wh.sitecore_evar_id = mi.sitecore_id
+    WHERE
+        wh.exclude_hit = 0
+        AND wh.sitecore_evar_id <> ''
+        AND LOWER(wh.site_section_2_evar_name) <> 'alumni'
+        AND wh.dt >= '2024-01-01'
+        AND LOWER(wh.user_server) IN ('www.mckinsey.com', 'www.mckinsey.com.br', 'www.mckinsey.de', 'covid-tracker.mckinsey.com', 'www.mckinsey.org')
+        AND (
+            wh.post_evar88 IS NULL
+            OR wh.post_evar88 NOT IN (
+                'iPhone MckinseyInsightsApp', 'Android Mobile MckinseyInsightsApp', 'iPad MckinseyInsightsApp',
+                'MckinseyInsightsApp', 'Android MckinseyInsightsApp', 'amazon-kendra', 'amazon-QBusiness',
+                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36',
+                'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.6261.69 Safari/537.36',
+                'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.120 Safari/537.36',
+                'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+                'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.69 Mobile Safari/537.36 (compatible; Google-CloudVertexBot; +https://cloud.google.com/enterprise-search)',
+                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.6478.36 Safari/537.36',
+                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.6422.78 Safari/537.36',
+                'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.58 Mobile Safari/537.36 (compatible; Google-CloudVertexBot; +https://cloud.google.com/enterprise-search)'
+            )
+        )
+    GROUP BY wh.sitecore_evar_id, mi.title, wh.dt, wh.last_touch_marketing_channel_name, wh.deployment_id_epsilon_evar_id
+),
+READS_OVERALL AS (
+SELECT
+    we.sitecore_evar_id,
+    we.title,
+    we.dt,
+    we.last_touch_marketing_channel_name,
+    we.deployment_id_epsilon_evar_id,
+    we.total_reads,
+    mapp.MCT_CATEGORY_NAME,
+    mapp.MCT_EMAIL_SUB_CATEGORY,
+    --mapp.EMAIL_SEND_DATE,
+    mapp.first_email_send_date,
+    mapp.TAG_M_TEXT,
+    mapp.SUBJECT_LINE_TEXT,
+    mapp.CAMPAIGN_NAME,
+    mapp.MESSAGE_NAME,
+    mapp.CAMPAIGN_ID,
+    mapp.CHANNEL_CODE,
+    mapp.CHANNEL_NAME
+FROM web_reads we
+LEFT JOIN EMD_MESSAGE_TAB_DEPLOYMENT mapp
+    ON we.deployment_id_epsilon_evar_id = mapp.DEPLOYMENT_IDENTIFIER
+    and we.dt=mapp.EMAIL_SEND_DATE and EMAIL_SEND_DATE >= '2024-01-01'
+),
+total_reads_per_day AS (
+    SELECT
+        SITECORE_EVAR_ID,
+        DT,
+        SUM(TOTAL_READS) AS TOTAL_READS
+    FROM READS_OVERALL
+    GROUP BY SITECORE_EVAR_ID, DT
+),
+
+deployment_level AS (
+
+    SELECT
+        SITECORE_EVAR_ID,
+        DT,
+        DEPLOYMENT_ID_EPSILON_EVAR_ID,
+
+        MAX(TITLE) AS ARTICLE_TITLE,
+        MAX(MCT_CATEGORY_NAME) AS EMAIL_CATEGORY,
+        MAX(MCT_EMAIL_SUB_CATEGORY) AS EMAIL_SUB_CATEGORY,
+        MAX(FIRST_EMAIL_SEND_DATE) AS SEND_DATE,
+        MAX(MESSAGE_NAME) AS MESSAGE_NAME,
+        MAX(TAG_M_TEXT) AS TAG_M_TEXT,
+        MAX(SUBJECT_LINE_TEXT) AS SUBJECT_LINE_TEXT,
+        MAX(CAMPAIGN_NAME) AS CAMPAIGN_NAME,
+        MAX(CAMPAIGN_ID) AS CAMPAIGN_ID,
+        MAX(CHANNEL_CODE) AS CHANNEL_CODE,
+        MAX(CHANNEL_NAME) AS CHANNEL_NAME,
+        SUM(
+            CASE 
+   WHEN LAST_TOUCH_MARKETING_CHANNEL_NAME = 'Email'
+        AND NULLIF(TRIM(DEPLOYMENT_ID_EPSILON_EVAR_ID), '') IS NOT NULL
+   THEN TOTAL_READS
+   ELSE 0
+END
+        ) AS EMAIL_READS
+
+    FROM READS_OVERALL
+    WHERE DEPLOYMENT_ID_EPSILON_EVAR_ID IS NOT NULL
+    GROUP BY
+        SITECORE_EVAR_ID,
+        DT,
+        DEPLOYMENT_ID_EPSILON_EVAR_ID
+)
+
+SELECT
+    d.SITECORE_EVAR_ID,
+    d.DT,
+    d.DEPLOYMENT_ID_EPSILON_EVAR_ID,
+    d.ARTICLE_TITLE,
+    d.EMAIL_CATEGORY,
+    d.EMAIL_SUB_CATEGORY,
+    d.SEND_DATE,
+    d.MESSAGE_NAME,
+    d.TAG_M_TEXT,
+    d.SUBJECT_LINE_TEXT,
+    d.CAMPAIGN_NAME,
+    d.CAMPAIGN_ID,
+    d.CHANNEL_CODE,
+    d.CHANNEL_NAME,
+    t.TOTAL_READS,
+    d.EMAIL_READS,
+    COALESCE(cl.CL_READS, 0) CL_READS
+
+FROM deployment_level d
+LEFT JOIN total_reads_per_day t
+    ON d.SITECORE_EVAR_ID = t.SITECORE_EVAR_ID
+    AND d.DT = t.DT
+left join EMD_SITECORE_CL_ALL_DATA_TRAFFIC_VW cl
+    ON cl.SITECORE_EVAR_ID = d.SITECORE_EVAR_ID
+    AND cl.DT = t.DT 
+    AND cl.DEPLOYMENT_ID_EPSILON_EVAR_ID = d.DEPLOYMENT_ID_EPSILON_EVAR_ID
+;

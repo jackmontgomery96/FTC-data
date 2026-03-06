@@ -1,0 +1,279 @@
+create or replace view AUDIENCE_INSIGHTS_13867_PROD_DB.AIA_DATALAKE.EMD_MESSAGE_TO_CAMPAIGN_MAPPING_VW(
+	DEPLOYMENT_IDENTIFIER,
+	MESSAGE_NAME,
+	CAMPAIGN_IDENTIFIER,
+	TAG_M_TEXT,
+	MAX_ACTION_EVENT_DATE,
+	EMAIL_SUB_CATEGORY,
+	EMAIL_CATEGORY
+) as
+WITH data AS (
+    SELECT DISTINCT
+        deployment_identifier,
+        message_name,
+        subject_line_text,
+        tag_m_text,
+        -- CASE 
+        --     WHEN campaign_identifier = '' and campaign_identifier is null
+        --          AND lower(message_name) LIKE '%re:think%' 
+        --     THEN 'mgp_opr-eml-nsl-dummy'
+        --     ELSE campaign_identifier
+        -- END AS campaign_identifier,
+        campaign_identifier,
+        action_event_date
+
+    FROM email_activity_data
+    WHERE action_event_date >= '2021-01-01'
+      AND action_type_name = 'Click'
+      AND campaign_identifier IS NOT NULL
+      AND campaign_identifier LIKE '%-eml-%'
+      AND campaign_identifier NOT LIKE '%nsl_reg%'
+      -- AND (
+      --       LOWER(link_name) LIKE '%dek%'
+      --    OR LOWER(link_name) LIKE '%insights%'
+      --    OR LOWER(link_name) LIKE '%title%'
+      --    OR LOWER(link_name) LIKE '%body%'
+      --    OR LOWER(link_name) LIKE '%header%'
+      --    OR LOWER(link_name) LIKE '%headline%'
+      --    OR LOWER(link_name) LIKE '%promo%'
+      --    OR LOWER(link_name) LIKE '%logo%'
+      --    OR LOWER(link_name) LIKE '%cta%'
+      --    OR LOWER(link_name) LIKE '%highlights_oneclick%'
+      --    OR LOWER(link_name) LIKE '%account_button%'
+      --    OR LOWER(link_name) LIKE '%manage sub%'
+      --    OR LOWER(link_name) LIKE '%hero%'
+      --    OR LOWER(link_name) LIKE '%mck_publishing_guides%'
+      -- )
+),
+
+campaign_counts AS (
+    SELECT
+        deployment_identifier,
+        COUNT(DISTINCT campaign_identifier) AS campaign_count
+    FROM data
+    GROUP BY deployment_identifier
+),
+latest_campaign_from_mutiple_campaign AS (
+    SELECT
+        d.deployment_identifier,
+        d.message_name,
+        d.campaign_identifier,
+        d.action_event_date,
+        d.tag_m_text,
+        ROW_NUMBER() OVER (
+            PARTITION BY d.deployment_identifier
+            ORDER BY d.action_event_date DESC
+        ) AS rn
+    FROM data d
+    INNER JOIN campaign_counts c
+        ON d.deployment_identifier = c.deployment_identifier
+    WHERE c.campaign_count > 1
+),
+
+single_campaign AS (
+    SELECT
+        d.deployment_identifier,
+        d.message_name,
+        d.campaign_identifier,
+        d.tag_m_text,
+        MAX(d.action_event_date) AS max_action_event_date
+    FROM data d
+    INNER JOIN campaign_counts c
+        ON d.deployment_identifier = c.deployment_identifier
+    WHERE c.campaign_count = 1
+    GROUP BY
+        d.deployment_identifier,
+        d.message_name,
+        d.campaign_identifier,
+        d.tag_m_text
+),
+
+final_data AS (
+    SELECT
+        deployment_identifier,
+        message_name,
+        campaign_identifier,
+        tag_m_text,
+        action_event_date
+    FROM latest_campaign_from_mutiple_campaign
+    WHERE rn = 1
+
+    UNION ALL
+
+    SELECT
+        deployment_identifier,
+        message_name,
+        campaign_identifier,
+        tag_m_text,
+        max_action_event_date AS action_event_date
+    FROM single_campaign
+)
+
+SELECT
+    deployment_identifier,
+    message_name,
+    campaign_identifier,
+    tag_m_text,
+    action_event_date AS max_action_event_date,
+    
+    /* ---------------- EMAIL SUB CATEGORY ---------------- */
+    CASE
+        WHEN campaign_identifier LIKE '%other-eml-nsl-mip-mck%' THEN
+            CASE
+                WHEN MESSAGE_NAME LIKE '%Spanish Highlights%' THEN 'Spanish Highlights'
+                WHEN MESSAGE_NAME LIKE '%Portuguese Highlights%' THEN 'Destaques'
+                WHEN MESSAGE_NAME LIKE '%Top Ten%' THEN 'Top Ten Most Popular'
+                WHEN MESSAGE_NAME LIKE '%Arabic Highlights%' THEN 'Arabic Highlights'
+                ELSE 'Monthly Highlights'
+            END
+        WHEN lower(message_name) LIKE '%re:think%' THEN 'Rethink'
+        WHEN campaign_identifier LIKE '%-dre-%' THEN 'Daily Reads'
+        WHEN campaign_identifier LIKE '%-ofl-%' THEN 'Leading Off'
+        WHEN campaign_identifier LIKE '%-wkndrd-%' THEN 'Weekend Reads'
+        WHEN campaign_identifier LIKE '%fivefifty%' THEN 'Quarterly Five Fifty'
+        WHEN campaign_identifier LIKE '%-eml-shl-%' THEN 'Shortlist'
+        WHEN campaign_identifier LIKE '%-eml-cls-%' THEN 'McKinsey Classics'
+        WHEN campaign_identifier LIKE '%-chr-%' THEN 'Week In Charts'
+        WHEN campaign_identifier LIKE '%-dtp-%' THEN 'Data Points'
+        WHEN campaign_identifier LIKE '%-rld-%' THEN 'Readers & Leaders'
+        WHEN campaign_identifier LIKE '%-ttn-%' THEN 'Top Ten Most Popular'
+        WHEN campaign_identifier LIKE '%-mtg-%' THEN 'Mind the Gap'
+        -- WHEN campaign_identifier LIKE '%other-eml-nsl-mip-mck%' THEN 'Monthly Highlights'
+        WHEN campaign_identifier LIKE '%-dni-%' THEN 'Intersection'
+        WHEN campaign_identifier LIKE '%-imp-%' THEN 'Implementation Practice'
+        WHEN campaign_identifier LIKE '%-tfm-%' THEN 'Practice - Transformation'
+        WHEN campaign_identifier LIKE '%-nxn-%' THEN 'Next Normal'
+        WHEN campaign_identifier LIKE '%-onp-%' THEN 'On Point'
+        WHEN campaign_identifier LIKE '%arbnsl%' THEN 'Arabic Highlights'
+        WHEN campaign_identifier LIKE '%spansl%' OR campaign_identifier LIKE '%des-%' THEN 'Spanish Highlights'
+        WHEN campaign_identifier LIKE '%portnsl%' THEN 'Destaques'
+        WHEN campaign_identifier LIKE '%omcknsl%' THEN 'Only McKinsey'
+        WHEN campaign_identifier LIKE '%probguide%' THEN 'Mckinsey Guide to problem solving'
+        WHEN campaign_identifier LIKE '%unstuckguide%' THEN 'McKinsey Publishing Guide to Getting Unstuck'
+        WHEN campaign_identifier LIKE '%excelguide%' THEN 'Mckinsey Guide excelling as a leader'
+        WHEN campaign_identifier LIKE '%mangguide%' THEN 'Mckinsey Guide to managing yourself and others'
+        WHEN campaign_identifier LIKE '%-mkq-%' THEN 'McKinsey Quarterly'
+        WHEN campaign_identifier LIKE '%-moll-%' THEN 'Mckinsey on Lives & Legacies'
+        WHEN campaign_identifier LIKE '%-mbl-%' THEN 'McKinsey.com Blog / About Us'
+        WHEN campaign_identifier LIKE '%-alt-mhi-%' THEN 'McKinsey Health Institute'
+        WHEN campaign_identifier LIKE '%podcast%' THEN 'Podcast'
+        WHEN campaign_identifier LIKE '%davos%' THEN 'Mckinsey''s Davos Daily'
+        WHEN campaign_identifier LIKE '%-alt-mgi-%' THEN 'MGI Alert'
+        WHEN campaign_identifier LIKE '%-crswd-%' THEN 'The McKinsey Crossword'
+        WHEN campaign_identifier LIKE '%-alt-mat-%' THEN 'Author Talks'
+        WHEN campaign_identifier LIKE '%-mst-%' THEN 'Sustainability'
+        WHEN campaign_identifier LIKE '%-alt-dmk-%' THEN 'Digital'
+        WHEN campaign_identifier LIKE '%-mexp-%' THEN 'Explainers'
+        WHEN campaign_identifier LIKE '%-alt-blg%' THEN 'New at McKinsey'
+        WHEN campaign_identifier LIKE '%-alt-mem-%' THEN 'McKinsey Institute for Black Economic Mobility'
+        WHEN campaign_identifier LIKE '%-mop-%' THEN 'Operations'
+        WHEN campaign_identifier LIKE '%-pub-%' THEN 'Publishing'
+
+        WHEN campaign_identifier LIKE '%-alt-bnk-%'                             THEN 'Financial Services'
+        WHEN campaign_identifier LIKE '%-alt-ins-%'                             THEN 'Financial Services'
+        WHEN campaign_identifier LIKE '%-alt-pca-%'                             THEN 'Private Equity'
+        WHEN campaign_identifier LIKE '%-alt-msc-%'                             THEN 'Strategy'
+        WHEN campaign_identifier LIKE '%-alt-ma-%'                              THEN 'Strategy'
+        WHEN campaign_identifier LIKE '%-alt-rar-%'                             THEN 'Risk'
+        WHEN campaign_identifier LIKE '%-alt-pop-%'                             THEN 'Organization'
+        WHEN campaign_identifier LIKE '%-alt-gms-%'                             THEN 'Marketing & Sales'
+        WHEN campaign_identifier LIKE '%-alt-mco-%'                             THEN 'Consumer & Retail'
+        WHEN campaign_identifier LIKE '%-alt-ret-%'                             THEN 'Consumer & Retail'
+        WHEN campaign_identifier LIKE '%-alt-lfs-%'                             THEN 'Life Sciences'
+        WHEN campaign_identifier LIKE '%-alt-tmt-%'                             THEN 'High Tech, Telecoms & Internet'
+        WHEN campaign_identifier LIKE '%-alt-dna_qb-%'                          THEN 'Artificial Intelligence'
+        WHEN campaign_identifier LIKE '%-alt-dna_mt-%'                          THEN 'DnA - MTech'
+        WHEN campaign_identifier LIKE '%-alt-dna_lp-%'                          THEN 'DnA - Leap / Business Building'
+        WHEN campaign_identifier LIKE '%-alt-ain_mcfm-%'                        THEN 'Advanced Industries'
+        WHEN campaign_identifier LIKE '%-alt-ain_ad-%'                          THEN 'Aerospace & Defense'
+        WHEN campaign_identifier LIKE '%-alt-ain_aa-%'                          THEN 'Automotive & Assembly'
+        WHEN campaign_identifier LIKE '%-alt-ain_ie-%'                          THEN 'Industrials & Electronics'
+        WHEN campaign_identifier LIKE '%-alt-ain_sc-%'                          THEN 'Semiconductors'
+        WHEN campaign_identifier LIKE '%-alt-gem-%'                             THEN 'Energy, Resources & Materials (GEM)'
+        WHEN campaign_identifier LIKE '%-alt-tli-%'                             THEN 'Travel, Logistics & Infrastructure'
+        WHEN campaign_identifier LIKE '%-alt-tli_tr-%' THEN 'Travel'
+        WHEN campaign_identifier LIKE '%-alt-tli_lo-%' THEN 'Logistics'
+        WHEN campaign_identifier LIKE '%-alt-tli_in-%' THEN 'Infrastructure'
+        WHEN campaign_identifier LIKE '%-alt-gep-%'                             THEN 'Geopolitics'
+
+        /* ── SHaPE practices (sub-codes first, then general) ── */
+        WHEN campaign_identifier LIKE '%-alt-shp_hc-%'                          THEN 'Healthcare Systems & Services'
+        WHEN campaign_identifier LIKE '%-alt-shp_ss-%'                          THEN 'Social Sector'
+        WHEN campaign_identifier LIKE '%-alt-shp_ps-%'                          THEN 'Public Sector'
+        WHEN campaign_identifier LIKE '%-alt-shp_edu-%'                         THEN 'Education'
+        WHEN campaign_identifier LIKE '%-alt-shp%'                              THEN 'SHaPE (Other)'
+
+        /* ── Regions & Countries ── */
+        WHEN campaign_identifier LIKE '%-alt-eur-%'                             THEN 'Europe'
+        WHEN campaign_identifier LIKE '%-alt-asx-%'                             THEN 'Asia-Pacific'
+        WHEN campaign_identifier LIKE '%-alt-chn-%'                             THEN 'China'
+        WHEN campaign_identifier LIKE '%-alt-ind-%'                             THEN 'India'
+        WHEN campaign_identifier LIKE '%-alt-aus-%'                             THEN 'Australia'
+        WHEN campaign_identifier LIKE '%-alt-can-%'                             THEN 'Canada'
+        WHEN campaign_identifier LIKE '%-alt-swe-%'                             THEN 'Sweden'
+        WHEN campaign_identifier LIKE '%-alt-ind-%'                             THEN 'India'
+
+        /* ── No Sponsor / catch-all ── */
+        WHEN campaign_identifier LIKE '%-alt-nos-%'                             THEN 'No Sponsor'
+        ELSE 'Other'
+    END AS email_sub_category,
+
+    /* ---------------- EMAIL CATEGORY ---------------- */
+    CASE
+        WHEN tag_m_text LIKE '%bundles%'
+            THEN 'Bundle'
+
+        WHEN tag_m_text LIKE '%promo%'
+            THEN 'Promotion'
+            
+        WHEN campaign_identifier LIKE '%bundle%'
+            THEN 'Bundle'
+
+        WHEN campaign_identifier LIKE '%-gui-%'
+          OR campaign_identifier LIKE '%emailguide%'
+          OR campaign_identifier LIKE '%confirmguide%'
+          OR campaign_identifier LIKE '%mangguide%'
+          OR campaign_identifier LIKE '%probguide%'
+          OR campaign_identifier LIKE '%unstuckguide%'
+          OR campaign_identifier LIKE '%excelguide%'
+            THEN 'Guide'
+
+        WHEN campaign_identifier LIKE '%onb_%'
+          OR campaign_identifier LIKE '%-nur-%'
+          OR campaign_identifier LIKE '%-rtm-%'
+          OR REGEXP_LIKE(campaign_identifier, 'other-eml-(sr|or)[0-9]+-')
+            THEN 'Onboarding'
+
+        WHEN campaign_identifier LIKE '%-nsl-%'
+          OR campaign_identifier LIKE '%wkndrd%'
+          OR campaign_identifier LIKE '%fivefifty%'
+          OR campaign_identifier LIKE '%ofl%'
+          OR campaign_identifier LIKE '%ttn%'
+          OR campaign_identifier LIKE '%cls%'
+          OR campaign_identifier LIKE '%shl%'
+          OR campaign_identifier LIKE '%rld%'
+          OR campaign_identifier LIKE '%chr%'
+          OR campaign_identifier LIKE '%dtp%'
+          OR campaign_identifier LIKE '%mhl%'
+          OR campaign_identifier LIKE '%mtg%'
+          OR campaign_identifier LIKE '%omcknsl%'
+          OR campaign_identifier LIKE '%spansl%'
+          OR campaign_identifier LIKE '%portnsl%'
+          OR campaign_identifier LIKE '%arbnsl%'
+          OR campaign_identifier LIKE '%onp%'
+          OR campaign_identifier LIKE '%dre%'
+          OR campaign_identifier LIKE '%des%'
+          OR campaign_identifier LIKE '%dni%'
+          OR campaign_identifier LIKE '%nxn%'
+            THEN 'Newsletter'
+
+        WHEN campaign_identifier LIKE '%-alt-%'
+          OR campaign_identifier LIKE '%podcast%'
+          OR campaign_identifier LIKE '%davos%'
+          OR campaign_identifier LIKE '%theme-eml%'
+          OR campaign_identifier LIKE '%meetpartners%'
+          OR campaign_identifier LIKE '%bundle%'
+            THEN 'Alert'
+        ELSE 'Other'
+    END AS email_category
+FROM final_data;

@@ -1,0 +1,5 @@
+# FTC-JM Data Processing — Python dependencies
+# Python 3.10+
+
+pandas>=2.0
+openpyxl>=3.1

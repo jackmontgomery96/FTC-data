@@ -1,0 +1,15 @@
+# AIA Snowflake Infrastructure — Python dependencies
+# Python 3.11+
+
+# dbt
+dbt-snowflake>=1.7,<3.0
+
+# Snowflake connectivity (scripts + validation)
+snowflake-connector-python>=3.5,<4.0
+cryptography>=42.0,<44.0
+
+# Local development
+python-dotenv>=1.0,<2.0
+
+# Testing
+pytest>=7.0,<9.0

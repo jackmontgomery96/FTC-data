@@ -5,12 +5,14 @@ extracts course entries, and outputs machine-readable CSV.
 """
 import argparse
 import re
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
 from openpyxl import load_workbook
 
 from config import (
+    BASE_FLOW_ALPHANUMERIC_JOB_CODES,
     COURSE_TYPES,
     DAY_HEADERS,
     JOB_CODE_COLUMNS,
@@ -54,6 +56,74 @@ def _looks_like_job_code(val) -> bool:
     return bool(re.match(r"^\d{4,6}$", s))
 
 
+def _looks_like_alphanumeric_job_code(val) -> bool:
+    """Check if value looks like an alphanumeric job code (e.g. QA, 97110 AMT, 97110AMTI)."""
+    if not val:
+        return False
+    s = str(val).strip()
+    if len(s) < 2 or len(s) > 30:
+        return False
+    if s.upper() in ("GROUP", "GROUP STATUS"):
+        return False
+    # Alphanumeric with optional spaces, hyphens, slashes, parentheses (e.g. "97110 AMTI (QA)")
+    return bool(re.match(r"^[A-Za-z0-9][A-Za-z0-9\s\-/()]*$", s))
+
+
+def _is_valid_job_code(val, alphanumeric_codes: list[str]) -> bool:
+    """Return True if value is numeric (4-6 digits), alphanumeric pattern, or matches known codes."""
+    if not val:
+        return False
+    s = str(val).strip()
+    if _looks_like_job_code(val):
+        return True
+    if _looks_like_alphanumeric_job_code(val):
+        return True
+    s_upper = s.upper()
+    for code in alphanumeric_codes:
+        if code.upper() == s_upper or code.upper() in s_upper:
+            return True
+    return False
+
+
+def find_job_blocks_base_flow(ws) -> list[tuple[int, str]]:
+    """
+    Find job code blocks in base_flow format: scan cols 1-5 at each block start row.
+    Uses orange highlighting as primary signal: any orange cell with a value = job code.
+    Fallback: 4-6 digit numeric or alphanumeric codes from BASE_FLOW_ALPHANUMERIC_JOB_CODES.
+    Returns list of (start_row, job_code).
+    """
+    day_header = _find_day_header_row(ws, 1)
+    if not day_header:
+        return []
+    data_start = day_header + 1
+    blocks = []
+    for row_idx in range(data_start, ws.max_row + 1, 9):
+        job_code = None
+        for col_idx in range(1, min(6, ws.max_column + 1)):  # cols 1-5 (job code area)
+            cell = ws.cell(row=row_idx, column=col_idx)
+            val = cell.value
+            if not val:
+                continue
+            s = str(val).strip()
+            if not s or s.upper() in ("GROUP", "GROUP STATUS"):
+                continue
+            # Orange highlight = treat as job code regardless of pattern
+            if _is_orange_cell(cell):
+                job_code = s
+                break
+        if job_code:
+            blocks.append((row_idx, job_code))
+            continue
+        # Fallback: pattern-based validation (4-6 digit or alphanumeric list)
+        for col_idx in range(1, min(6, ws.max_column + 1)):
+            cell = ws.cell(row=row_idx, column=col_idx)
+            val = cell.value
+            if val and _is_valid_job_code(val, BASE_FLOW_ALPHANUMERIC_JOB_CODES):
+                blocks.append((row_idx, str(val).strip()))
+                break
+    return blocks
+
+
 def find_job_blocks(ws) -> list[tuple[int, str]]:
     """
     Find all job code blocks by scanning for orange-filled cells in JOB_CODE_COLUMNS.
@@ -75,13 +145,12 @@ def find_job_blocks(ws) -> list[tuple[int, str]]:
                     blocks.append((row_idx, job_code))
                     seen_rows.add(row_idx)
                 break
-    # Fallback: Excel theme colors may not have .rgb; try job-code pattern in cols 1-2 only
-    # (cols 3+ may contain course numbers from the schedule grid)
+    # Fallback: Excel theme colors may not have .rgb; try job-code pattern (numeric or alphanumeric)
     if not blocks:
         for row_idx in range(1, min(ws.max_row + 1, 500)):
             for col_idx in range(1, min(3, ws.max_column + 1)):
                 cell = ws.cell(row=row_idx, column=col_idx)
-                if cell.value and _looks_like_job_code(cell.value):
+                if cell.value and _is_valid_job_code(cell.value, BASE_FLOW_ALPHANUMERIC_JOB_CODES):
                     job_code = str(cell.value).strip()
                     blocks.append((row_idx, job_code))
                     break
@@ -98,7 +167,7 @@ def _find_day_header_row(ws, block_start_row: int, max_search: int = 20) -> int 
     return None
 
 
-def _build_day_column_map(ws, header_row: int) -> list[tuple[int, int, str]]:
+def _build_day_column_map(ws, header_row: int) -> list[tuple[int, int, str, int]]:
     """
     Build list of (week_index, day_index, day_name, col_index) for Mon-Fri only.
     Scans rightward from header row; day columns repeat Mon..Sun per week.
@@ -267,20 +336,32 @@ def _parse_base_flow_tables(ws) -> list[dict]:
     Slot 2: job_code_row+3, job_code_row+4, job_code_row+5
     Slot 3: job_code_row+6, job_code_row+7, job_code_row+8
     """
-    blocks = find_job_blocks(ws)
+    blocks = find_job_blocks_base_flow(ws)
     if not blocks:
+        return []
+    # Day headers (Monday, Tuesday, etc.) are in a row above the first block
+    day_header = _find_day_header_row(ws, 1, max_search=50)
+    week_map = _build_day_column_map(ws, day_header) if day_header else _build_week_column_map(ws, header_row=1)
+    if not week_map:
         return []
     all_records = []
     for job_code_row, job_code in blocks:
-        header_row = job_code_row - 1
-        if header_row < 1:
-            continue
         data_end = job_code_row + 8
-        week_map = _build_week_column_map(ws, header_row)
         if not week_map:
             continue
         for week, day_idx, day_name, col in week_map:
             course_day_from_start = (week - 1) * 5 + day_idx
+            # Count non-empty slots for this (job_code, week, day)
+            filled_slot_count = 0
+            for s in range(3):
+                nr = job_code_row + s * 3
+                dr = job_code_row + s * 3 + 1
+                nv = ws.cell(row=nr, column=col).value
+                dv = ws.cell(row=dr, column=col).value
+                cn = str(nv).strip() if nv else ""
+                cd = str(dv).strip() if dv else ""
+                if cn or cd:
+                    filled_slot_count += 1
             for slot in range(3):
                 num_row = job_code_row + slot * 3
                 desc_row = job_code_row + slot * 3 + 1
@@ -310,6 +391,8 @@ def _parse_base_flow_tables(ws) -> list[dict]:
                     "course_date_day": day_name,
                     "course_day_from_start": course_day_from_start,
                     "course_type": course_type,
+                    "daily_courses_scheduled": filled_slot_count,
+                    "course_time_slot": slot + 1,
                 })
     return all_records
 
@@ -352,6 +435,8 @@ def parse_block_grid(ws, block_start_row: int, block_end_row: int, job_code: str
                     "course_date_day": day_name,
                     "course_day_from_start": course_day_from_start,
                     "course_type": course_type,
+                    "daily_courses_scheduled": "",
+                    "course_time_slot": "",
                 })
     return records
 
@@ -420,6 +505,83 @@ def _debug_dump(ws) -> None:
             print("    >>> No cell content in first 5 data rows - check if data is in different columns/rows")
 
 
+def _clean_and_validate_record(record: dict) -> dict:
+    """
+    Normalize values, add review column (0/1), and flag rows needing manual review.
+    - job_code: replace internal spaces with underscore; must be alphanumeric
+    - course_number: alphanumeric (A-Za-z0-9, hyphen) or exactly RTS/SOJT
+    - course_date_week, course_day_from_start: must be integers
+    - All string columns: strip (left-justified)
+    """
+    review = 0
+
+    # job_code: strip, replace internal spaces with underscore
+    job_code = str(record.get("job_code", "")).strip()
+    job_code = re.sub(r"\s+", "_", job_code)
+    if not job_code:
+        review = 1
+    elif not re.match(r"^[A-Za-z0-9_\-/()]+$", job_code):
+        review = 1
+    record["job_code"] = job_code
+
+    # course_number: alphanumeric or RTS/SOJT only
+    course_num = str(record.get("course_number", "")).strip()
+    if course_num and course_num != "RTS/SOJT" and not re.match(r"^[A-Za-z0-9\-]+$", course_num):
+        review = 1
+    record["course_number"] = course_num
+
+    # course_description: strip
+    record["course_description"] = str(record.get("course_description", "")).strip()
+
+    # course_date_week: must be integer
+    try:
+        record["course_date_week"] = int(record.get("course_date_week", 0))
+    except (TypeError, ValueError):
+        review = 1
+        record["course_date_week"] = record.get("course_date_week", 0)
+
+    # course_date_day: strip
+    record["course_date_day"] = str(record.get("course_date_day", "")).strip()
+
+    # course_day_from_start: must be integer
+    try:
+        record["course_day_from_start"] = int(record.get("course_day_from_start", 0))
+    except (TypeError, ValueError):
+        review = 1
+        record["course_day_from_start"] = record.get("course_day_from_start", 0)
+
+    # course_type: strip
+    record["course_type"] = str(record.get("course_type", "")).strip()
+
+    # Empty job_code or course_number when row has course data
+    if not job_code and (course_num or record["course_description"]):
+        review = 1
+
+    # daily_courses_scheduled, course_time_slot: int 1-3 for base_flow, else empty (standard format)
+    dcs = record.get("daily_courses_scheduled", "")
+    cts = record.get("course_time_slot", "")
+    if dcs != "" and cts != "":
+        try:
+            dcs_val = int(dcs)
+            cts_val = int(cts)
+            if dcs_val not in (1, 2, 3) or cts_val not in (1, 2, 3):
+                review = 1
+            record["daily_courses_scheduled"] = dcs_val
+            record["course_time_slot"] = cts_val
+        except (TypeError, ValueError):
+            review = 1
+
+    # Flag "coming" or "continue" in any string field
+    for key in ("job_code", "course_number", "course_description", "course_date_day", "course_type"):
+        val = str(record.get(key, "")).lower()
+        if "coming" in val or "continue" in val:
+            review = 1
+            break
+
+    record["review"] = review
+    return record
+
+
 def _get_worksheet(wb, sheet_spec):
     """Resolve sheet_spec (int index or str name) to worksheet."""
     if sheet_spec is None:
@@ -455,7 +617,9 @@ def process_excel(filepath: Path, sheet=None, debug: bool = False) -> list[dict]
     all_records = []
 
     if _detect_base_flow_format(ws):
-        if blocks:
+        base_blocks = find_job_blocks_base_flow(ws)
+        week_map = _build_week_column_map(ws, header_row=1) if base_blocks else []
+        if base_blocks and week_map:
             all_records = _parse_base_flow_tables(ws)
         else:
             all_records = []
@@ -474,7 +638,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Print parsed data without writing CSV")
     parser.add_argument("--debug", action="store_true", help="Print diagnostic info (blocks, colors, sample cells)")
     parser.add_argument("--input", type=Path, default=None, help="Input Excel file (default: first in input/)")
-    parser.add_argument("--sheet", default=None, help="Sheet to process: name or 0-based index (default: first sheet). Use --debug to list sheets.")
+    parser.add_argument("--sheet", default=None, help="Sheet to process: name or 0-based index (default: base_flow). Use --debug to list sheets.")
     args = parser.parse_args()
 
     project_root = Path(__file__).resolve().parent
@@ -497,8 +661,9 @@ def main():
             print(f"File not found: {filepath}")
             continue
         print(f"Processing {filepath.name}...")
-        sheet_spec = int(args.sheet) if args.sheet and args.sheet.isdigit() else args.sheet
+        sheet_spec = int(args.sheet) if args.sheet and args.sheet.isdigit() else (args.sheet or "base_flow")
         records = process_excel(filepath, sheet=sheet_spec, debug=args.debug)
+        records = [_clean_and_validate_record(r) for r in records]
         print(f"  Parsed {len(records)} course records")
 
         if args.dry_run:
@@ -509,7 +674,8 @@ def main():
             continue
 
         df = pd.DataFrame(records, columns=OUTPUT_COLUMNS)
-        output_path = output_dir / f"{filepath.stem}_schedule.csv"
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        output_path = output_dir / f"{filepath.stem}_schedule_{timestamp}.csv"
         df.to_csv(output_path, index=False)
         print(f"  Output saved to {output_path}")
 

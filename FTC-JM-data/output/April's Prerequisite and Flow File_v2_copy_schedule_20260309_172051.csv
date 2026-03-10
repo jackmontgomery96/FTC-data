@@ -1,0 +1,1214 @@
+job_code,course_number,course_description,course_date_week,course_date_day,course_day_from_start,course_type,daily_courses_scheduled,course_time_slot,review
+01308,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+01308,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+01308,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+01308,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+01308,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+01308,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+01308,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+01308,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+01308,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+01308,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+01308,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+01308,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+01308,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+01308,85218,NH Aircraft Fam Overview (4.0 Hours),2,Thursday,9,Classroom,3,1,0
+01308,TR011285,Fall Protection (2.0 Hours),2,Thursday,9,Classroom,3,2,0
+01308,6C66193,WB: Aircraft Confined Space 6C66193 - see SharePoint for instructions,2,Thursday,9,Classroom,3,3,0
+01308,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,2,1,1
+01308,N/A,"WB (urgent) respirator, see Resources in SharePoint for instructions (when not in class)",2,Friday,10,Classroom,2,2,1
+01308,83607,OPS Navigating Engineering Requirements (All Day),3,Monday,11,Classroom,3,1,0
+01308,TR009940,Respirator Training for Users - Fit Test,3,Monday,11,Classroom,3,2,0
+01308,N/A,WB: EDC Welcome Packet (when not in class),3,Monday,11,Classroom,3,3,1
+01308,85230D,PDD Training: Mechanical Drawings (4.0 Hours),3,Tuesday,12,Classroom,3,1,0
+01308,85230P,PDD Training: Mechanical PSDS (2.0 Hours),3,Tuesday,12,Classroom,3,2,0
+01308,85230C,PDD Training: Mechanical CMES (2.0 Hours),3,Tuesday,12,Classroom,3,3,0
+01308,85243A,Compliance Training Assessment (3.0 Hours),3,Wednesday,13,Classroom,1,1,0
+01308,N/A,Manager Line Placeholder,3,Thursday,14,Validation,2,1,1
+01308,N/A,See office to assess completion of classes,3,Thursday,14,Validation,2,2,1
+01308,RTS/SOJT,RTS/SOJT,3,Friday,15,RTS/SOJT,1,1,0
+03905,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+03905,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+03905,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+03905,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+03905,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+03905,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+03905,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+03905,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+03905,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+03905,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+03905,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+03905,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+03905,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+03905,85218,NH Aircraft Fam Overview (4.0 Hours),2,Thursday,9,Classroom,3,1,0
+03905,TR011285,Fall Protection (2.0 Hours),2,Thursday,9,Classroom,3,2,0
+03905,6C66193,WB: Aircraft Confined Space 6C66193 - see SharePoint for instructions,2,Thursday,9,Classroom,3,3,0
+03905,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,2,1,1
+03905,N/A,"WB (urgent) respirator, see Resources in SharePoint for instructions (when not in class)",2,Friday,10,Classroom,2,2,1
+03905,83607,OPS Navigating Engineering Requirements (All Day),3,Monday,11,Classroom,3,1,0
+03905,TR009940,Respirator Training for Users - Fit Test,3,Monday,11,Misc,3,2,0
+03905,N/A,WB: EDC Welcome Packet (All Day),3,Monday,11,Classroom,3,3,1
+03905,85230D,PDD Training: Mechanical Drawings (4.0 Hours),3,Tuesday,12,Classroom,3,1,0
+03905,85230P,PDD Training: Mechanical PSDS (2.0 Hours),3,Tuesday,12,Classroom,3,2,0
+03905,85230C,PDD Training: Mechanical CMES (2.0 Hours),3,Tuesday,12,Classroom,3,3,0
+03905,85243A,Compliance Training Assessment (3.0 Hours),3,Wednesday,13,Classroom,1,1,0
+03905,N/A,Manager Line Placeholder,3,Thursday,14,Validation,2,1,1
+03905,N/A,See office to assess completion of classes,3,Thursday,14,Validation,2,2,1
+03905,RTS/SOJT,RTS/SOJT,3,Friday,15,RTS/SOJT,1,1,0
+30005,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+30005,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+30005,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+30005,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+30005,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+30005,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+30005,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+30005,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+30005,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+30005,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+30005,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+30005,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+30005,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+30005,Web,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+30005,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+30005,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Hands-on,1,1,0
+30005,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Hands-on,1,1,0
+30005,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Hands-on,1,1,0
+30005,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Hands-on,1,1,0
+30005,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Hands-on,1,1,0
+30005,TR014605,Manufacturing Measuring Tools (All Day),4,Monday,16,Classroom,1,1,0
+30005,TR009137,Torque Fundamentals (All Day),4,Tuesday,17,Classroom,1,1,0
+30005,6C64823,Safety Cable (All Day),4,Wednesday,18,Classroom,1,1,0
+30005,TR000687,Sealing Essentials (All Day),4,Thursday,19,Classroom,1,1,0
+30005,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+30005,6C62890,Alodine (5.5 Hours),5,Monday,21,Classroom,1,1,0
+30005,85218,NH Aircraft Fam Overview (4.0 Hours),5,Tuesday,22,Classroom,2,1,0
+30005,6C62475,Fit Up & Shim (4.0 Hours),5,Tuesday,22,Classroom,2,2,0
+30005,83607,OPS Navigating Engineering Requirements (All Day),5,Wednesday,23,Classroom,1,1,0
+30005,79976,OPS Intro to Corrosion (4 Hours),5,Thursday,24,Classroom,2,1,0
+30005,Coming Soon,Hands On Spec Navigation,5,Thursday,24,Classroom,2,2,1
+30005,79981,Mech Hands on Project: Bolt & Torque (All Day),5,Friday,25,Hands-on,1,1,0
+30005,TR003532,Seal: Fay and Prepack (5.0 Hours),6,Monday,26,Classroom,1,1,0
+30005,TR002813,B&G -13 (All Day),6,Tuesday,27,Lab,1,1,0
+30005,TR002806,B&G -6 (4.0 Hours),6,Wednesday,28,Lab,1,1,0
+30005,N/A,"MAKEUP DAY
+Anything Needed",6,Thursday,29,Make-up,1,1,1
+30005,N/A,"MAKEUP DAY
+Anything Needed",6,Friday,30,Make-up,1,1,1
+30005,77140,Mech Hands on Project: Countersink (Day 1),7,Monday,31,Hands-on,1,1,0
+30005,77140,Mech Hands on Project: Countersink (Final Day),7,Tuesday,32,Hands-on,1,1,0
+30005,79979,Mech Hands on Project: Riveting & Bucking (Day 1),7,Wednesday,33,Hands-on,1,1,0
+30005,79979,Mech Hands on Project: Riveting & Bucking (Final Day),7,Thursday,34,Hands-on,1,1,0
+30005,80150,Mech Hands on Project: FV Rivet Installation (All Day),7,Friday,35,Hands-on,1,1,0
+30005,79980,Mech Hands on Project: Hi-Lok & Huck Bolt (Day 1),8,Monday,36,Hands-on,1,1,0
+30005,79980,Mech Hands on Project: Hi-Lok & Huck Bolt (Final Day),8,Tuesday,37,Hands-on,1,1,0
+30005,TR002201,Mech Hands on Project: Power Island (All Day),8,Wednesday,38,Hands-on,1,1,0
+30005,79165,Mech Hands on Project: Midterm Assessment (Day 1),8,Thursday,39,Hands-on,1,1,0
+30005,79165,Mech Hands on Project: Midterm Assessment (Final Day),8,Friday,40,Hands-on,1,1,0
+30005,84262,Mech Hands on Project: Back Marking & Drilling (All Day),9,Monday,41,Hands-on,1,1,0
+30005,80139,Mech Hands on Project: 90 Degree Drill Operations (All Day),9,Tuesday,42,Hands-on,1,1,0
+30005,84849,Mech Hands on Project: Advanced / Ambidextrous Drilling (Day 1),9,Wednesday,43,Hands-on,1,1,0
+30005,84849,Mech Hands on Project: Advanced / Ambidextrous Drilling (Final Day),9,Thursday,44,Hands-on,1,1,0
+30005,80170,Mech Hands on Project: Thick Structure Drilling (All Day),9,Friday,45,Hands-on,1,1,0
+30005,80168,Mech Hands on Project: Large Fastener Installation (All Day),10,Monday,46,Hands-on,1,1,0
+30005,80224,Mech Hands on Project: Thin Material Drill/Fasten (All Day),10,Tuesday,47,Hands-on,1,1,0
+30005,76475,Mech Hands on Project: Structures GSP (Day 1),10,Wednesday,48,Hands-on,1,1,0
+30005,76475,Mech Hands on Project: Structures GSP (Day 2),10,Thursday,49,Hands-on,1,1,0
+30005,76475,Mech Hands on Project: Structures GSP (Final Day),10,Friday,50,Hands-on,1,1,0
+30005,76459WT,Structures Assembly Knowledge Assessment,11,Monday,51,Classroom,1,1,0
+30005,76459,Mech Hands on Project: Structures Capstone (Day 1),11,Tuesday,52,Hands-on,1,1,0
+30005,76459,Mech Hands on Project: Structures Capstone (Day 2),11,Wednesday,53,Hands-on,1,1,0
+30005,76459,Mech Hands on Project: Structures Capstone (Final Day),11,Thursday,54,Hands-on,1,1,0
+30005,80161,777 - Mech Hands on Project: Composite Drilling Techniques (All Day),11,Friday,55,Hands-on,1,1,0
+30005,TR000690,Seal: Body/Fillet/Fastener/Injection (All Day),12,Monday,56,Classroom,1,1,0
+30005,85243A,Compliance Training Assessment (3.0 Hours),12,Tuesday,57,Classroom,1,1,0
+30005,85230D,PDD Training: Mechanical Drawings (4.0 Hours),12,Wednesday,58,Classroom,3,1,0
+30005,85230P,PDD Training: Mechanical PSDS (2.0 Hours),12,Wednesday,58,Classroom,3,2,0
+30005,85230C,PDD Training: Mechanical CMES (2.0 Hours),12,Wednesday,58,Classroom,3,3,0
+30005,N/A,Manager Line Placeholder,12,Thursday,59,Validation,2,1,1
+30005,N/A,See office to assess completion of classes,12,Thursday,59,Validation,2,2,1
+30005,RTS/SOJT,RTS/SOJT,12,Friday,60,RTS/SOJT,1,1,0
+31606,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+31606,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+31606,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+31606,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+31606,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,3,1,0
+31606,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,3,2,0
+31606,TR020329,"OPS Intank Fit Check (1 Hour) - 316s, 591s, 590s",1,Wednesday,3,Classroom,3,3,0
+31606,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+31606,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+31606,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+31606,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+31606,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+31606,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+31606,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+31606,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+31606,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+31606,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+31606,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+31606,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+31606,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+31606,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+31606,TR014605,Manufacturing Measuring Tools (All Day),4,Monday,16,Classroom,1,1,0
+31606,TR009137,Torque Fundamentals (All Day),4,Tuesday,17,Classroom,1,1,0
+31606,6C64823,Safety Cable (All Day),4,Wednesday,18,Classroom,1,1,0
+31606,TR000687,Sealing Essentials (All Day),4,Thursday,19,Classroom,1,1,0
+31606,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+31606,6C62890,Alodine (5.5 Hours),5,Monday,21,Classroom,1,1,0
+31606,85218,NH Aircraft Fam Overview (4.0 Hours),5,Tuesday,22,Classroom,2,1,0
+31606,6C62475,Fit Up & Shim (4.0 Hours),5,Tuesday,22,Classroom,2,2,0
+31606,83607,OPS Navigating Engineering Requirements (All Day),5,Wednesday,23,Classroom,1,1,0
+31606,79976,OPS Intro to Corrosion (4 Hours),5,Thursday,24,Classroom,2,1,0
+31606,Coming Soon,Hands On Spec Navigation,5,Thursday,24,Classroom,2,2,1
+31606,79981,Mech Hands on Project: Bolt & Torque (All Day),5,Friday,25,Hands-on,1,1,0
+31606,TR003532,Seal: Fay and Prepack (5.0 Hours),6,Monday,26,Classroom,1,1,0
+31606,TR002804,B&G -4 (4.0 Hours),6,Tuesday,27,Lab,1,1,0
+31606,TR002806,B&G -6 (4.0 Hours),6,Wednesday,28,Lab,1,1,0
+31606,N/A,"MAKEUP DAY
+Anything Needed",6,Thursday,29,Make-up,1,1,1
+31606,N/A,"MAKEUP DAY
+Anything Needed",6,Friday,30,Make-up,1,1,1
+31606,77140,Mech Hands on Project: Countersink (Day 1),7,Monday,31,Hands-on,1,1,0
+31606,77140,Mech Hands on Project: Countersink (Final Day),7,Tuesday,32,Hands-on,1,1,0
+31606,79979,Mech Hands on Project: Riveting & Bucking (Day 1),7,Wednesday,33,Hands-on,1,1,0
+31606,79979,Mech Hands on Project: Riveting & Bucking (Final Day),7,Thursday,34,Hands-on,1,1,0
+31606,80150,Mech Hands on Project: FV Rivet Installation (All Day),7,Friday,35,Hands-on,1,1,0
+31606,79980,Mech Hands on Project: Hi-Lok & Huck Bolt (Day 1),8,Monday,36,Hands-on,1,1,0
+31606,79980,Mech Hands on Project: Hi-Lok & Huck Bolt (Final Day),8,Tuesday,37,Hands-on,1,1,0
+31606,TR002201,Mech Hands on Project: Power Island (All Day),8,Wednesday,38,Hands-on,1,1,0
+31606,79165,Mech Hands on Project: Midterm Assessment (Day 1),8,Thursday,39,Hands-on,1,1,0
+31606,79165,Mech Hands on Project: Midterm Assessment (Final Day),8,Friday,40,Hands-on,1,1,0
+31606,84262,Mech Hands on Project: Back Marking & Drilling (All Day),9,Monday,41,Hands-on,1,1,0
+31606,80139,Mech Hands on Project: 90 Degree Drill Operations (All Day),9,Tuesday,42,Hands-on,1,1,0
+31606,84849,Mech Hands on Project: Advanced / Ambidextrous Drilling (Day 1),9,Wednesday,43,Hands-on,1,1,0
+31606,84849,Mech Hands on Project: Advanced / Ambidextrous Drilling (Final Day),9,Thursday,44,Hands-on,1,1,0
+31606,80170,Mech Hands on Project: Thick Structure Drilling (All Day),9,Friday,45,Hands-on,1,1,0
+31606,80168,Mech Hands on Project: Large Fastener Installation (All Day),10,Monday,46,Hands-on,1,1,0
+31606,80224,Mech Hands on Project: Thin Material Drill/Fasten (All Day),10,Tuesday,47,Hands-on,1,1,0
+31606,76475,Mech Hands on Project: Structures GSP (Day 1),10,Wednesday,48,Hands-on,1,1,0
+31606,76475,Mech Hands on Project: Structures GSP (Day 2),10,Thursday,49,Hands-on,1,1,0
+31606,76475,Mech Hands on Project: Structures GSP (Final Day),10,Friday,50,Hands-on,1,1,0
+31606,76459WT,Structures Assembly Knowledge Assessment,11,Monday,51,Classroom,1,1,0
+31606,76459,Mech Hands on Project: Structures Capstone (Day 1),11,Tuesday,52,Hands-on,1,1,0
+31606,76459,Mech Hands on Project: Structures Capstone (Day 2),11,Wednesday,53,Hands-on,1,1,0
+31606,76459,Mech Hands on Project: Structures Capstone (Final Day),11,Thursday,54,Hands-on,1,1,0
+31606,80161,777 - Mech Hands on Project: Composite Drilling Techniques (All Day),11,Friday,55,Hands-on,1,1,0
+31606,TR000752,Seal: Integral Fillet/Fastener/Injection (Day 1),12,Monday,56,Classroom,1,1,0
+31606,TR000752,"Seal: Integral Fillet/Fastener/Injection (Final Day, 4 Hours)",12,Tuesday,57,Classroom,3,1,0
+31606,TR011285,Fall Protection (2.0 Hours),12,Tuesday,57,Classroom,3,2,0
+31606,N/A,WB: Mechanic's Web Based Checklist (when not in class),12,Tuesday,57,Classroom,3,3,1
+31606,TR000690,Seal: Body/Fillet/Fastener/Injection (All Day),12,Wednesday,58,Classroom,1,1,0
+31606,85243A,Compliance Training Assessment (3.0 Hours),12,Thursday,59,Classroom,1,1,0
+31606,85230D,PDD Training: Mechanical Drawings (4.0 Hours),12,Friday,60,Classroom,3,1,0
+31606,85230P,PDD Training: Mechanical PSDS (2.0 Hours),12,Friday,60,Classroom,3,2,0
+31606,85230C,PDD Training: Mechanical CMES (2.0 Hours),12,Friday,60,Classroom,3,3,0
+31606,N/A,Manager Line Placeholder,13,Monday,61,Validation,2,1,1
+31606,N/A,See office to assess completion of classes,13,Monday,61,Validation,2,2,1
+31606,RTS/SOJT,RTS/SOJT,13,Tuesday,62,RTS/SOJT,1,1,0
+30204,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+30204,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+30204,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+30204,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+30204,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+30204,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+30204,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+30204,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+30204,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+30204,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+30204,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+30204,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+30204,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+30204,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+30204,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+30204,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+30204,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+30204,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+30204,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+30204,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+30204,6C64823,Safety Cable (All Day),4,Monday,16,Classroom,1,1,0
+30204,TR009137,Torque Fundamentals (All Day),4,Tuesday,17,Classroom,1,1,0
+30204,TR014605,Manufacturing Measuring Tools (All Day),4,Wednesday,18,Classroom,1,1,0
+30204,TR000687,Sealing Essentials (All Day),4,Thursday,19,Classroom,1,1,0
+30204,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+30204,6C62890,Alodine (5.5 Hours),5,Monday,21,Classroom,2,1,0
+30204,6C66193,WB: Aircraft Confined Space 6C66193 - see SharePoint for instructions (when not in class),5,Monday,21,Web,2,2,0
+30204,85218,NH Aircraft Fam Overview (4.0 Hours),5,Tuesday,22,Classroom,2,1,0
+30204,TR009940,Respirator Training for Users - Fit Test,5,Tuesday,22,Misc,2,2,0
+30204,83607,OPS Navigating Engineering Requirements (All Day),5,Wednesday,23,Classroom,1,1,0
+30204,79976,OPS Intro to Corrosion (4 Hours),5,Thursday,24,Classroom,1,1,0
+30204,79981,Mech Hands on Project: Bolt & Torque (All Day),5,Friday,25,Hands-on,1,1,0
+30204,TR002804,B&G -4 (4.0 Hours),6,Monday,26,Lab,2,1,0
+30204,TR002816,B&G -16 (4.0 Hours),6,Monday,26,Lab,2,2,0
+30204,TR002819,B&G -19 (3.0 Hours),6,Tuesday,27,Lab,2,1,0
+30204,TR002805,B&G -5 (2.5 Hours),6,Tuesday,27,Lab,2,2,0
+30204,N/A,"MAKEUP DAY
+Anything Needed",6,Wednesday,28,Make-up,1,1,1
+30204,N/A,"MAKEUP DAY
+Anything Needed",6,Thursday,29,Make-up,1,1,1
+30204,N/A,"MAKEUP DAY
+Anything Needed",6,Friday,30,Make-up,1,1,1
+30204,TR000690,Seal: Body/Fillet/Fastener/Injection (All Day),7,Monday,31,Classroom,1,1,0
+30204,TR003532,Seal: Fay and Prepack (5.0 Hours),7,Tuesday,32,Classroom,1,1,0
+30204,6C64362,Installation of Aircraft Tubing (Day 1),7,Wednesday,33,Classroom,1,1,0
+30204,6C64362,"Installation of Aircraft Tubing (Final Day, 4 Hours)",7,Thursday,34,Classroom,2,1,0
+30204,6C64360,Installation of Aircraft Couplings (4.0 Hours),7,Thursday,34,Classroom,2,2,0
+30204,6C64062,Oxy III Installation/Pressure Test (4.0 Hours),7,Friday,35,Classroom,2,1,0
+30204,TR009045,Installation of Axially Swaged Fittings (4.0 Hours),7,Friday,35,Classroom,2,2,0
+30204,83963,Written Mech Knowledge Assess. (2.0 Hours),8,Monday,36,Classroom,2,1,0
+30204,85243A,Compliance Training Assessment (3.0 Hours),8,Monday,36,Classroom,2,2,0
+30204,85230D,PDD Training: Mechanical Drawings (4.0 Hours),8,Tuesday,37,Classroom,3,1,0
+30204,85230P,PDD Training: Mechanical PSDS (2.0 Hours),8,Tuesday,37,Classroom,3,2,0
+30204,85230C,PDD Training: Mechanical CMES (2.0 Hours),8,Tuesday,37,Classroom,3,3,0
+30204,N/A,Manager Line Placeholder,8,Wednesday,38,Validation,2,1,1
+30204,N/A,See office to assess completion of classes,8,Wednesday,38,Validation,2,2,1
+30204,RTS/SOJT,RTS/SOJT,8,Thursday,39,RTS/SOJT,1,1,0
+30304,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+30304,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+30304,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+30304,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+30304,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+30304,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+30304,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+30304,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+30304,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+30304,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+30304,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+30304,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+30304,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+30304,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+30304,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+30304,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+30304,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+30304,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+30304,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+30304,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+30304,TR014605,Manufacturing Measuring Tools (All Day),4,Monday,16,Classroom,1,1,0
+30304,TR009137,Torque Fundamentals (All Day),4,Tuesday,17,Classroom,1,1,0
+30304,6C64823,Safety Cable (All Day),4,Wednesday,18,Classroom,1,1,0
+30304,TR000687,Sealing Essentials (All Day),4,Thursday,19,Classroom,1,1,0
+30304,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+30304,6C62890,Alodine (5.5 Hours),5,Monday,21,Classroom,1,1,0
+30304,85218,NH Aircraft Fam Overview (4.0 Hours),5,Tuesday,22,Classroom,1,1,0
+30304,83607,OPS Navigating Engineering Requirements (All Day),5,Wednesday,23,Classroom,1,1,0
+30304,79976,OPS Intro to Corrosion (4 Hours),5,Thursday,24,Classroom,1,1,0
+30304,79981,Mech Hands on Project: Bolt & Torque (All Day),5,Friday,25,Hands-on,1,1,0
+30304,TR002805,B&G -5 (2.5 Hours),6,Monday,26,Lab,2,1,0
+30304,TR002806,B&G -6 (3.0 Hours),6,Monday,26,Lab,2,2,0
+30304,TR002804,B&G -4 (4.0 Hours),6,Tuesday,27,Lab,1,1,0
+30304,N/A,"MAKEUP DAY
+Anything Needed",6,Wednesday,28,Make-up,1,1,1
+30304,N/A,"MAKEUP DAY
+Anything Needed",6,Thursday,29,Make-up,1,1,1
+30304,N/A,"MAKEUP DAY
+Anything Needed",6,Friday,30,Make-up,1,1,1
+30304,6C64362,Installation of Aircraft Tubing (Day 1),7,Monday,31,Classroom,1,1,0
+30304,6C64362,"Installation of Aircraft Tubing (Final Day, 4 Hours)",7,Tuesday,32,Classroom,2,1,0
+30304,6C64360,Installation of Aircraft Couplings (4.0 Hours),7,Tuesday,32,Classroom,2,2,0
+30304,TR000690,Seal: Body/Fillet/Fastener/Injection (All Day),7,Wednesday,33,Classroom,1,1,0
+30304,TR003532,Seal: Fay and Prepack (5.0 Hours),7,Thursday,34,Classroom,1,1,0
+30304,83963,Written Mech Knowledge Assess. (2.0 Hours),7,Friday,35,Classroom,2,1,0
+30304,85243A,Compliance Training Assessment (3.0 Hours),7,Friday,35,Classroom,2,2,0
+30304,85230D,PDD Training: Mechanical Drawings (4.0 Hours),8,Monday,36,Classroom,3,1,0
+30304,85230P,PDD Training: Mechanical PSDS (2.0 Hours),8,Monday,36,Classroom,3,2,0
+30304,85230C,PDD Training: Mechanical CMES (2.0 Hours),8,Monday,36,Classroom,3,3,0
+30304,N/A,Manager Line Placeholder,8,Tuesday,37,Make-up,2,1,1
+30304,N/A,See office to assess completion of classes,8,Tuesday,37,Make-up,2,2,1
+30304,RTS/SOJT,RTS/SOJT,8,Wednesday,38,RTS/SOJT,1,1,0
+30605,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+30605,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+30605,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+30605,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+30605,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+30605,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+30605,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+30605,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+30605,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+30605,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+30605,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+30605,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+30605,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+30605,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+30605,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+30605,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+30605,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+30605,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+30605,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+30605,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+30605,6C64823,Safety Cable (All Day),4,Monday,16,Classroom,1,1,0
+30605,TR009137,Torque Fundamentals (All Day),4,Tuesday,17,Classroom,1,1,0
+30605,TR014605,Manufacturing Measuring Tools (All Day),4,Wednesday,18,Classroom,1,1,0
+30605,TR000687,Sealing Essentials (All Day),4,Thursday,19,Classroom,1,1,0
+30605,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+30605,6C62890,Alodine (5.5 Hours),5,Monday,21,Classroom,1,1,0
+30605,85218,NH Aircraft Fam Overview (4.0 Hours),5,Tuesday,22,Classroom,1,1,0
+30605,83607,OPS Navigating Engineering Requirements (All Day),5,Wednesday,23,Classroom,1,1,0
+30605,79976,OPS Intro to Corrosion (4 Hours),5,Thursday,24,Classroom,1,1,0
+30605,79981,Mech Hands on Project: Bolt & Torque (All Day),5,Friday,25,Hands-on,1,1,0
+30605,TR002804,B&G -4 (4.0 Hours),6,Monday,26,Lab,1,1,0
+30605,TR002805,B&G -5 (2.5 Hours),6,Tuesday,27,Lab,1,1,0
+30605,N/A,"MAKEUP DAY
+Anything Needed",6,Wednesday,28,Make-up,1,1,1
+30605,N/A,"MAKEUP DAY
+Anything Needed",6,Thursday,29,Make-up,1,1,1
+30605,N/A,"MAKEUP DAY
+Anything Needed",6,Friday,30,Make-up,1,1,1
+30605,77140,Mech Hands on Project: Countersink (Day 1),7,Monday,31,Hands-on,1,1,0
+30605,77140,Mech Hands on Project: Countersink (Final Day),7,Tuesday,32,Hands-on,1,1,0
+30605,79979,Mech Hands on Project: Riveting & Bucking (Day 1),7,Wednesday,33,Hands-on,1,1,0
+30605,79979,Mech Hands on Project: Riveting & Bucking (Final Day),7,Thursday,34,Hands-on,1,1,0
+30605,79980,Mech Hands on Project: Hi-Lok & Huck Bolt (Day 1),7,Friday,35,Hands-on,1,1,0
+30605,79980,Mech Hands on Project: Hi-Lok & Huck Bolt (Final Day),8,Monday,36,Hands-on,1,1,0
+30605,TR002201,Mech Hands on Project: Power Island (All Day),8,Tuesday,37,Hands-on,1,1,0
+30605,79165,Mech Hands on Project: Midterm Assessment (Day 1),8,Wednesday,38,Hands-on,1,1,0
+30605,79165,Mech Hands on Project: Midterm Assessment (Final Day),8,Thursday,39,Hands-on,1,1,0
+30605,TR003532,Seal: Fay and Prepack (5.0 Hours),8,Friday,40,Classroom,1,1,0
+30605,85243A,Compliance Training Assessment (3.0 Hours),9,Monday,41,Classroom,2,1,0
+30605,76459WT,Structures Assembly Knowledge Assessment,9,Monday,41,Classroom,2,2,0
+30605,85230D,PDD Training: Mechanical Drawings (4.0 Hours),9,Tuesday,42,Classroom,3,1,0
+30605,85230P,PDD Training: Mechanical PSDS (2.0 Hours),9,Tuesday,42,Classroom,3,2,0
+30605,85230C,PDD Training: Mechanical CMES (2.0 Hours),9,Tuesday,42,Classroom,3,3,0
+30605,N/A,Manager Line Placeholder,9,Wednesday,43,Validation,2,1,1
+30605,N/A,See office to assess completion of classes,9,Wednesday,43,Validation,2,2,1
+30605,RTS/SOJT,RTS/SOJT,9,Thursday,44,RTS/SOJT,1,1,0
+30104,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+30104,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+30104,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+30104,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+30104,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+30104,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+30104,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+30104,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+30104,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+30104,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+30104,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+30104,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+30104,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+30104,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+30104,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+30104,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+30104,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+30104,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+30104,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+30104,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+30104,TR009137,Torque Fundamentals (All Day),4,Monday,16,Classroom,1,1,0
+30104,6C64823,Safety Cable (All Day),4,Tuesday,17,Classroom,1,1,0
+30104,TR014605,Manufacturing Measuring Tools (All Day),4,Wednesday,18,Classroom,1,1,0
+30104,TR000687,Sealing Essentials (All Day),4,Thursday,19,Classroom,1,1,0
+30104,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+30104,6C62890,Alodine (5.5 Hours),5,Monday,21,Classroom,1,1,0
+30104,85218,NH Aircraft Fam Overview (4.0 Hours),5,Tuesday,22,Classroom,1,1,0
+30104,83607,OPS Navigating Engineering Requirements (All Day),5,Wednesday,23,Classroom,1,1,0
+30104,79976,OPS Intro to Corrosion (4 Hours),5,Thursday,24,Classroom,1,1,0
+30104,79981,Mech Hands on Project: Bolt & Torque (All Day),5,Friday,25,Hands-on,1,1,0
+30104,TR002801,B&G -1 (5.0 Hours),6,Monday,26,Lab,2,1,0
+30104,TR010071,WB: Fiber Optic TR010071 important web pre-req to do today! (when not in class),6,Monday,26,Classroom,2,2,0
+30104,TR002805,B&G -5 (2.5 Hours),6,Tuesday,27,Lab,1,1,0
+30104,TR002806,B&G -6 (4.0 Hours),6,Wednesday,28,Lab,1,1,0
+30104,N/A,"MAKEUP DAY
+Anything Needed",6,Thursday,29,Make-up,1,1,1
+30104,N/A,"MAKEUP DAY
+Anything Needed",6,Friday,30,Make-up,1,1,1
+30104,78784,D6 Navigation (All Day),7,Monday,31,Classroom,1,1,0
+30104,78106,I&R Electrical Connectors (All Day),7,Tuesday,32,Classroom,1,1,0
+30104,TR002202,Production Illustrations (All Day),7,Wednesday,33,Classroom,1,1,0
+30104,83393W,OPS Navigation Exercises & Print Drawings (All Day),7,Thursday,34,Classroom,1,1,0
+30104,76322WT,OPS Capstone Written Test (All Day),7,Friday,35,Classroom,1,1,0
+30104,83393,Electrical Hands on: GSP (Day 1),8,Monday,36,Hands-on,1,1,0
+30104,83393,Electrical Hands on: GSP (Day 2),8,Tuesday,37,Hands-on,1,1,0
+30104,83393,Electrical Hands on: GSP (Final day),8,Wednesday,38,Hands-on,2,1,0
+30104,76322,Electrical Hands on: Capstone (Day 1),8,Wednesday,38,Hands-on,2,2,0
+30104,76322,Electrical Hands on: Capstone (Day 2),8,Thursday,39,Hands-on,1,1,0
+30104,76322,Electrical Hands on: Capstone (Final Day),8,Friday,40,Hands-on,1,1,0
+30104,TR003532,Seal: Fay and Prepack (5.0 Hours),9,Monday,41,Classroom,1,1,0
+30104,6C64780,Crimping of Electrical Connectors (All Day),9,Tuesday,42,Classroom,1,1,0
+30104,6C64784,Crimping Terminals & Splices 10G (Day 1),9,Wednesday,43,Classroom,1,1,0
+30104,6C64784,Crimping Terminals & Splices 10G (Final Day),9,Thursday,44,Classroom,1,1,0
+30104,TR000690,Seal: Body/Fillet/Fastener/Injection (All Day),9,Friday,45,Classroom,1,1,0
+30104,TR009778,Fiber Optic Installation and Routing (6.0 Hours),10,Monday,46,Classroom,1,1,0
+30104,85243A,Compliance Training Assessment (3.0 Hours),10,Tuesday,47,Classroom,2,1,0
+30104,85230C,PDD Training: Mechanical CMES (2.0 Hours),10,Tuesday,47,Classroom,2,2,0
+30104,85231D6,PDD Training: Electrical D6 (4.0 Hours),10,Wednesday,48,Classroom,3,1,0
+30104,85231P,PDD Training: Electrical PSDS (2.0 Hours),10,Wednesday,48,Classroom,3,2,0
+30104,85231D,PDD Training: Electrical PI Drawings (2.0 Hours),10,Wednesday,48,Classroom,3,3,0
+30104,N/A,Manager Line Placeholder,10,Thursday,49,Validation,2,1,1
+30104,N/A,See office to assess completion of classes,10,Thursday,49,Validation,2,2,1
+30104,RTS/SOJT,RTS/SOJT,10,Friday,50,RTS/SOJT,1,1,0
+34107,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+34107,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+34107,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+34107,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+34107,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+34107,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+34107,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+34107,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+34107,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+34107,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+34107,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+34107,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+34107,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+34107,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+34107,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+34107,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+34107,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+34107,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+34107,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+34107,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+34107,TR009137,Torque Fundamentals (All Day),4,Monday,16,Classroom,1,1,0
+34107,6C64823,Safety Cable (All Day),4,Tuesday,17,Classroom,1,1,0
+34107,TR014605,Manufacturing Measuring Tools (All Day),4,Wednesday,18,Classroom,1,1,0
+34107,TR000687,Sealing Essentials (All Day),4,Thursday,19,Classroom,1,1,0
+34107,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+34107,6C62890,Alodine (5.5 Hours),5,Monday,21,Classroom,2,1,0
+34107,TR011285,Fall Protection (2.0 Hours),5,Monday,21,Classroom,2,2,0
+34107,85218,NH Aircraft Fam Overview (4.0 Hours),5,Tuesday,22,Classroom,1,1,0
+34107,83607,OPS Navigating Engineering Requirements (All Day),5,Wednesday,23,Classroom,1,1,0
+34107,79976,OPS Intro to Corrosion (4 Hours),5,Thursday,24,Classroom,1,1,0
+34107,79981,Mech Hands on Project: Bolt & Torque (All Day),5,Friday,25,Hands-on,1,1,0
+34107,TR002801,B&G -1 (5.0 Hours),6,Monday,26,Lab,3,1,0
+34107,TR002805,B&G -5 (2.5 Hours),6,Monday,26,Lab,3,2,0
+34107,TR010071,WB: Fiber Optic TR010071 important web pre-req to do today! (when not in class),6,Monday,26,Classroom,3,3,0
+34107,TR002806,B&G -6 (4.0 Hours),6,Tuesday,27,Lab,3,1,0
+34107,TR002804,B&G -4 (4.0 Hours),6,Tuesday,27,Lab,3,2,0
+34107,N/A,"MAKEUP DAY
+Anything Needed",6,Tuesday,27,Make-up,3,3,1
+34107,TR002802,B&G -2 (3.5 Hours),6,Wednesday,28,Lab,3,1,0
+34107,TR002803,B&G -3 (4.0 Hours),6,Wednesday,28,Lab,3,2,0
+34107,N/A,"MAKEUP DAY
+Anything Needed",6,Wednesday,28,Make-up,3,3,1
+34107,TR002809,B&G -9 (2.5 Hours),6,Thursday,29,Lab,3,1,0
+34107,TR002814,B&G -14 (3.0 Hours),6,Thursday,29,Lab,3,2,0
+34107,N/A,"MAKEUP DAY
+Anything Needed",6,Thursday,29,Make-up,3,3,1
+34107,TR002807,B&G -7 (3.0 Hours),6,Friday,30,Lab,3,1,0
+34107,TR002808,B&G -8 (3.5 Hours),6,Friday,30,Lab,3,2,0
+34107,N/A,"MAKEUP DAY
+Anything Needed",6,Friday,30,Make-up,3,3,1
+34107,78784,D6 Navigation (All Day),7,Monday,31,Classroom,1,1,0
+34107,78106,I&R Electrical Connectors (All Day),7,Tuesday,32,Classroom,1,1,0
+34107,TR002202,Production Illustrations (All Day),7,Wednesday,33,Classroom,1,1,0
+34107,83393W,OPS Navigation Exercises & Print Drawings (All Day),7,Thursday,34,Classroom,1,1,0
+34107,76322WT,OPS Capstone Written Test (All Day),7,Friday,35,Classroom,1,1,0
+34107,83393,Electrical Hands on: GSP (Day 1),8,Monday,36,Hands-on,1,1,0
+34107,83393,Electrical Hands on: GSP (Day 2),8,Tuesday,37,Hands-on,1,1,0
+34107,83393,Electrical Hands on: GSP (Final day),8,Wednesday,38,Hands-on,2,1,0
+34107,76322,Electrical Hands on: Capstone (Day 1),8,Wednesday,38,Hands-on,2,2,0
+34107,76322,Electrical Hands on: Capstone (Day 2),8,Thursday,39,Hands-on,1,1,0
+34107,76322,Electrical Hands on: Capstone (Final Day),8,Friday,40,Hands-on,1,1,0
+34107,6C64778,BCA Solder Sleeve Assy (4.0 Hours),9,Monday,41,Classroom,2,1,0
+34107,6C64057,Tire & Strut Inflation (4.0 Hours),9,Monday,41,Classroom,2,2,0
+34107,6C64780,Crimping of Electrical Connectors (All Day),9,Tuesday,42,Classroom,1,1,0
+34107,6C64784,Crimping Terminals & Splices 10G (Day 1),9,Wednesday,43,Classroom,1,1,0
+34107,6C64784,Crimping Terminals & Splices 10G (Final Day),9,Thursday,44,Classroom,1,1,0
+34107,TR000690,Seal: Body/Fillet/Fastener/Injection (All Day),9,Friday,45,Classroom,1,1,0
+34107,6C64362,Installation of Aircraft Tubing (Day 1),10,Monday,46,Classroom,1,1,0
+34107,6C64362,"Installation of Aircraft Tubing (Final Day, 4.0 Hours)",10,Tuesday,47,Classroom,2,1,0
+34107,6C64360,Installation of Aircraft Couplings (4.0 Hours),10,Tuesday,47,Classroom,2,2,0
+34107,TR002810,B&G -10 (4.0 Hours),10,Wednesday,48,Lab,3,1,0
+34107,TR002811,B&G -11 (2.0 Hours),10,Wednesday,48,Lab,3,2,0
+34107,TR002812,B&G -12 (2.0 Hours),10,Wednesday,48,Lab,3,3,0
+34107,TR002813,B&G -13 (All Day),10,Thursday,49,Lab,1,1,0
+34107,6C64062,Oxy III Installation/Pressure Test (4.0 Hours),10,Friday,50,Classroom,1,1,0
+34107,75671,Aircraft Schematics & Wiring (Day 1),11,Monday,51,Classroom,1,1,0
+34107,75671,Aircraft Schematics & Wiring (Day 2),11,Tuesday,52,Classroom,1,1,0
+34107,75671,Aircraft Schematics & Wiring (Final Day),11,Wednesday,53,Classroom,1,1,0
+34107,TR009778,Fiber Optic Installation and Routing (6.0 Hours),11,Thursday,54,Classroom,1,1,0
+34107,TR014231,Fiber Optic Examine and Clean (All Day),11,Friday,55,Classroom,1,1,0
+34107,75672,Troubleshooting Theory (Day 1),12,Monday,56,Classroom,1,1,0
+34107,75672,Troubleshooting Theory (Day 2),12,Tuesday,57,Classroom,1,1,0
+34107,75672,Troubleshooting Theory (Final Day),12,Wednesday,58,Classroom,1,1,0
+34107,TR012615,Plumbing GSP (Day 1),12,Thursday,59,Hands-on,1,1,0
+34107,TR012615,Plumbing GSP (Final Day),12,Friday,60,Hands-on,1,1,0
+34107,75673,Troubleshooting Systems (Day 1),13,Monday,61,Classroom,1,1,0
+34107,75673,Troubleshooting Systems (Day 2),13,Tuesday,62,Classroom,1,1,0
+34107,75673,Troubleshooting Systems (Final Day),13,Wednesday,63,Classroom,1,1,0
+34107,TR009914,Fiber Optic Light Loss Testing (All Day),13,Thursday,64,Classroom,1,1,0
+34107,TR003532,Seal: Fay and Prepack (5.0 Hours),13,Friday,65,Classroom,1,1,0
+34107,85231D6,PDD Training: Electrical D6 (4.0 Hours),14,Monday,66,Classroom,3,1,0
+34107,85231P,PDD Training: Electrical PSDS (2.0 Hours),14,Monday,66,Classroom,3,2,0
+34107,85231D,PDD Training: Electrical PI Drawings (2.0 Hours),14,Monday,66,Classroom,3,3,0
+34107,85230C,PDD Training: Mechanical CMES (2.0 Hours),14,Tuesday,67,Classroom,2,1,0
+34107,85243A,Compliance Training Assessment (3.0 Hours),14,Tuesday,67,Classroom,2,2,0
+34107,N/A,Manager Line Placeholder,14,Wednesday,68,Validation,2,1,1
+34107,N/A,See office to assess completion of classes,14,Wednesday,68,Validation,2,2,1
+34107,RTS/SOJT,RTS/SOJT,14,Thursday,69,RTS/SOJT,1,1,0
+91104,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+91104,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+91104,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+91104,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+91104,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+91104,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+91104,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+91104,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+91104,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+91104,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+91104,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+91104,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+91104,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+91104,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+91104,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+91104,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+91104,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+91104,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+91104,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+91104,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+91104,TR009137,Torque Fundamentals (All Day),4,Monday,16,Classroom,1,1,0
+91104,TR014605,Manufacturing Measuring Tools (All Day),4,Tuesday,17,Classroom,1,1,0
+91104,6C64823,Safety Cable (All Day),4,Wednesday,18,Classroom,1,1,0
+91104,TR000687,Sealing Essentials (All Day),4,Thursday,19,Classroom,1,1,0
+91104,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+91104,6C62890,Alodine (5.5 Hours),5,Monday,21,Classroom,2,1,0
+91104,TR011285,Fall Protection (2.0 Hours),5,Monday,21,Classroom,2,2,0
+91104,85218,NH Aircraft Fam Overview (4.0 Hours),5,Tuesday,22,Classroom,1,1,0
+91104,83607,OPS Navigating Engineering Requirements (All Day),5,Wednesday,23,Classroom,1,1,0
+91104,79976,OPS Intro to Corrosion (4 Hours),5,Thursday,24,Classroom,1,1,0
+91104,79981,Mech Hands on Project: Bolt & Torque (All Day),5,Friday,25,Hands-on,1,1,0
+91104,TR002801,B&G -1 (5.0 Hours),6,Monday,26,Lab,1,1,0
+91104,TR002805,B&G -5 (2.5 Hours),6,Tuesday,27,Lab,2,1,0
+91104,TR002806,B&G -6 (5.0 Hours),6,Tuesday,27,Lab,2,2,0
+91104,TR002804,B&G -4 (4.0 Hours),6,Wednesday,28,Lab,1,1,0
+91104,N/A,"MAKEUP DAY
+Anything Needed",6,Thursday,29,Make-up,1,1,1
+91104,N/A,"MAKEUP DAY
+Anything Needed",6,Friday,30,Make-up,1,1,1
+91104,TR002202,Production Illustrations (All Day),7,Monday,31,Classroom,1,1,0
+91104,78784,D6 Navigation (All Day),7,Tuesday,32,Classroom,1,1,0
+91104,78106,I&R Electrical Connectors (All Day),7,Wednesday,33,Classroom,1,1,0
+91104,83393W,OPS Navigation Exercises & Print Drawings (All Day),7,Thursday,34,Classroom,1,1,0
+91104,76322WT,OPS Capstone Written Test (All Day),7,Friday,35,Classroom,1,1,0
+91104,83393,Electrical Hands on: GSP (Day 1),8,Monday,36,Hands-on,1,1,0
+91104,83393,Electrical Hands on: GSP (Day 2),8,Tuesday,37,Hands-on,1,1,0
+91104,83393,Electrical Hands on: GSP (Final day),8,Wednesday,38,Hands-on,2,1,0
+91104,76322,Electrical Hands on: Capstone (Day 1),8,Wednesday,38,Hands-on,2,2,0
+91104,76322,Electrical Hands on: Capstone (Day 2),8,Thursday,39,Hands-on,1,1,0
+91104,76322,Electrical Hands on: Capstone (Final Day),8,Friday,40,Hands-on,1,1,0
+91104,6C64362,Installation of Aircraft Tubing (Day 1),9,Monday,41,Classroom,1,1,0
+91104,6C64362,"Installation of Aircraft Tubing (Final Day, 4.0 Hours)",9,Tuesday,42,Classroom,2,1,0
+91104,6C64360,Installation of Aircraft Couplings (4.0 Hours),9,Tuesday,42,Classroom,2,2,0
+91104,TR012615,Plumbing GSP (Day 1),9,Wednesday,43,Hands-on,1,1,0
+91104,TR012615,Plumbing GSP (Final Day),9,Thursday,44,Hands-on,1,1,0
+91104,TR000690,Seal: Body/Fillet/Fastener/Injection (All Day),9,Friday,45,Classroom,1,1,0
+91104,TR003532,Seal: Fay and Prepack (5.0 Hours),10,Monday,46,Classroom,1,1,0
+91104,85231D6,PDD Training: Electrical D6 (4.0 Hours),10,Tuesday,47,Classroom,3,1,0
+91104,85231P,PDD Training: Electrical PSDS (2.0 Hours),10,Tuesday,47,Classroom,3,2,0
+91104,85231D,PDD Training: Electrical PI Drawings (2.0 Hours),10,Tuesday,47,Classroom,3,3,0
+91104,85230C,PDD Training: Mechanical CMES (2.0 Hours),10,Wednesday,48,Classroom,2,1,0
+91104,85243A,Compliance Training Assessment (3.0 Hours),10,Wednesday,48,Classroom,2,2,0
+91104,N/A,Manager Line Placeholder,10,Thursday,49,Validation,2,1,1
+91104,N/A,See office to assess completion of classes,10,Thursday,49,Validation,2,2,1
+91104,RTS/SOJT,RTS/SOJT,10,Friday,50,RTS/SOJT,1,1,0
+97110_AMT,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+97110_AMT,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+97110_AMT,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+97110_AMT,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+97110_AMT,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+97110_AMT,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+97110_AMT,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+97110_AMT,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+97110_AMT,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+97110_AMT,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+97110_AMT,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+97110_AMT,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+97110_AMT,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+97110_AMT,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+97110_AMT,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+97110_AMT,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+97110_AMT,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+97110_AMT,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+97110_AMT,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+97110_AMT,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+97110_AMT,TR009137,Torque Fundamentals (All Day),4,Monday,16,Classroom,1,1,0
+97110_AMT,6C64823,Safety Cable (All Day),4,Tuesday,17,Classroom,1,1,0
+97110_AMT,TR014605,Manufacturing Measuring Tools (All Day),4,Wednesday,18,Classroom,1,1,0
+97110_AMT,TR000687,Sealing Essentials (All Day),4,Thursday,19,Classroom,1,1,0
+97110_AMT,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+97110_AMT,6C62890,Alodine (5.5 Hours),5,Monday,21,Classroom,3,1,0
+97110_AMT,TR011285,Fall Protection (2.0 Hours),5,Monday,21,Classroom,3,2,0
+97110_AMT,TR006476,WB: Oxy Fundamentals TR006476 - important pre-req to do today! (when not in class),5,Monday,21,Classroom,3,3,0
+97110_AMT,85218,NH Aircraft Fam Overview (4.0 Hours),5,Tuesday,22,Classroom,1,1,0
+97110_AMT,83607,OPS Navigating Engineering Requirements (All Day),5,Wednesday,23,Classroom,1,1,0
+97110_AMT,79976,OPS Intro to Corrosion (4 Hours),5,Thursday,24,Classroom,1,1,0
+97110_AMT,79981,Mech Hands on Project: Bolt & Torque (All Day),5,Friday,25,Hands-on,1,1,0
+97110_AMT,TR002801,B&G -1 (5.0 Hours),6,Monday,26,Lab,3,1,0
+97110_AMT,TR002805,B&G -5 (2.5 Hours),6,Monday,26,Lab,3,2,0
+97110_AMT,TR010071,WB: Fiber Optic TR010071 important web pre-req to do today! (when not in class),6,Monday,26,Classroom,3,3,0
+97110_AMT,TR002806,B&G -6 (4.0 Hours),6,Tuesday,27,Lab,3,1,0
+97110_AMT,TR002804,B&G -4 (4.0 Hours),6,Tuesday,27,Lab,3,2,0
+97110_AMT,N/A,"MAKEUP DAY
+Anything Needed",6,Tuesday,27,Make-up,3,3,1
+97110_AMT,TR002802,B&G -2 (3.5 Hours),6,Wednesday,28,Lab,3,1,0
+97110_AMT,TR002803,B&G -3 (4.0 Hours),6,Wednesday,28,Lab,3,2,0
+97110_AMT,N/A,"MAKEUP DAY
+Anything Needed",6,Wednesday,28,Make-up,3,3,1
+97110_AMT,TR002809,B&G -9 (2.5 Hours),6,Thursday,29,Lab,3,1,0
+97110_AMT,TR002814,B&G -14 (3.0 Hours),6,Thursday,29,Lab,3,2,0
+97110_AMT,N/A,"MAKEUP DAY
+Anything Needed",6,Thursday,29,Make-up,3,3,1
+97110_AMT,TR002807,B&G -7 (3.0 Hours),6,Friday,30,Lab,3,1,0
+97110_AMT,TR002808,B&G -8 (3.5 Hours),6,Friday,30,Lab,3,2,0
+97110_AMT,N/A,"MAKEUP DAY
+Anything Needed",6,Friday,30,Make-up,3,3,1
+97110_AMT,TR002202,Production Illustrations (All Day),7,Monday,31,Classroom,1,1,0
+97110_AMT,78784,D6 Navigation (All Day),7,Tuesday,32,Classroom,1,1,0
+97110_AMT,78106,I&R Electrical Connectors (All Day),7,Wednesday,33,Classroom,1,1,0
+97110_AMT,83393W,OPS Navigation Exercises & Print Drawings (All Day),7,Thursday,34,Classroom,1,1,0
+97110_AMT,76322WT,OPS Capstone Written Test (All Day),7,Friday,35,Classroom,1,1,0
+97110_AMT,83393,Electrical Hands on: GSP (Day 1),8,Monday,36,Hands-on,1,1,0
+97110_AMT,83393,Electrical Hands on: GSP (Day 2),8,Tuesday,37,Hands-on,1,1,0
+97110_AMT,83393,Electrical Hands on: GSP (Final day),8,Wednesday,38,Hands-on,2,1,0
+97110_AMT,76322,Electrical Hands on: Capstone (Day 1),8,Wednesday,38,Hands-on,2,2,0
+97110_AMT,76322,Electrical Hands on: Capstone (Day 2),8,Thursday,39,Hands-on,1,1,0
+97110_AMT,76322,Electrical Hands on: Capstone (Final Day),8,Friday,40,Hands-on,1,1,0
+97110_AMT,TR000296,Flightline Loading of Dangerous Goods (4.0 Hours),9,Monday,41,Classroom,2,1,0
+97110_AMT,6C64057,Tire & Strut Inflation (4.0 Hours),9,Monday,41,Classroom,2,2,0
+97110_AMT,TR000752,Seal: Integral Fillet/Fastener/Injection (Day 1),9,Tuesday,42,Classroom,1,1,0
+97110_AMT,TR000752,"Seal: Integral Fillet/Fastener/Injection (Final Day, 4 Hours)",9,Wednesday,43,Classroom,3,1,0
+97110_AMT,N/A,WB: EDC Welcome Packet (when not in class),9,Wednesday,43,Web,3,2,1
+97110_AMT,TR009940,Respirator Training for Users - Fit Test,9,Wednesday,43,Misc,3,3,0
+97110_AMT,6C64315,Wet Fuel Cell Entry (3.0 Hours),9,Thursday,44,Classroom,2,1,0
+97110_AMT,6C64307,Fueling and Defueling Aircraft (4.0 Hours),9,Thursday,44,Classroom,2,2,0
+97110_AMT,TR000690,Seal: Body/Fillet/Fastener/Injection (All Day),9,Friday,45,Classroom,1,1,0
+97110_AMT,6C64362,Installation of Aircraft Tubing (Day 1),10,Monday,46,Classroom,1,1,0
+97110_AMT,6C64362,"Installation of Aircraft Tubing (Final Day, 4 Hours)",10,Tuesday,47,Classroom,2,1,0
+97110_AMT,6C64360,Installation of Aircraft Couplings (4.0 Hours),10,Tuesday,47,Classroom,2,2,0
+97110_AMT,TR002810,B&G -10 (4.0 Hours),10,Wednesday,48,Lab,3,1,0
+97110_AMT,TR002811,B&G -11 (2.0 Hours),10,Wednesday,48,Lab,3,2,0
+97110_AMT,TR002812,B&G -12 (2.0 Hours),10,Wednesday,48,Lab,3,3,0
+97110_AMT,TR002813,B&G -13 (All Day),10,Thursday,49,Lab,1,1,0
+97110_AMT,6C64062,Oxy III Installation/Pressure Test (4.0 Hours),10,Friday,50,Classroom,3,1,0
+97110_AMT,6C64065,Oxy V Bottle Hook-up/Removal (3.0 Hours),10,Friday,50,Classroom,3,2,0
+97110_AMT,N/A,WB: 97109 Web Based Checklist (when not in class),10,Friday,50,Web,3,3,1
+97110_AMT,TR012615,Plumbing GSP (Day 1),11,Monday,51,Classroom,1,1,0
+97110_AMT,TR012615,Plumbing GSP (Final Day),11,Tuesday,52,Classroom,1,1,0
+97110_AMT,TR003532,Seal: Fay and Prepack (5.0 Hours),11,Wednesday,53,Classroom,1,1,0
+97110_AMT,83963,Written Mech Knowledge Assess. (2.0 Hours),11,Thursday,54,Classroom,3,1,0
+97110_AMT,85243A,Compliance Training Assessment (3.0 Hours),11,Thursday,54,Classroom,3,2,0
+97110_AMT,TR009938,WB: Respirator Use & Maintenance (code TR009938),11,Thursday,54,Classroom,3,3,0
+97110_AMT,85230D,PDD Training: Mechanical Drawings (4.0 Hours),11,Friday,55,Classroom,3,1,0
+97110_AMT,85230P,PDD Training: Mechanical PSDS (2.0 Hours),11,Friday,55,Classroom,3,2,0
+97110_AMT,85230C,PDD Training: Mechanical CMES (2.0 Hours),11,Friday,55,Classroom,3,3,0
+97110_AMT,85231D6,PDD Training: Electrical D6 (4.0 Hours),12,Monday,56,Classroom,3,1,0
+97110_AMT,85231P,PDD Training: Electrical PSDS (2.0 Hours),12,Monday,56,Classroom,3,2,0
+97110_AMT,85231D,PDD Training: Electrical PI Drawings (2.0 Hours),12,Monday,56,Classroom,3,3,0
+97110_AMT,N/A,Manager Line Placeholder,12,Tuesday,57,Validation,2,1,1
+97110_AMT,N/A,See office to assess completion of classes,12,Tuesday,57,Validation,2,2,1
+97110_AMT,RTS/SOJT,RTS/SOJT,12,Wednesday,58,RTS/SOJT,1,1,0
+97110_AMTI_(QA),82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+97110_AMTI_(QA),84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+97110_AMTI_(QA),82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+97110_AMTI_(QA),84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+97110_AMTI_(QA),82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+97110_AMTI_(QA),83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+97110_AMTI_(QA),82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+97110_AMTI_(QA),85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+97110_AMTI_(QA),85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+97110_AMTI_(QA),77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+97110_AMTI_(QA),77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+97110_AMTI_(QA),77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+97110_AMTI_(QA),TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+97110_AMTI_(QA),6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,2,1,0
+97110_AMTI_(QA),TR009938,WB: Respirator Use & Maintenance (code TR009938),2,Thursday,9,Web,2,2,0
+97110_AMTI_(QA),N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,3,1,1
+97110_AMTI_(QA),TR016087,WB: CMES GEN NA TR016087 important web pre-req to do today! (when not in class),2,Friday,10,Web,3,2,0
+97110_AMTI_(QA),TR006476,WB: Oxy Fundamentals TR006476 - important pre-req to do today! (when not in class),2,Friday,10,Web,3,3,0
+97110_AMTI_(QA),85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+97110_AMTI_(QA),85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+97110_AMTI_(QA),85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+97110_AMTI_(QA),85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+97110_AMTI_(QA),85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+97110_AMTI_(QA),TR016093,CMES FOR QUALITY (Day 1),4,Monday,16,Classroom,1,1,0
+97110_AMTI_(QA),TR016093,CMES FOR QUALITY (Final Day),4,Tuesday,17,Classroom,1,1,0
+97110_AMTI_(QA),TR014605,Manufacturing Measuring Tools (All Day),4,Wednesday,18,Classroom,1,1,0
+97110_AMTI_(QA),6C64823,Safety Cable (All Day),4,Thursday,19,Classroom,1,1,0
+97110_AMTI_(QA),TR009137,Torque Fundamentals (All Day),4,Friday,20,Classroom,1,1,0
+97110_AMTI_(QA),6C64267,B&G Inspection 1-14 (Day 1),5,Monday,21,Classroom,1,1,0
+97110_AMTI_(QA),6C64267,B&G Inspection 1-14 (Final Day),5,Tuesday,22,Classroom,1,1,0
+97110_AMTI_(QA),85423,QA Drawings (All Day),5,Wednesday,23,Classroom,1,1,0
+97110_AMTI_(QA),N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",5,Thursday,24,Make-up,1,1,1
+97110_AMTI_(QA),N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",5,Friday,25,Make-up,1,1,1
+97110_AMTI_(QA),6C62890,Alodine (5.5 Hours),6,Monday,26,Classroom,3,1,0
+97110_AMTI_(QA),TR011285,Fall Protection (2.0 Hours),6,Monday,26,Classroom,3,2,0
+97110_AMTI_(QA),TR009940,Respirator Training for Users - Fit Test,6,Monday,26,Classroom,3,3,0
+97110_AMTI_(QA),85218,NH Aircraft Fam Overview (4.0 Hours),6,Tuesday,27,Classroom,1,1,0
+97110_AMTI_(QA),83607,OPS Navigating Engineering Requirements (All Day),6,Wednesday,28,Classroom,1,1,0
+97110_AMTI_(QA),79976,OPS Intro to Corrosion (4 Hours),6,Thursday,29,Classroom,1,1,0
+97110_AMTI_(QA),79981,Mech Hands on Project: Bolt & Torque (All Day),6,Friday,30,Hands-on,1,1,0
+97110_AMTI_(QA),TR002202,Production Illustrations (All Day),7,Monday,31,Classroom,1,1,0
+97110_AMTI_(QA),78784,D6 Navigation (All Day),7,Tuesday,32,Classroom,1,1,0
+97110_AMTI_(QA),78106,I&R Electrical Connectors (All Day),7,Wednesday,33,Classroom,1,1,0
+97110_AMTI_(QA),83393W,OPS Navigation Exercises & Print Drawings (All Day),7,Thursday,34,Classroom,1,1,0
+97110_AMTI_(QA),76322WT,OPS Capstone Written Test (All Day),7,Friday,35,Classroom,1,1,0
+97110_AMTI_(QA),83393,Electrical Hands on: GSP (Day 1),8,Monday,36,Hands-on,1,1,0
+97110_AMTI_(QA),83393,Electrical Hands on: GSP (Day 2),8,Tuesday,37,Hands-on,1,1,0
+97110_AMTI_(QA),83393,Electrical Hands on: GSP (Final day),8,Wednesday,38,Hands-on,2,1,0
+97110_AMTI_(QA),76322,Electrical Hands on: Capstone (Day 1),8,Wednesday,38,Hands-on,2,2,0
+97110_AMTI_(QA),76322,Electrical Hands on: Capstone (Day 2),8,Thursday,39,Hands-on,1,1,0
+97110_AMTI_(QA),76322,Electrical Hands on: Capstone (Final Day),8,Friday,40,Hands-on,1,1,0
+97110_AMTI_(QA),6C64236,Seal Inspection (Day 1),9,Monday,41,Classroom,1,1,0
+97110_AMTI_(QA),6C64236,Seal Inspection (Day 2),9,Tuesday,42,Classroom,1,1,0
+97110_AMTI_(QA),6C64236,Seal Inspection (Final Day),9,Wednesday,43,Classroom,1,1,0
+97110_AMTI_(QA),6C64648,Inspection of Terms & Splices (Day 1),9,Thursday,44,Classroom,1,1,0
+97110_AMTI_(QA),6C64648,Inspection of Terms & Splices (Final Day),9,Friday,45,Classroom,1,1,0
+97110_AMTI_(QA),QANCR0010,OPS NCR Initiation Part 1 (Day 1),10,Monday,46,Classroom,1,1,0
+97110_AMTI_(QA),QANCR0010,OPS NCR Initiation Part 1 (Day 2),10,Tuesday,47,Classroom,1,1,0
+97110_AMTI_(QA),QANCR0010,OPS NCR Initiation Part 1 (Final Day),10,Wednesday,48,Classroom,1,1,0
+97110_AMTI_(QA),QANCR0011,OPS NCR Initiation Part 2 (Day 1),10,Thursday,49,Classroom,1,1,0
+97110_AMTI_(QA),QANCR0011,OPS NCR Initiation Part 2 (Final Day),10,Friday,50,Classroom,1,1,0
+97110_AMTI_(QA),75155,QA Hands On: Electrical Splices (4.0 Hours),11,Monday,51,Classroom,2,1,0
+97110_AMTI_(QA),76494,QA Hands on: Aircraft Tubing (4.0 Hours),11,Monday,51,Classroom,2,2,0
+97110_AMTI_(QA),75121,QA Hands on: Lockwire & Cotter Pin Installation (4.0 Hours),11,Tuesday,52,Classroom,2,1,0
+97110_AMTI_(QA),75093,QA Hands on: Electrical Injection Seals (4.0 Hours),11,Tuesday,52,Classroom,2,2,0
+97110_AMTI_(QA),75095,QA Hands on: Unpressurized Route & Clamp (4.0 Hours),11,Wednesday,53,Classroom,2,1,0
+97110_AMTI_(QA),76551,QA Hands on: Body Seal (4.0 Hours),11,Wednesday,53,Classroom,2,2,0
+97110_AMTI_(QA),75116,QA Hands on: Pressurized Route & Clamp (4.0 Hours),11,Thursday,54,Classroom,2,1,0
+97110_AMTI_(QA),76552,QA Hands on: Integral Fuel Tank Seal (4.0 Hours),11,Thursday,54,Classroom,2,2,0
+97110_AMTI_(QA),N/A,QA Hands on: Makeup/Gap Time (4.0 Hours),11,Friday,55,Classroom,2,1,1
+97110_AMTI_(QA),76553,QA Hands on: Mechanical Hole Tolerance (4.0 Hours),11,Friday,55,Classroom,2,2,0
+97110_AMTI_(QA),84357W,OPS QA Capstone Written (4.0 Hours),12,Monday,56,Classroom,1,1,0
+97110_AMTI_(QA),84357,QA Capstone Hands-On (All Day),12,Tuesday,57,Classroom,1,1,0
+97110_AMTI_(QA),6C64658,Electrical Assembly of Coax Connectors (3.0 Hours),12,Wednesday,58,Classroom,1,1,0
+97110_AMTI_(QA),TR011761,Aircraft Plumbing for Quality Assurance (Day 1),12,Thursday,59,Classroom,1,1,0
+97110_AMTI_(QA),TR011761,Aircraft Plumbing for Quality Assurance (Final Day),12,Friday,60,Classroom,1,1,0
+97110_AMTI_(QA),6C64647,Electrical Inspection - Shield Terminations (6.0 Hours),13,Monday,61,Classroom,1,1,0
+97110_AMTI_(QA),TR002821,B&G Inspection 15-20 (6.0 Hours),13,Tuesday,62,Classroom,1,1,0
+97110_AMTI_(QA),6C64315,Wet Fuel Cell Entry (3.0 Hours),13,Wednesday,63,Classroom,3,1,0
+97110_AMTI_(QA),6C64057,Tire & Strut Inflation (4.0 Hours),13,Wednesday,63,Classroom,3,2,0
+97110_AMTI_(QA),N/A,WB: 97109 Web Based Checklist (when not in class),13,Wednesday,63,Web,3,3,1
+97110_AMTI_(QA),TR001561,Oxy III Inspection (4.0 Hours),13,Thursday,64,Classroom,3,1,0
+97110_AMTI_(QA),TR001562,Oxy V Inspection (3.0 Hours),13,Thursday,64,Classroom,3,2,0
+97110_AMTI_(QA),N/A,WB: EDC Welcome Packet (when not in class),13,Thursday,64,Classroom,3,3,1
+97110_AMTI_(QA),83963,Written Mech Knowledge Assess. (2.0 Hours),13,Friday,65,Classroom,2,1,0
+97110_AMTI_(QA),85243A,Compliance Training Assessment (3.0 Hours),13,Friday,65,Classroom,2,2,0
+97110_AMTI_(QA),85230D,PDD Training: Mechanical Drawings (4.0 Hours),14,Monday,66,Classroom,3,1,0
+97110_AMTI_(QA),85230P,PDD Training: Mechanical PSDS (2.0 Hours),14,Monday,66,Classroom,3,2,0
+97110_AMTI_(QA),85230C,PDD Training: Mechanical CMES (2.0 Hours),14,Monday,66,Classroom,3,3,0
+97110_AMTI_(QA),85231D6,PDD Training: Electrical D6 (4.0 Hours),14,Tuesday,67,Classroom,3,1,0
+97110_AMTI_(QA),85231P,PDD Training: Electrical PSDS (2.0 Hours),14,Tuesday,67,Classroom,3,2,0
+97110_AMTI_(QA),85231D,PDD Training: Electrical PI Drawings (2.0 Hours),14,Tuesday,67,Classroom,3,3,0
+97110_AMTI_(QA),N/A,Manager Line Placeholder,14,Wednesday,68,Validation,2,1,1
+97110_AMTI_(QA),N/A,See office to assess completion of classes,14,Wednesday,68,Validation,2,2,1
+97110_AMTI_(QA),RTS/SOJT,RTS/SOJT,14,Thursday,69,RTS/SOJT,1,1,0
+QA,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,3,1,0
+QA,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,3,2,0
+QA,TR016087,WB: CMES GEN NA TR016087 important Web pre-req to do today! (when not in class),1,Monday,1,Web,3,3,0
+QA,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,3,1,0
+QA,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,3,2,0
+QA,TR016087,WB: CMES GEN NA TR016087 important web pre-req to do today! (when not in class),1,Tuesday,2,Web,3,3,0
+QA,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,3,1,0
+QA,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,3,2,0
+QA,TR020329,"OPS Intank Fit Check (1 Hour) - 316s, 591s, 590s",1,Wednesday,3,Classroom,3,3,0
+QA,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+QA,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+QA,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+QA,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+QA,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+QA,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+QA,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+QA,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+QA,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+QA,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+QA,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+QA,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+QA,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+QA,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+QA,TR016093,CMES FOR QUALITY (Day 1),4,Monday,16,Classroom,1,1,0
+QA,TR016093,CMES FOR QUALITY (Final Day),4,Tuesday,17,Classroom,1,1,0
+QA,TR014605,Manufacturing Measuring Tools (All Day),4,Wednesday,18,Classroom,1,1,0
+QA,6C64823,Safety Cable (All Day),4,Thursday,19,Classroom,1,1,0
+QA,TR009137,Torque Fundamentals (All Day),4,Friday,20,Classroom,1,1,0
+QA,6C64267,B&G Inspection 1-14 (Day 1),5,Monday,21,Classroom,1,1,0
+QA,6C64267,B&G Inspection 1-14 (Final Day),5,Tuesday,22,Classroom,1,1,0
+QA,85423,QA Drawings (All Day),5,Wednesday,23,Classroom,1,1,0
+QA,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",5,Thursday,24,Make-up,1,1,1
+QA,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",5,Friday,25,Make-up,1,1,1
+QA,6C62890,Alodine (5.5 Hours),6,Monday,26,Classroom,1,1,0
+QA,85218,NH Aircraft Fam Overview (4.0 Hours),6,Tuesday,27,Classroom,1,1,0
+QA,83607,OPS Navigating Engineering Requirements (All Day),6,Wednesday,28,Classroom,1,1,0
+QA,79976,OPS Intro to Corrosion (4 Hours),6,Thursday,29,Classroom,1,1,0
+QA,79981,Mech Hands on Project: Bolt & Torque (All Day),6,Friday,30,Hands-on,1,1,0
+QA,78784,D6 Navigation (All Day),7,Monday,31,Classroom,1,1,0
+QA,TR002202,Production Illustrations (All Day),7,Tuesday,32,Classroom,1,1,0
+QA,6C64236,Seal Inspection (Day 1),7,Wednesday,33,Classroom,1,1,0
+QA,6C64236,Seal Inspection (Day 2),7,Thursday,34,Classroom,1,1,0
+QA,6C64236,Seal Inspection (Final Day),7,Friday,35,Classroom,1,1,0
+QA,6C64647,Electrical Inspection - Shield Terminations (6.0 Hours),8,Monday,36,Classroom,1,1,0
+QA,6C64648,Inspection of Terms & Splices (Day 1),8,Tuesday,37,Classroom,1,1,0
+QA,6C64648,Inspection of Terms & Splices (Final Day),8,Wednesday,38,Classroom,1,1,0
+QA,TR002821,B&G Inspection 15-20 (3.0 Hours),8,Thursday,39,Classroom,1,1,0
+QA,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",8,Friday,40,Make-up,1,1,1
+QA,QANCR0010,OPS NCR Initiation Part 1 (Day 1),9,Monday,41,Classroom,1,1,0
+QA,QANCR0010,OPS NCR Initiation Part 1 (Day 2),9,Tuesday,42,Classroom,1,1,0
+QA,QANCR0010,OPS NCR Initiation Part 1 (Final Day),9,Wednesday,43,Classroom,1,1,0
+QA,QANCR0011,OPS NCR Initiation Part 2 (Day 1),9,Thursday,44,Classroom,1,1,0
+QA,QANCR0011,OPS NCR Initiation Part 2 (Final Day),9,Friday,45,Classroom,1,1,0
+QA,75155,QA Hands On: Electrical Splices (4.0 Hours),10,Monday,46,Classroom,3,1,0
+QA,76494,QA Hands on: Aircraft Tubing (4.0 Hours),10,Monday,46,Classroom,3,2,0
+QA,,x2,10,Monday,46,Classroom,3,3,0
+QA,75121,QA Hands on: Lockwire & Cotter Pin Installation (4.0 Hours),10,Tuesday,47,Classroom,3,1,0
+QA,75093,QA Hands on: Electrical Injection Seals (4.0 Hours),10,Tuesday,47,Classroom,3,2,0
+QA,,x2,10,Tuesday,47,Classroom,3,3,0
+QA,75095,QA Hands on: Unpressurized Route & Clamp (4.0 Hours),10,Wednesday,48,Classroom,3,1,0
+QA,76551,QA Hands on: Body Seal (4.0 Hours),10,Wednesday,48,Classroom,3,2,0
+QA,,x2,10,Wednesday,48,Classroom,3,3,0
+QA,75116,QA Hands on: Pressurized Route & Clamp (4.0 Hours),10,Thursday,49,Classroom,3,1,0
+QA,76552,QA Hands on: Integral Fuel Tank Seal (4.0 Hours),10,Thursday,49,Classroom,3,2,0
+QA,,x2,10,Thursday,49,Classroom,3,3,0
+QA,N/A,QA Hands on: Makeup/Gap Time (4.0 Hours),10,Friday,50,Classroom,3,1,1
+QA,76553,QA Hands on: Mechanical Hole Tolerance (4.0 Hours),10,Friday,50,Classroom,3,2,0
+QA,,x2,10,Friday,50,Classroom,3,3,0
+QA,84357W,OPS QA Capstone Written (3.0 Hours),11,Monday,51,Classroom,2,1,0
+QA,85243A,Compliance Training Assessment (3.0 Hours),11,Monday,51,Classroom,2,2,0
+QA,84357,QA Capstone Hands-On (All Day),11,Tuesday,52,Classroom,2,1,0
+QA,,x2,11,Tuesday,52,Classroom,2,3,0
+QA,85230D,PDD Training: Mechanical Drawings (4.0 Hours),11,Wednesday,53,Classroom,3,1,0
+QA,85230P,PDD Training: Mechanical PSDS (2.0 Hours),11,Wednesday,53,Classroom,3,2,0
+QA,85230C,PDD Training: Mechanical CMES (2.0 Hours),11,Wednesday,53,Classroom,3,3,0
+QA,85231D6,PDD Training: Electrical D6 (4.0 Hours),11,Thursday,54,Classroom,3,1,0
+QA,85231P,PDD Training: Electrical PSDS (2.0 Hours),11,Thursday,54,Classroom,3,2,0
+QA,85231D,PDD Training: Electrical PI Drawings (2.0 Hours),11,Thursday,54,Classroom,3,3,0
+QA,N/A,Manager Line Placeholder,11,Friday,55,Validation,2,1,1
+QA,N/A,See office to assess completion of classes,11,Friday,55,Validation,2,2,1
+QA,RTS/SOJT,RTS/SOJT,12,Monday,56,RTS/SOJT,1,1,0
+54808,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+54808,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+54808,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,3,1,0
+54808,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,3,2,0
+54808,TR016087,WB: CMES GEN NA TR016087 important web pre-req to do today! (when not in class),1,Tuesday,2,Web,3,3,0
+54808,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+54808,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+54808,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+54808,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+54808,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+54808,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+54808,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+54808,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+54808,TR016113,Intro to CMES for ADPP (All Day),2,Wednesday,8,Classroom,1,1,0
+54808,TR016093,CMES FOR QUALITY (Day 1),2,Thursday,9,Classroom,1,1,0
+54808,TR016093,CMES FOR QUALITY (Final Day),2,Friday,10,Classroom,1,1,0
+54808,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+54808,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+54808,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+54808,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+54808,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+54808,TR014605,Manufacturing Measuring Tools (All Day),4,Monday,16,Classroom,1,1,0
+54808,6C64823,Safety Cable (All Day),4,Tuesday,17,Classroom,1,1,0
+54808,TR009137,Torque Fundamentals (All Day),4,Wednesday,18,Classroom,1,1,0
+54808,TR016106,CMES ADPP Basics for BCA Quality (All Day),4,Thursday,19,Classroom,1,1,0
+54808,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+54808,6C64267,B&G Inspection 1-14 (Day 1),5,Monday,21,Classroom,1,1,0
+54808,6C64267,B&G Inspection 1-14 (Final Day),5,Tuesday,22,Classroom,1,1,0
+54808,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",5,Wednesday,23,Make-up,1,1,1
+54808,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",5,Thursday,24,Make-up,1,1,1
+54808,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",5,Friday,25,Make-up,1,1,1
+54808,83607,OPS Navigating Engineering Requirements (All Day),6,Monday,26,Classroom,1,1,0
+54808,79976,OPS Intro to Corrosion (4 Hours),6,Tuesday,27,Classroom,2,1,0
+54808,85218,NH Aircraft Fam Overview (4.0 Hours),6,Tuesday,27,Classroom,2,2,0
+54808,79981,Mech Hands on Project: Bolt & Torque (All Day),6,Wednesday,28,Classroom,1,1,0
+54808,N/A,WB: QA Web Based Checklist (All Day),6,Thursday,29,Classroom,1,1,1
+54808,85423,QA Drawings (All Day),6,Friday,30,Classroom,1,1,0
+54808,6C64236,Seal Inspection (Day 1),7,Monday,31,Classroom,1,1,0
+54808,6C64236,Seal Inspection (Day 2),7,Tuesday,32,Classroom,1,1,0
+54808,6C64236,Seal Inspection (Final Day),7,Wednesday,33,Classroom,1,1,0
+54808,TR002202,Production Illustrations (All Day),7,Thursday,34,Classroom,1,1,0
+54808,78784,D6 Navigation (All Day),7,Friday,35,Classroom,1,1,0
+54808,6C64648,Inspection of Terms & Splices (Day 1),8,Monday,36,Classroom,1,1,0
+54808,6C64648,Inspection of Terms & Splices (Final Day),8,Tuesday,37,Classroom,1,1,0
+54808,6C64647,Electrical Inspection - Shield Terminations (6.0 Hours),8,Wednesday,38,Classroom,2,1,0
+54808,76817,WB: QA Basics 76817 (when not in class),8,Wednesday,38,Classroom,2,2,0
+54808,TR002821,B&G Inspection 15-20 (6.0 Hours),8,Thursday,39,Classroom,2,1,0
+54808,N/A,WB: QA Web Based Checklist (when not in class),8,Thursday,39,Classroom,2,2,1
+54808,N/A,Make-up,8,Friday,40,Make-up,1,1,1
+54808,QANCR0010,OPS NCR Initiation Part 1 (Day 1),9,Monday,41,Classroom,1,1,0
+54808,QANCR0010,OPS NCR Initiation Part 1 (Day 2),9,Tuesday,42,Classroom,1,1,0
+54808,QANCR0010,OPS NCR Initiation Part 1 (Final Day),9,Wednesday,43,Classroom,1,1,0
+54808,QANCR0011,OPS NCR Initiation Part 2 (Day 1),9,Thursday,44,Classroom,1,1,0
+54808,QANCR0011,OPS NCR Initiation Part 2 (Final Day),9,Friday,45,Classroom,1,1,0
+54808,75155,QA Hands On: Electrical Splices (4.0 Hours),10,Monday,46,Classroom,2,1,0
+54808,76494,QA Hands on: Aircraft Tubing (4.0 Hours),10,Monday,46,Classroom,2,2,0
+54808,75121,QA Hands on: Lockwire & Cotter Pin Installation (4.0 Hours),10,Tuesday,47,Classroom,2,1,0
+54808,75093,QA Hands on: Electrical Injection Seals (4.0 Hours),10,Tuesday,47,Classroom,2,2,0
+54808,75095,QA Hands on: Unpressurized Route & Clamp (4.0 Hours),10,Wednesday,48,Classroom,2,1,0
+54808,76551,QA Hands on: Body Seal (4.0 Hours),10,Wednesday,48,Classroom,2,2,0
+54808,75116,QA Hands on: Pressurized Route & Clamp (4.0 Hours),10,Thursday,49,Classroom,2,1,0
+54808,76552,QA Hands on: Integral Fuel Tank Seal (4.0 Hours),10,Thursday,49,Classroom,2,2,0
+54808,N/A,QA Hands on: Makeup/Gap Time (4.0 Hours),10,Friday,50,Classroom,2,1,1
+54808,76553,QA Hands on: Mechanical Hole Tolerance (4.0 Hours),10,Friday,50,Classroom,2,2,0
+54808,N/A,WB: QA Web Based NCR Practice (when not in class),11,Monday,51,Classroom,2,1,1
+54808,84357W,OPS QA Capstone Written (4.0 Hours),11,Monday,51,Classroom,2,2,0
+54808,84357,QA Capstone Hands-On (All Day),11,Tuesday,52,Classroom,1,1,0
+54808,85230D,PDD Training: Mechanical Drawings (4.0 Hours),11,Wednesday,53,Classroom,3,1,0
+54808,85230P,PDD Training: Mechanical PSDS (2.0 Hours),11,Wednesday,53,Classroom,3,2,0
+54808,85230CA,PDD Training: ADPP CMES (2.0 Hours),11,Wednesday,53,Classroom,3,3,0
+54808,85243,Compliance Training (5.0 Hours),11,Thursday,54,Classroom,2,1,0
+54808,85243A,Compliance Training Assessment (3.0 Hours),11,Thursday,54,Classroom,2,2,0
+54808,N/A,Manager Line Placeholder,11,Friday,55,Validation,2,1,1
+54808,N/A,See office to assess completion of classes,11,Friday,55,Validation,2,2,1
+54808,RTS/SOJT,RTS/SOJT,12,Monday,56,RTS/SOJT,1,1,0
+C3406,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+C3406,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+C3406,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,3,1,0
+C3406,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,3,2,0
+C3406,TR016087,WB: CMES GEN NA TR016087 important web pre-req to do today! (when not in class),1,Tuesday,2,Web,3,3,0
+C3406,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+C3406,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+C3406,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+C3406,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+C3406,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+C3406,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+C3406,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+C3406,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+C3406,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+C3406,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+C3406,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+C3406,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+C3406,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+C3406,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+C3406,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+C3406,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+C3406,TR016093,CMES FOR QUALITY (Day 1),4,Monday,16,Classroom,1,1,0
+C3406,TR016093,CMES FOR QUALITY (Final Day),4,Tuesday,17,Classroom,1,1,0
+C3406,TR014605,Manufacturing Measuring Tools (All Day),4,Wednesday,18,Classroom,1,1,0
+C3406,TR009137,Torque Fundamentals (All Day),4,Thursday,19,Classroom,1,1,0
+C3406,6C64823,Safety Cable (All Day),4,Friday,20,Classroom,1,1,0
+C3406,6C64267,B&G Inspection 1-14 (Day 1),5,Monday,21,Classroom,1,1,0
+C3406,6C64267,B&G Inspection 1-14 (Final Day),5,Tuesday,22,Classroom,1,1,0
+C3406,85423,QA Drawings (All Day),5,Wednesday,23,Classroom,1,1,0
+C3406,TR016106,CMES ADPP Basics for BCA Quality (All Day),5,Thursday,24,Classroom,1,1,0
+C3406,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",5,Friday,25,Make-up,1,1,1
+C3406,TR016113,Intro to CMES for ADPP(All Day),6,Monday,26,Classroom,1,1,0
+C3406,85218,NH Aircraft Fam Overview (4.0 Hours),6,Tuesday,27,Classroom,1,1,0
+C3406,83607,OPS Navigating Engineering Requirements (All Day),6,Wednesday,28,Classroom,1,1,0
+C3406,79976,OPS Intro to Corrosion (4 Hours),6,Thursday,29,Classroom,1,1,0
+C3406,79981,Mech Hands on Project: Bolt & Torque (All Day),6,Friday,30,Hands-on,1,1,0
+C3406,78784,D6 Navigation (All Day),7,Monday,31,Classroom,1,1,0
+C3406,TR002202,Production Illustrations (All Day),7,Tuesday,32,Classroom,1,1,0
+C3406,6C64236,Seal Inspection (Day 1),7,Wednesday,33,Classroom,1,1,0
+C3406,6C64236,Seal Inspection (Day 2),7,Thursday,34,Classroom,1,1,0
+C3406,6C64236,Seal Inspection (Final Day),7,Friday,35,Classroom,1,1,0
+C3406,6C64648,Inspection of Terms & Splices (Day 1),8,Monday,36,Classroom,1,1,0
+C3406,6C64648,Inspection of Terms & Splices (Final Day),8,Tuesday,37,Classroom,1,1,0
+C3406,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",8,Wednesday,38,Make-up,1,1,1
+C3406,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",8,Thursday,39,Make-up,1,1,1
+C3406,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",8,Friday,40,Make-up,1,1,1
+C3406,QANCR0010,OPS NCR Initiation Part 1 (Day 1),9,Monday,41,Classroom,1,1,0
+C3406,QANCR0010,OPS NCR Initiation Part 1 (Day 2),9,Tuesday,42,Classroom,1,1,0
+C3406,QANCR0010,OPS NCR Initiation Part 1 (Final Day),9,Wednesday,43,Classroom,1,1,0
+C3406,QANCR0011,OPS NCR Initiation Part 2 (Day 1),9,Thursday,44,Classroom,1,1,0
+C3406,QANCR0011,OPS NCR Initiation Part 2 (Final Day),9,Friday,45,Classroom,1,1,0
+C3406,75155,QA Hands On: Electrical Splices (4.0 Hours),10,Monday,46,Classroom,2,1,0
+C3406,76494,QA Hands on: Aircraft Tubing (4.0 Hours),10,Monday,46,Classroom,2,2,0
+C3406,75121,QA Hands on: Lockwire & Cotter Pin Installation (4.0 Hours),10,Tuesday,47,Classroom,2,1,0
+C3406,75093,QA Hands on: Electrical Injection Seals (4.0 Hours),10,Tuesday,47,Classroom,2,2,0
+C3406,75095,QA Hands on: Unpressurized Route & Clamp (4.0 Hours),10,Wednesday,48,Classroom,2,1,0
+C3406,76551,QA Hands on: Body Seal (4.0 Hours),10,Wednesday,48,Classroom,2,2,0
+C3406,75116,QA Hands on: Pressurized Route & Clamp (4.0 Hours),10,Thursday,49,Classroom,2,1,0
+C3406,76552,QA Hands on: Integral Fuel Tank Seal (4.0 Hours),10,Thursday,49,Classroom,2,2,0
+C3406,N/A,QA Hands on: Makeup/Gap Time (4.0 Hours),10,Friday,50,Classroom,2,1,1
+C3406,76553,QA Hands on: Mechanical Hole Tolerance (4.0 Hours),10,Friday,50,Classroom,2,2,0
+C3406,84357W,OPS QA Capstone Written (4.0 Hours),11,Monday,51,Classroom,1,1,0
+C3406,84357,QA Capstone Hands-On (All Day),11,Tuesday,52,Classroom,1,1,0
+C3406,85230D,PDD Training: Mechanical Drawings (4.0 Hours),11,Wednesday,53,Classroom,3,1,0
+C3406,85230P,PDD Training: Mechanical PSDS (2.0 Hours),11,Wednesday,53,Classroom,3,2,0
+C3406,85230CA,PDD Training: ADPP CMES (2.0 Hours),11,Wednesday,53,Classroom,3,3,0
+C3406,85243,Compliance Training (5.0 Hours),11,Thursday,54,Classroom,2,1,0
+C3406,85243A,Compliance Training Assessment (3.0 Hours),11,Thursday,54,Classroom,2,2,0
+C3406,N/A,Manager Line Placeholder,11,Friday,55,Validation,2,1,1
+C3406,N/A,See office to assess completion of classes,11,Friday,55,Validation,2,2,1
+C3406,RTS/SOJT,RTS/SOJT,12,Monday,56,RTS/SOJT,1,1,0
+C3606,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+C3606,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+C3606,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,3,1,0
+C3606,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,3,2,0
+C3606,TR016087,WB: CMES GEN NA TR016087 important web pre-req to do today! (when not in class),1,Tuesday,2,Web,3,3,0
+C3606,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+C3606,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+C3606,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+C3606,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+C3606,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+C3606,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+C3606,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+C3606,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+C3606,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+C3606,6C64814,B&G Type 1 (All Day),2,Thursday,9,Classroom,1,1,0
+C3606,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,1,1,1
+C3606,85008,Manufacturing Shop Skills (Day 1),3,Monday,11,Classroom,1,1,0
+C3606,85008,Manufacturing Shop Skills (Day 2),3,Tuesday,12,Classroom,1,1,0
+C3606,85008,Manufacturing Shop Skills (Day 3),3,Wednesday,13,Classroom,1,1,0
+C3606,85008,Manufacturing Shop Skills (Day 4),3,Thursday,14,Classroom,1,1,0
+C3606,85008,Manufacturing Shop Skills (Final Day),3,Friday,15,Classroom,1,1,0
+C3606,TR016093,CMES FOR QUALITY (Day 1),4,Monday,16,Classroom,1,1,0
+C3606,TR016093,CMES FOR QUALITY (Final Day),4,Tuesday,17,Classroom,1,1,0
+C3606,6C64267,B&G Inspection 1-14 (Day 1),4,Wednesday,18,Classroom,1,1,0
+C3606,6C64267,B&G Inspection 1-14 (Final Day),4,Thursday,19,Classroom,1,1,0
+C3606,N/A,"MAKEUP DAY
+(Always schedule MMT, Torque, Safety Cable and Seal Essentials if needed)",4,Friday,20,Make-up,1,1,1
+C3606,TR014605,Manufacturing Measuring Tools (All Day),5,Monday,21,Classroom,1,1,0
+C3606,6C64823,Safety Cable (All Day),5,Tuesday,22,Classroom,1,1,0
+C3606,TR009137,Torque Fundamentals (All Day),5,Wednesday,23,Classroom,1,1,0
+C3606,N/A,Make-up,5,Thursday,24,Make-up,1,1,1
+C3606,N/A,Make-up,5,Friday,25,Make-up,1,1,1
+C3606,83607,OPS Navigating Engineering Requirements (All Day),6,Monday,26,Classroom,1,1,0
+C3606,79976,OPS Intro to Corrosion (4 Hours),6,Tuesday,27,Classroom,2,1,0
+C3606,85218,NH Aircraft Fam Overview (4.0 Hours),6,Tuesday,27,Classroom,2,2,0
+C3606,79981,Mech Hands on Project: Bolt & Torque (All Day),6,Wednesday,28,Classroom,1,1,0
+C3606,N/A,Assignment/Gap Day (All Day),6,Thursday,29,Make-up,1,1,1
+C3606,85423,QA Drawings (All Day),6,Friday,30,Classroom,1,1,0
+C3606,6C64236,Seal Inspection (Day 1),7,Monday,31,Classroom,1,1,0
+C3606,6C64236,Seal Inspection (Day 2),7,Tuesday,32,Classroom,1,1,0
+C3606,6C64236,Seal Inspection (Final Day),7,Wednesday,33,Classroom,1,1,0
+C3606,TR002202,Production Illustrations (All Day),7,Thursday,34,Classroom,1,1,0
+C3606,78784,D6 Navigation (All Day),7,Friday,35,Classroom,1,1,0
+C3606,6C64648,Inspection of Terms & Splices (Day 1),8,Monday,36,Classroom,1,1,0
+C3606,6C64648,Inspection of Terms & Splices (Final Day),8,Tuesday,37,Classroom,1,1,0
+C3606,N/A,Assignment/Gap Day (All Day),8,Wednesday,38,Classroom,1,1,1
+C3606,N/A,Assignment/Gap Day (All Day),8,Thursday,39,Classroom,1,1,1
+C3606,N/A,Assignment/Gap Day (All Day),8,Friday,40,Classroom,1,1,1
+C3606,QANCR0010,OPS NCR Initiation Part 1 (Day 1),9,Monday,41,Classroom,1,1,0
+C3606,QANCR0010,OPS NCR Initiation Part 1 (Day 2),9,Tuesday,42,Classroom,1,1,0
+C3606,QANCR0010,OPS NCR Initiation Part 1 (Final Day),9,Wednesday,43,Classroom,1,1,0
+C3606,QANCR0011,OPS NCR Initiation Part 2 (Day 1),9,Thursday,44,Classroom,1,1,0
+C3606,QANCR0011,OPS NCR Initiation Part 2 (Final Day),9,Friday,45,Classroom,1,1,0
+C3606,Continue:,Hands on in breakout,10,Monday,46,Classroom,1,1,1
+C3606,Continue:,Hands on in breakout,10,Tuesday,47,Classroom,1,1,1
+C3606,Continue:,Hands on in breakout,10,Wednesday,48,Classroom,1,1,1
+C3606,Continue:,Hands on in breakout,10,Thursday,49,Classroom,1,1,1
+C3606,Continue:,Hands on in breakout,10,Friday,50,Classroom,1,1,1
+C3606,N/A,WB: QA Web Based NCR Practice (when not in class),11,Monday,51,Web,2,1,1
+C3606,84357W,OPS QA Capstone Written (4.0 Hours),11,Monday,51,Classroom,2,2,0
+C3606,84357,QA Capstone Hands-On (All Day),11,Tuesday,52,Classroom,1,1,0
+C3606,85230D,PDD Training: Mechanical Drawings (4.0 Hours),11,Wednesday,53,Classroom,3,1,0
+C3606,85230P,PDD Training: Mechanical PSDS (2.0 Hours),11,Wednesday,53,Classroom,3,2,0
+C3606,85230CA,PDD Training: ADPP CMES (2.0 Hours),11,Wednesday,53,Classroom,3,3,0
+C3606,85243,Compliance Training (5.0 Hours),11,Thursday,54,Classroom,2,1,0
+C3606,85243A,Compliance Training Assessment (3.0 Hours),11,Thursday,54,Classroom,2,2,0
+C3606,N/A,Manager Line Placeholder,11,Friday,55,Validation,2,1,1
+C3606,N/A,See office to assess completion of classes,11,Friday,55,Validation,2,2,1
+C3606,RTS/SOJT,RTS/SOJT,12,Monday,56,RTS/SOJT,1,1,0
+58303,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+58303,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+58303,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+58303,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+58303,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,2,1,0
+58303,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,2,2,0
+58303,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+58303,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+58303,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+58303,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+58303,77939,Drawings (Day 1),2,Monday,6,Classroom,1,1,0
+58303,77939,Drawings (Final Day),2,Tuesday,7,Classroom,1,1,0
+58303,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+58303,TR000687,Sealing Essentials (All Day),2,Thursday,9,Classroom,1,1,0
+58303,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,2,1,1
+58303,82019,WB: Seal EME 82019 - important Web pre-req to do today!,2,Friday,10,Classroom,2,2,0
+58303,83607,OPS Navigating Engineering Requirements (All Day),3,Monday,11,Classroom,1,1,0
+58303,79976,OPS Intro to Corrosion (4 Hours),3,Tuesday,12,Classroom,2,1,0
+58303,85218,NH Aircraft Fam Overview (4.0 Hours),3,Tuesday,12,Classroom,2,2,0
+58303,84635,Seal Hands on: Intro to Seal (4 Hours),3,Wednesday,13,Hands-on,2,1,0
+58303,82613,Seal Hands on: Clean for Seal 737 (4 Hours),3,Wednesday,13,Hands-on,2,2,0
+58303,82620,Seal Hands on: Fastener Seal (All Day),3,Thursday,14,Hands-on,1,1,0
+58303,75241,Seal Hands on: Body Fillets and Fasteners (Day 1),3,Friday,15,Hands-on,1,1,0
+58303,75241,Seal Hands on: Body Fillets and Fasteners (Final Day),4,Monday,16,Hands-on,1,1,0
+58303,82614,Seal Hands on: Brushcoat Application (3 Hours),4,Tuesday,17,Hands-on,2,1,0
+58303,82616,Seal Hands on: First Fillet (3 Hours),4,Tuesday,17,Hands-on,2,2,0
+58303,6C64201,Seal: Body (Day 1),4,Wednesday,18,Classroom,1,1,0
+58303,6C64201,Seal: Body (Day 2),4,Thursday,19,Classroom,1,1,0
+58303,6C64201,Seal: Body (Final Day),4,Friday,20,Classroom,1,1,0
+58303,N/A,WB: All Direct Push in your My Learning Plan (All Day),5,Monday,21,Classroom,3,1,1
+58303,6C66193,WB: Aircraft Confined Space 6C66193 - see SharePoint for instructions,5,Monday,21,Classroom,3,2,0
+58303,TR009938,WB: Respirator Use & Maintenance TR009938 (when not in class),5,Monday,21,Classroom,3,3,0
+58303,N/A,Job Shadow/Makeups,5,Tuesday,22,Job Shadow,2,1,1
+58303,TR009940,Respirator Training for Users - Fit Test,5,Tuesday,22,Misc,2,2,0
+58303,N/A,Job Shadow/Makeups,5,Wednesday,23,Job Shadow,1,1,1
+58303,N/A,Job Shadow/Makeups,5,Thursday,24,Job Shadow,1,1,1
+58303,N/A,Job Shadow/Makeups,5,Friday,25,Job Shadow,1,1,1
+58303,82542WT,OPS Seal Capstone Written (2 Hours),6,Monday,26,Classroom,1,1,0
+58303,82542,Seal Hands on Project: Capstone (6 Hours),6,Tuesday,27,Hands-on,1,1,0
+58303,85230D,PDD Training: Mechanical Drawings (4 Hours),6,Wednesday,28,Classroom,3,1,0
+58303,85230P,PDD Training: Mechanical PSDS (2 Hours),6,Wednesday,28,Classroom,3,2,0
+58303,85230C,PDD Training: Mechanical CMES (2 Hours),6,Wednesday,28,Classroom,3,3,0
+58303,85243A,Compliance Training Assessment (3 Hours),6,Thursday,29,Classroom,1,1,0
+58303,N/A,Manager Line Placeholder,6,Friday,30,Validation,2,1,1
+58303,N/A,See office to assess completion of classes,6,Friday,30,Validation,2,2,1
+58303,RTS/SOJT,RTS/SOJT,7,Monday,31,RTS/SOJT,1,1,0
+59106,82461,FTC Mandatory/Computer Accounts (Day 1),1,Monday,1,Classroom,2,1,0
+59106,84959,MFG New Hire Onboarding (1.0 Hour),1,Monday,1,Classroom,2,2,0
+59106,82461,FTC Mandatory/Computer Accounts (Day 2),1,Tuesday,2,Classroom,2,1,0
+59106,84636,Authority Media Accountability - Electronic and Physical Stamps (2.0 Hours),1,Tuesday,2,Classroom,2,2,0
+59106,82461,FTC Mandatory/Computer Accounts (Day 3),1,Wednesday,3,Classroom,3,1,0
+59106,83529,BCA FOD Hands-On Search (2.0 Hours),1,Wednesday,3,Classroom,3,2,0
+59106,TR020329,"OPS Intank Fit Check (1 Hour) - 316s, 591s, 590s",1,Wednesday,3,Classroom,3,3,0
+59106,82461,FTC Mandatory/Computer Accounts (Final Day),1,Thursday,4,Classroom,3,1,0
+59106,85274,SMS Training (4.0 Hours),1,Thursday,4,Classroom,3,2,0
+59106,85243,Compliance Training (5.0 Hours),1,Thursday,4,Classroom,3,3,0
+59106,77004,PSDS (All Day),1,Friday,5,Classroom,1,1,0
+59106,77004,PSDS (All Day),2,Monday,6,Classroom,1,1,0
+59106,77939,Drawings (Day 1),2,Tuesday,7,Classroom,1,1,0
+59106,TR016112,Intro to CMES for A&I Mechanics (All Day),2,Wednesday,8,Classroom,1,1,0
+59106,TR000687,Sealing Essentials (All Day),2,Thursday,9,Classroom,1,1,0
+59106,N/A,"GAP/MAKEUP
+Always schedule a PSDS, CMES, Drawings and B&G Type 1 this day)",2,Friday,10,Make-up,2,1,1
+59106,82019,WB: Seal EME 82019 - important Web pre-req to do today!,2,Friday,10,Classroom,2,2,0
+59106,83607,OPS Navigating Engineering Requirements (All Day),3,Monday,11,Classroom,1,1,0
+59106,79976,OPS Intro to Corrosion (4 Hours),3,Tuesday,12,Classroom,2,1,0
+59106,85218,NH Aircraft Fam Overview (4.0 Hours),3,Tuesday,12,Classroom,2,2,0
+59106,84635,Seal Hands on: Intro to Seal (4 Hours),3,Wednesday,13,Hands-on,2,1,0
+59106,82613,Seal Hands on: Clean for Seal 737 (4 Hours),3,Wednesday,13,Hands-on,2,2,0
+59106,82620,Seal Hands on: Fastener Seal (All Day),3,Thursday,14,Hands-on,1,1,0
+59106,75241,Seal Hands on: Body Fillets and Fasteners (Day 1),3,Friday,15,Hands-on,1,1,0
+59106,75241,Seal Hands on: Body Fillets and Fasteners (Final Day),4,Monday,16,Hands-on,1,1,0
+59106,82614,Seal Hands on: Brushcoat Application (3 Hours),4,Tuesday,17,Hands-on,2,1,0
+59106,82616,Seal Hands on: First Fillet (3 Hours),4,Tuesday,17,Hands-on,2,2,0
+59106,6C64201,Seal: Body (Day 2),4,Wednesday,18,Classroom,1,1,0
+59106,6C64201,Seal: Body (Final Day),4,Thursday,19,Classroom,1,1,0
+59106,6C64201,Seal: Body (Final Day),4,Friday,20,Classroom,1,1,0
+59106,82619,Seal Hands on: Full Body Fillets and Fasteners (Day 1),5,Monday,21,Hands-on,1,1,0
+59106,82619,Seal Hands on: Full Body Fillets and Fasteners (Final Day),5,Tuesday,22,Hands-on,1,1,0
+59106,6C64204,Seal: Integral Tank (Day 1),5,Wednesday,23,Classroom,1,1,0
+59106,6C64204,Seal: Integral Tank (Day 2),5,Thursday,24,Classroom,1,1,0
+59106,6C64204,Seal: Integral Tank (Final Day),5,Friday,25,Classroom,1,1,0
+59106,82542WT,OPS Seal Capstone Written (2 Hours),6,Monday,26,Classroom,2,1,0
+59106,TR009940,Respirator Training for Users - Fit Test,6,Monday,26,Misc,2,2,0
+59106,82542,Seal Hands on Project: Capstone (6 Hours),6,Tuesday,27,Hands-on,1,1,0
+59106,85230D,PDD Training: Mechanical Drawings (4 Hours),6,Wednesday,28,Classroom,3,1,0
+59106,85230P,PDD Training: Mechanical PSDS (2 Hours),6,Wednesday,28,Classroom,3,2,0
+59106,85230C,PDD Training: Mechanical CMES (2 Hours),6,Wednesday,28,Classroom,3,3,0
+59106,85243A,Compliance Training Assessment (3 Hours),6,Thursday,29,Classroom,1,1,0
+59106,N/A,Manager Line Placeholder,6,Friday,30,Validation,2,1,1
+59106,N/A,See office to assess completion of classes,6,Friday,30,Validation,2,2,1
+59106,RTS/SOJT,RTS/SOJT,7,Monday,31,RTS/SOJT,1,1,0

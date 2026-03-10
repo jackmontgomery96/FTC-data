@@ -23,6 +23,9 @@ ORANGE_COLORS = [
     "E26B0A",   # Excel orange accent (from FFE26B0A)
     "ED7D31",   # Excel orange accent variant
     "F4B183",   # Light orange
+    "FFC000",   # Excel "Orange, Accent 2" common variant
+    "D99536",   # Darker amber
+    "E2A837",   # Amber/orange
 ]
 
 # Known course_type values for boundary detection when parsing multi-line cells
@@ -50,6 +53,17 @@ DAY_HEADERS = [
 # Weekday names for course_date_day (Mon-Fri only for course_day_from_start)
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
 
+# Alphanumeric job codes in base_flow (besides 4-6 digit numeric)
+# Add variants if Excel uses different formatting (e.g. "971 AMT" with space)
+BASE_FLOW_ALPHANUMERIC_JOB_CODES = [
+    "QA",
+    "97110amt",
+    "97110 AMT",   # between 91104 and 97110 AMTI
+    "97110AMTI",
+    "971 AMT",   # variant with space
+    "971 AMTI",  # variant with space
+]
+
 # Output CSV column order
 OUTPUT_COLUMNS = [
     "job_code",
@@ -59,4 +73,7 @@ OUTPUT_COLUMNS = [
     "course_date_day",
     "course_day_from_start",
     "course_type",
+    "daily_courses_scheduled",
+    "course_time_slot",
+    "review",
 ]

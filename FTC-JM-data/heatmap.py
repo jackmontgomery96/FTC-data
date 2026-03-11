@@ -290,7 +290,7 @@ def main():
                 matrix_pct_display,
                 annot=True,
                 fmt=".1f",
-                cmap="YlOrRd",
+                cmap="YlGnBu",
                 vmin=0,
                 vmax=100,
                 xticklabels=xticklabels,

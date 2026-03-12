@@ -61,10 +61,15 @@ def main():
 
     df = load_csv(csv_path)
 
-    # remove duplicate courses from consideration for duration analysis since durations are for the entire course not each day
-    df = df.sort_values(by=["job_code","course_number","duration"],ascending=[True,True,False])
-    df = df.drop_duplicates(subset=["job_code","course_number"],keep="first")
-    df = df.reset_index(drop=True)
+    # Remove duplicate courses, but leave Gap/Makeup and RTS/SOJT rows (they can have duplicates)
+    is_gap_stage = df["stage"].fillna("").str.lower().str.contains("gap|makeup", regex=True)
+    is_rts_sojt = df["stage"].fillna("").str.lower().str.contains("rts/sojt", regex=False)
+    is_exclude_from_dedup = is_gap_stage | is_rts_sojt
+    df_to_dedup = df[~is_exclude_from_dedup].copy()
+    df_to_keep = df[is_exclude_from_dedup].copy()
+    df_to_dedup = df_to_dedup.sort_values(by=["job_code", "course_number", "duration"], ascending=[True, True, False])
+    df_to_dedup = df_to_dedup.drop_duplicates(subset=["job_code", "course_number"], keep="first")
+    df = pd.concat([df_to_dedup, df_to_keep], ignore_index=True)
 
     output_path = args.output if args.output else output_dir / "duration-analysis.csv"
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -83,12 +88,17 @@ def main():
     #Max course_date_week per job code
     max_week = df.groupby("job_code")["course_date_week"].max()
 
-    #Merge into totals dataframe
-    totals["scheduled_duration"] = totals["job_code"].map(max_week)*40
+    # Merge into totals dataframe
+    totals["scheduled_duration"] = totals["job_code"].map(max_week) * 40
 
-    # plot duration by job code
+    # Split total_duration into Training vs Gap by stage
+    is_gap = df["stage"].fillna("").str.lower().str.contains("gap|makeup", regex=True)
+    training = df[~is_gap].groupby("job_code")["duration"].sum()
+    gap = df[is_gap].groupby("job_code")["duration"].sum()
+    totals["training"] = totals["job_code"].map(training).fillna(0)
+    totals["gap"] = totals["job_code"].map(gap).fillna(0)
+
     # Prepare stacked values
-    totals["used"] = totals["total_duration"]
     totals["unused"] = (totals["scheduled_duration"] - totals["total_duration"]).clip(lower=0)
     # Sort by scheduled_duration
     totals = totals.sort_values("scheduled_duration", ascending=True)
@@ -96,9 +106,10 @@ def main():
     chart_title = "Scheduled vs Total Duration by Job Code"
     sns.set_theme(style="whitegrid")
     fig, ax = plt.subplots(figsize=(12, max(6, len(job_codes) * 0.3)))
-    # Stack: used first (left), then unused
-    ax.barh(job_codes, totals["used"].values, label="Used (training)", color="#0039A6")
-    ax.barh(job_codes, totals["unused"].values, left=totals["used"].values, label="Unused", color="#C1D7FF")
+    # Stack: Training (left), Gap (middle), Unused (right)
+    ax.barh(job_codes, totals["training"].values, label="Training", color="#0039A6")
+    ax.barh(job_codes, totals["gap"].values, left=totals["training"].values, label="Gap", color="#FF6B35")
+    ax.barh(job_codes, totals["unused"].values, left=(totals["training"] + totals["gap"]).values, label="Unused", color="#C1D7FF")
     ax.set_xlabel("Duration (hours)")
     ax.set_ylabel("Job Code")
     ax.set_title(chart_title)
@@ -115,7 +126,10 @@ def main():
     # print summary of output file
     print(totals)
     print(f"Exported {len(df)} rows to {output_path}")
-
+    
+    for col in df.columns:
+        print(col)
+    
 
 if __name__ == "__main__":
     main()

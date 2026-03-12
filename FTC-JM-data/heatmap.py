@@ -14,8 +14,8 @@ import seaborn as sns
 
 
 def load_latest_schedule(output_dir: Path) -> Path | None:
-    """Find most recent *schedule*.csv in output dir."""
-    files = list(output_dir.glob("*schedule*.csv"))
+    """Find most recent *_schedule*.csv in output dir (excludes Scheduled_vs_Total_Duration, etc)."""
+    files = list(output_dir.glob("*_schedule*.csv"))
     if not files:
         return None
     return max(files, key=lambda p: p.stat().st_mtime)
@@ -181,7 +181,7 @@ def main():
         "--input",
         type=Path,
         default=None,
-        help="Input CSV (default: most recent *schedule*.csv in output/)",
+        help="Input CSV (default: most recent *_schedule*.csv in output/)",
     )
     parser.add_argument(
         "--no-show",
@@ -262,14 +262,17 @@ def main():
                 xticklabels=xticklabels,
                 yticklabels=yticklabels,
                 ax=ax,
-                cbar_kws={"label": "Shared courses"},
+                annot_kws={"fontsize": 12},
+                cbar_kws={"label": "Shared courses", "shrink": 0.8},
             )
-            ax.set_title("Job Code Overlap: Shared Course Counts")
+            ax.set_title("Job Code Overlap: Shared Course Counts", fontsize=16)
+            ax.tick_params(axis="both", labelsize=11)
             plt.xticks(rotation=45, ha="right")
             plt.yticks(rotation=0)
             plt.tight_layout()
             out_path = output_dir / f"job_overlap_heatmap_{timestamp}.png"
             fig.savefig(out_path, dpi=150, bbox_inches="tight")
+            matrix.to_csv(output_dir / f"job_overlap_heatmap_{timestamp}.csv", index=True)
             print(f"Job overlap heat map saved to {out_path}")
             if args.no_show:
                 plt.close()
@@ -289,21 +292,24 @@ def main():
             sns.heatmap(
                 matrix_pct_display,
                 annot=True,
-                fmt=".1f",
+                fmt=".0f",
                 cmap="YlGnBu",
                 vmin=0,
                 vmax=100,
                 xticklabels=xticklabels,
                 yticklabels=yticklabels,
                 ax=ax,
-                cbar_kws={"label": "Overlap (%)"},
+                annot_kws={"fontsize": 12},
+                cbar_kws={"label": "Overlap (%)", "shrink": 0.8},
             )
-            ax.set_title("Job Code Overlap: Shared Courses (% of Total Unique)")
+            ax.set_title("Job Code Overlap: Shared Courses (% of Total Unique)", fontsize=16)
+            ax.tick_params(axis="both", labelsize=11)
             plt.xticks(rotation=45, ha="right")
             plt.yticks(rotation=0)
             plt.tight_layout()
             out_path = output_dir / f"job_overlap_pct_heatmap_{timestamp}.png"
             fig.savefig(out_path, dpi=150, bbox_inches="tight")
+            matrix_pct.to_csv(output_dir / f"job_overlap_pct_heatmap_{timestamp}.csv", index=True)
             print(f"Job overlap % heat map saved to {out_path}")
             if args.no_show:
                 plt.close()
